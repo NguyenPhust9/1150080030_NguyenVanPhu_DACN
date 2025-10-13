@@ -1,0 +1,97 @@
+﻿@model IEnumerable<ProductModel>
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-semibold text-primary">Danh sách sản phẩm</h3>
+        <a asp-action="Create" asp-controller="Product" class="btn btn-success shadow-sm">
+            <i class="bi bi-plus-circle"></i> Thêm sản phẩm
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-primary text-center">
+                    <tr>
+                        <th>#</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Mô tả</th>
+                        <th>Giá</th>
+                        <th>Hình ảnh</th>
+                        <th>Đường dẫn</th>
+                        <th>Danh mục</th>
+                        <th>Thương hiệu</th>
+                        <th>Quản lý</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-center">@item.Id</td>
+                            <td class="fw-medium">@item.Name</td>
+                            <td>@Html.Raw(item.Description)</td>
+                            <td class="text-danger fw-semibold">@item.Price.ToString("N0") ₫</td>
+                            <td class="text-center">
+                                <img src="~/media/products/@item.Image" alt="Ảnh sản phẩm" width="80" height="80" class="rounded shadow-sm border" />
+                            </td>
+                            <td>@item.Slug</td>
+                            <td>@item.Category?.Name</td>
+                            <td>@item.Brand?.Name</td>
+                            <td class="text-center">
+                                <a asp-action="Edit"
+                                   asp-controller="Product"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-warning text-white me-1 shadow-sm">
+                                    <i class="bi bi-pencil-square"></i> Sửa
+                                </a>
+                                <a asp-action="Delete"
+                                   asp-controller="Product"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-danger shadow-sm"
+                                   onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này không?')">
+                                    <i class="bi bi-trash"></i> Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .table img {
+        object-fit: cover;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f1f9ff;
+        transition: 0.2s ease-in-out;
+    }
+
+    .btn-warning {
+        background-color: #f7b731;
+        border: none;
+    }
+
+    .btn-warning:hover {
+        background-color: #e0a800;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+    }
+
+    .card {
+        border-radius: 10px;
+    }
+</style>

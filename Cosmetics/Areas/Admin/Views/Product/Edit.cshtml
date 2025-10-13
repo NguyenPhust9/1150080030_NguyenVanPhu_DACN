@@ -1,0 +1,78 @@
+﻿@model ProductModel
+@{
+    ViewData["title"] = "Cập nhật Sản phẩm";
+}
+
+<h4>Cập nhật sản phẩm</h4>
+
+@if (ViewBag.Errors != null)
+{
+    <ul style="color:red">
+        @foreach (var err in ViewBag.Errors as List<string>)
+        {
+            <li>@err</li>
+        }
+    </ul>
+}
+
+<form asp-action="Edit" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label>Tên sản phẩm</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Giá</label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Mô tả</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Danh mục</label>
+        <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.Categories">
+            <option value="">--Chose a category--</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Thương hiệu</label>
+        <select asp-for="BrandId" class="form-control" asp-items="ViewBag.Brands">
+            <option value="">--Chose a brand--</option>
+        </select>
+        <span asp-validation-for="BrandId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Image</label>
+        <input asp-for="ImageUpload" type="file" class="form-control" />
+        <span asp-validation-for="ImageUpload" class="text-danger"></span>
+        <img src="~/media/products/@Model.Image" width="120" />
+
+    </div>
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Cập nhật</button>
+    </div>
+</form>
+
+<a asp-action="Index">Quay lại</a>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="//cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace("Description");
+    </script>
+}

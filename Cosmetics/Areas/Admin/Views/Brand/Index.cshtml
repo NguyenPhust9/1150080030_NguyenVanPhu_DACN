@@ -1,0 +1,52 @@
+﻿@model IEnumerable<Cosmetics.Models.BrandModel>
+@{
+    ViewData["Title"] = "Brand Listed";
+}
+
+<h3>Danh sách thương hiệu</h3>
+
+<a asp-area="Admin" asp-action="Create" asp-controller="Brand" class="btn btn-primary mb-2">
+    Thêm thương hiệu
+</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Tên thương hiệu </th>
+            <th>Mô tả</th>
+            <th>Slug</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <th scope="row">@item.Id</th>
+                <td>@item.Name</td>
+                <td>@Html.Raw(item.Description)</td>
+                <td>@item.Slug</td>
+                <td>@(item.Status == 1 ? "Hiển thị" : "Ẩn")</td>
+                <td>
+                    <a asp-area="Admin"
+                       asp-action="Edit"
+                       asp-controller="Brand"
+                       asp-route-id="@item.Id"
+                       class="btn btn-warning btn-sm me-1">
+                        <i class="bi bi-pencil-square"></i> Sửa
+                    </a>
+                    <a asp-area="Admin"
+                       asp-action="Delete"
+                       asp-controller="Brand"
+                       asp-route-id="@item.Id"
+                       class="btn btn-danger btn-sm "
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa Brand này không?')">
+                        <i class="bi bi-trash"></i> Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,29 @@
+﻿@model IEnumerable<Cosmetics.Models.OrderDetails>
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<h3>Danh sách đặt hàng</h3>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Order Code</th>
+            <th>UserName</th>
+            <th>Order Date</th>
+            <th>Order Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>#</td>
+                <td>@item.OrderCode</td>
+                <td>@item.UserName</td>
+                
+            </tr>
+        }
+    </tbody>
+</table>

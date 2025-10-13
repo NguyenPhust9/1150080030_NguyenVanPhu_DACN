@@ -1,0 +1,201 @@
+﻿using Cosmetics.Models;
+using Cosmetics.Repository;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+
+namespace Cosmetics.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    [Authorize]
+    public class ProductController : Controller
+    {
+        private readonly DataContext _dataContext;
+        private readonly IWebHostEnvironment _webHostEnvironment;
+
+        public ProductController(DataContext context, IWebHostEnvironment webHostEnvironment)
+        {
+            _dataContext = context;
+            _webHostEnvironment = webHostEnvironment;
+        }
+
+        // Hiển thị danh sách sản phẩm
+        public async Task<IActionResult> Index()
+        {
+            var products = await _dataContext.Products
+                .OrderByDescending(p => p.Id)
+                .Include(p => p.Category)
+                .Include(p => p.Brand)
+                .ToListAsync();
+
+            return View(products);
+        }
+
+        // GET: Tạo sản phẩm
+        [HttpGet]
+        public IActionResult Create()
+        {
+            ViewBag.Categories = new SelectList(_dataContext.Categories, "Id", "Name");
+            ViewBag.Brands = new SelectList(_dataContext.Brands, "Id", "Name");
+            return View();
+        }
+
+        // POST: Tạo sản phẩm
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(ProductModel product)
+        {
+            ViewBag.Categories = new SelectList(_dataContext.Categories, "Id", "Name", product.CategoryId);
+            ViewBag.Brands = new SelectList(_dataContext.Brands, "Id", "Name", product.BrandId);
+
+            if (ModelState.IsValid)
+            {
+                product.Slug = product.Name.Replace(" ", "-");
+
+                var slugExists = await _dataContext.Products.FirstOrDefaultAsync(p => p.Slug == product.Slug);
+                if (slugExists != null)
+                {
+                    ModelState.AddModelError("", "Sản phẩm đã có trong database");
+                    return View(product);
+                }
+
+                if (product.ImageUpload != null)
+                {
+                    string uploadsDir = Path.Combine(_webHostEnvironment.WebRootPath, "media/products");
+
+                    if (!Directory.Exists(uploadsDir))
+                        Directory.CreateDirectory(uploadsDir);
+
+                    string imageName = Guid.NewGuid().ToString() + "_" + product.ImageUpload.FileName;
+                    string filePath = Path.Combine(uploadsDir, imageName);
+
+                    using (var fs = new FileStream(filePath, FileMode.Create))
+                    {
+                        await product.ImageUpload.CopyToAsync(fs);
+                    }
+
+                    product.Image = imageName;
+                }
+
+                _dataContext.Add(product);
+                await _dataContext.SaveChangesAsync();
+
+                TempData["success"] = "Thêm sản phẩm thành công";
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                TempData["error"] = "Model đang có vài thứ bị lỗi";
+                var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage);
+                return BadRequest(string.Join("\n", errors));
+            }
+        }
+
+        // GET: Chỉnh sửa sản phẩm
+        public async Task<IActionResult> Edit(int Id)
+        {
+            var product = await _dataContext.Products.FindAsync(Id);
+            if (product == null)
+                return NotFound();
+
+            ViewBag.Categories = new SelectList(_dataContext.Categories, "Id", "Name", product.CategoryId);
+            ViewBag.Brands = new SelectList(_dataContext.Brands, "Id", "Name", product.BrandId);
+
+            return View(product);
+        }
+
+        // POST: Chỉnh sửa sản phẩm
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int Id, ProductModel product)
+        {
+            ViewBag.Categories = new SelectList(_dataContext.Categories, "Id", "Name", product.CategoryId);
+            ViewBag.Brands = new SelectList(_dataContext.Brands, "Id", "Name", product.BrandId);
+
+            var existedProduct = await _dataContext.Products.FindAsync(Id);
+            if (existedProduct == null)
+                return NotFound();
+
+            if (ModelState.IsValid)
+            {
+                existedProduct.Slug = product.Name.Replace(" ", "-");
+                existedProduct.Name = product.Name;
+                existedProduct.Description = product.Description;
+                existedProduct.Price = product.Price;
+                existedProduct.CategoryId = product.CategoryId;
+                existedProduct.BrandId = product.BrandId;
+
+                if (product.ImageUpload != null)
+                {
+                    string uploadsDir = Path.Combine(_webHostEnvironment.WebRootPath, "media/products");
+
+                    if (!Directory.Exists(uploadsDir))
+                        Directory.CreateDirectory(uploadsDir);
+
+                    string imageName = Guid.NewGuid().ToString() + "_" + product.ImageUpload.FileName;
+                    string newFilePath = Path.Combine(uploadsDir, imageName);
+
+                    // Xóa ảnh cũ nếu có
+                    if (!string.IsNullOrEmpty(existedProduct.Image))
+                    {
+                        string oldFilePath = Path.Combine(uploadsDir, existedProduct.Image);
+                        try
+                        {
+                            if (System.IO.File.Exists(oldFilePath))
+                                System.IO.File.Delete(oldFilePath);
+                        }
+                        catch
+                        {
+                            ModelState.AddModelError("", "Đã xảy ra lỗi khi xóa ảnh cũ.");
+                            return View(product);
+                        }
+                    }
+
+                    // Upload ảnh mới
+                    using (var fs = new FileStream(newFilePath, FileMode.Create))
+                    {
+                        await product.ImageUpload.CopyToAsync(fs);
+                    }
+
+                    existedProduct.Image = imageName;
+                }
+
+                _dataContext.Update(existedProduct);
+                await _dataContext.SaveChangesAsync();
+
+                TempData["success"] = "Cập nhật sản phẩm thành công";
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                TempData["error"] = "Model đang có vài thứ bị lỗi";
+                var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage);
+                return BadRequest(string.Join("\n", errors));
+            }
+        }
+
+        // Xóa sản phẩm
+        public async Task<IActionResult> Delete(int Id)
+        {
+            var product = await _dataContext.Products.FindAsync(Id);
+            if (product == null)
+                return NotFound();
+
+            if (!string.Equals(product.Image, "noimage.jpg", StringComparison.OrdinalIgnoreCase))
+            {
+                string uploadsDir = Path.Combine(_webHostEnvironment.WebRootPath, "media/products");
+                string oldFilePath = Path.Combine(uploadsDir, product.Image);
+
+                if (System.IO.File.Exists(oldFilePath))
+                    System.IO.File.Delete(oldFilePath);
+            }
+
+            _dataContext.Products.Remove(product);
+            await _dataContext.SaveChangesAsync();
+
+            TempData["error"] = "Sản phẩm đã được xóa";
+            return RedirectToAction("Index");
+        }
+    }
+}

@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>@ViewData["title"] - Khu vực Quản trị</title>
+
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-xh6O/B5V4vM7Qv6sZc2eGv8V5QrcU59XU7zcy4H6r0qqh7vOISuR0Q6l0vTBgxN5bQd+SGqfJh8t8+Y8Ix+K8w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="~/css/prettyPhoto.css" rel="stylesheet" />
+    <link href="~/css/price-range.css" rel="stylesheet" />
+    <link href="~/css/animate.css" rel="stylesheet" />
+    <link href="~/css/main.css" rel="stylesheet" />
+    <link href="~/css/responsive.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header id="header">
+        <div class="header_top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="contactinfo">
+                            <ul class="nav nav-pills">
+                                <li><a href="#"><i class="fa fa-phone"></i> +0123456789</a></li>
+                                <li><a href="#"><i class="fa fa-envelope"></i> nguyenphust9@gmail.com</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="social-icons pull-right">
+                            <ul class="nav navbar-nav">
+                                <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                                <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                                <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+                                <li><a href="#"><i class="fa fa-dribbble"></i></a></li>
+                                <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="header-middle">
+        <!-- Khu vực giữa header -->
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="logo pull-left">
+                        <a href="index.html"><img src="images/home/logo.png" alt="Logo" /></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><!-- /header-middle -->
+
+    <div class="header-bottom">
+        <!-- Thanh menu chính -->
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-9">
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                            <span class="sr-only">Chuyển đổi menu</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                    </div>
+
+                    <div class="mainmenu pull-left">
+                        <ul class="nav navbar-nav collapse navbar-collapse">
+                            <li><a asp-controller="Home" class="active">Trang chủ</a></li>
+                            <li><a asp-controller="Product">Sản phẩm</a></li>
+                            <li><a asp-controller="Category">Danh mục</a></li>
+                            <li><a asp-controller="Brand">Thương hiệu</a></li>
+                            <li><a asp-controller="Order" asp-action="Index">Đơn hàng</a></li>
+                            <li><a asp-controller="User" asp-action="Index">Người dùng</a></li>
+                            <li><a asp-area="Admin" asp-controller="Role" asp-action="Index">Phân Quyền</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="search_box pull-right">
+                        <input type="text" placeholder="Tìm kiếm..." />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><!-- /header-bottom -->
+
+    <section>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.Partial("_NotificationPartial")
+                </div>
+            </div>
+            <div class="row">
+                @RenderBody()
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <!-- Nội dung chân trang -->
+    </footer>
+
+    <script src="~/js/jquery.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/jquery.scrollUp.min.js"></script>
+    <script src="~/js/price-range.js"></script>
+    <script src="~/js/jquery.prettyPhoto.js"></script>
+    <script src="~/js/main.js"></script>
+    <script src="~/backend/js/site.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
