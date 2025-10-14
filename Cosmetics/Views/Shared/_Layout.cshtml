@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="description" content="">
 	<meta name="author" content="">
-	<title>Home | E-Shopper</title>
+	<title>Nguyễn Phú Shop</title>
 	<link href="~/css/bootstrap.min.css" rel="stylesheet">
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
 	<link href="~/css/prettyPhoto.css" rel="stylesheet">
@@ -26,20 +26,20 @@
 	<link rel="apple-touch-icon-precomposed" href="images/ico/apple-touch-icon-57-precomposed.png">
 	<script src="https://maps.googleapis.com/maps/api/js"></script>
 	<style>
-		<style >
 		.card-img-top {
 			width: 100%;
-			height: 250px; /* Chiều cao cố định */
-			object-fit: cover; /* Giữ tỷ lệ, cắt nếu cần */
-		}
-		/* Chiều cao cố định cho ảnh */
-		#flash-deal .card-img-top {
-			width: 100%;
-			height: 250px; /* hoặc 300px tuỳ bạn */
-			object-fit: cover; /* giữ tỉ lệ, cắt nếu cần */
+			height: 250px;
+			object-fit: cover;
 		}
 
-		/* Đồng đều chiều cao card */
+		/* Flash deal hình ảnh */
+		#flash-deal .card-img-top {
+			width: 100%;
+			height: 250px;
+			object-fit: cover;
+		}
+
+		/* Card flash deal */
 		#flash-deal .card {
 			height: 100%;
 			display: flex;
@@ -47,6 +47,7 @@
 			justify-content: space-between;
 		}
 
+		/* Best seller slide */
 		.best-sellers-swiper .swiper-slide {
 			background: #fff;
 			border-radius: 5px;
@@ -64,6 +65,62 @@
 			flex-direction: row !important;
 		}
 
+		.mainmenu ul.nav > li > a {
+			display: inline-block;
+			padding: 5px 5px;
+			border: 2px solid #007bff;
+			border-radius: 6px;
+			color: #007bff;
+			font-weight: 500;
+			text-decoration: none;
+			margin: 1px 1px; /* cho sát nhau hơn */
+			transition: all 0.3s ease;
+		}
+
+			/* Khi hover */
+			.mainmenu ul.nav > li > a:hover,
+			.mainmenu ul.nav > li.active > a {
+				background-color: #007bff;
+				color: #fff;
+				box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+			}
+
+		/* ✅ Ô tìm kiếm */
+		.search_box input[type="text"] {
+			border: 2px solid #007bff; /* viền xanh đậm hơn cho đồng bộ nút */
+			border-radius: 6px; /* bo góc giống nút đăng nhập */
+			padding: 8px 15px;
+			font-size: 16px; /* 
+
+			color: #007bff; /* chữ xanh dương */
+			font-weight: 500;
+			outline: none;
+			background-color: transparent; /* nền trong suốt ban đầu */
+			transition: all 0.3s ease;
+			margin-left: 8px; /* tạo khoảng cách nhẹ với menu */
+		}
+
+			/* ✅ Khi hover hoặc focus */
+			.search_box input[type="text"]:hover,
+			.search_box input[type="text"]:focus {
+				background-color: #007bff; /* nền xanh */
+				color: #fff; /* chữ trắng */
+				box-shadow: 0 0 8px rgba(0, 123, 255, 0.4); /* hiệu ứng sáng nhẹ */
+			}
+
+		/* ✅ Placeholder */
+		.search_box input::placeholder {
+			color: #007bff; /* placeholder xanh nhẹ */
+			transition: color 0.3s ease;
+		}
+
+		/* ✅ Khi hover hoặc focus placeholder đổi sáng hơn */
+		.search_box input:hover::placeholder,
+		.search_box input:focus::placeholder {
+			color: #e0e0e0;
+		}
+
+
 	</style>
 
 </head>
@@ -78,7 +135,7 @@
 					<div class="col-sm-6">
 						<div class="contactinfo">
 							<ul class="nav nav-pills">
-								<li><a href="#"><i class="fa fa-phone"></i> +2 95 01 88 821</a></li>
+								<li><a href="#"><i class="fa fa-phone"></i> +0123456789</a></li>
 								<li><a href="#"><i class="fa fa-envelope"></i> nguyenphust9@gmail.com</a></li>
 							</ul>
 						</div>
@@ -132,10 +189,15 @@
 								else
 								{
 									<li>
-										<a asp-controller="Account" asp-action="Login">
-											<i class="fa fa-lock"></i> Đăng nhập
+										<a asp-controller="Account" asp-action="Login"
+										   style="display:inline-block;padding:8px 15px;border:2px solid #007bff;border-radius:6px;color:#007bff;font-weight:500;text-decoration:none;margin-left:10px;transition:all 0.3s ease;"
+										   onmouseover="this.style.backgroundColor='#007bff';this.style.color='#fff';"
+										   onmouseout="this.style.backgroundColor='transparent';this.style.color='#007bff';">
+											<i class='fa fa-lock'></i> Đăng nhập
 										</a>
 									</li>
+
+
 								}
 							</ul>
 						</div>
@@ -160,7 +222,7 @@
 						</div>
 						<div class="mainmenu pull-left">
 							<ul class="nav navbar-nav collapse navbar-collapse">
-								<li><a asp-controller="Home" class="active">Trang chủ</a></li>
+								<li><a asp-controller="Home" class="#">Trang chủ</a></li>
 								<li class="dropdown">
 									<a asp-controller="Product">Shop<i class="fa fa-angle-down"></i></a>
 									<ul role="menu" class="sub-menu">
@@ -172,7 +234,7 @@
 									</ul>
 								</li>
 								<li class="dropdown">
-									<a href="#">Blog<i class="fa fa-angle-down"></i></a>
+									<a href="#">Hệ thống cửa hàng<i class="fa fa-angle-down"></i></a>
 									<ul role="menu" class="sub-menu">
 										<li><a href="blog.html">Blog List</a></li>
 										<li><a href="blog-single.html">Blog Single</a></li>

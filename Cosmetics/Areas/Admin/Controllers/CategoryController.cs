@@ -7,9 +7,10 @@ using Microsoft.EntityFrameworkCore;
 namespace Cosmetics.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize]
 
     [Route("Admin/Category")]
+    [Authorize(Roles = "Publisher ,Author")]
+
     public class CategoryController : Controller
     {
         private readonly DataContext _dataContext;

@@ -52,8 +52,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 app.UseRouting();
-app.UseAuthentication();
-app.UseAuthorization();
+app.UseAuthentication();// dang nhap truoc
+app.UseAuthorization();// kiem tra quyen
 
 // Route for Areas
 app.MapControllerRoute(
