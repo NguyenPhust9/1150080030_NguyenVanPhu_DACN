@@ -1,6 +1,9 @@
-﻿using Cosmetics.Repository;
+﻿using Cosmetics.Models;
+using Cosmetics.Repository;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cosmetics.Areas.Admin.Controllers
@@ -10,15 +13,67 @@ namespace Cosmetics.Areas.Admin.Controllers
     [Route("Admin/User")]
     public class UserController : Controller
     {
-        private readonly DataContext _dataContext;
-        public UserController(DataContext context)
+        private readonly UserManager<AppUserModel> _userManager;
+        private readonly RoleManager<IdentityRole> _roleManager;
+
+        public UserController(UserManager<AppUserModel> userManager, RoleManager<IdentityRole> roleManager)
         {
-            _dataContext = context;
+            _userManager = userManager;
+            _roleManager = roleManager;
         }
+
         [Route("Index")]
         public async Task<IActionResult> Index()
         {
-            return View(await _dataContext.Users.OrderByDescending(p => p.Id).ToListAsync() );
+            return View(await _userManager.Users.OrderByDescending(p => p.Id).ToListAsync() );
         }
+        [HttpGet]
+        [Route("Create")]
+        public async Task<IActionResult> Create()
+        {
+            var roles = await _roleManager.Roles.ToListAsync();
+            ViewBag.Roles = new SelectList(roles, "Id", "Name");
+            return View(new AppUserModel() );
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Route("Create")]
+        public async Task<IActionResult> Create(AppUserModel user)
+        {
+            if (ModelState.IsValid)
+            {
+                var createUserResult = await _userManager.CreateAsync(user, user.PasswordHash);
+                if (createUserResult.Succeeded)
+                {
+                    return RedirectToAction("Index","User");
+                }
+                else
+                {
+                    foreach (var error in createUserResult.Errors)
+                    {
+                        ModelState.AddModelError(string.Empty, error.Description);
+                    }
+                    return View(user);
+                }
+            }
+            else
+            {
+                TempData["error"] = "Model đang có vài thứ lỗi";
+                List<string> errors = new List<string>();
+                foreach( var value in ModelState.Values)
+                {
+                    foreach (var error in value.Errors)
+                    {
+                        errors.Add(error.ErrorMessage);
+                    }    
+                }
+                string errorMessage = string.Join("\n", errors);
+                return BadRequest(errorMessage);
+            }
+            var roles = await _roleManager.Roles.ToListAsync();
+            ViewBag.Roles = new SelectList(roles, "Id", "Name");
+            return View(user);
+        }
+       
     }
 }

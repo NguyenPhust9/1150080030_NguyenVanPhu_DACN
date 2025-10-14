@@ -268,3 +268,4 @@ G:\DACN\Cosmetics\Cosmetics\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.K
 G:\DACN\Cosmetics\Cosmetics\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 G:\DACN\Cosmetics\Cosmetics\bin\Debug\net8.0\Microsoft.Extensions.Identity.Core.dll
 G:\DACN\Cosmetics\Cosmetics\bin\Debug\net8.0\Microsoft.Extensions.Identity.Stores.dll
+G:\DACN\Cosmetics\Cosmetics\obj\Debug\net8.0\Cosmetics.sourcelink.json
