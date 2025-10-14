@@ -25,6 +25,8 @@
         {
             <tr>
                 <th scope="row">@user.UserName</th>
+                <td>@user.UserName</td>
+
                 <td>@user.Email</td>
                 <td>@user.PasswordHash</td>
                <td>@user.PhoneNumber</td>
@@ -42,7 +44,7 @@
                        asp-controller="User"
                        asp-route-id="@user.Id"
                        class="btn btn-danger btn-sm "
-                       onclick="return confirm('Bạn có chắc chắn muốn xóa Brand này không?')">
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa User này không?')">
                         <i class="bi bi-trash"></i> Xóa
                     </a>
                 </td>
