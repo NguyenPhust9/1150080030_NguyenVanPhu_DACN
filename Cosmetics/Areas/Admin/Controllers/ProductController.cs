@@ -8,7 +8,8 @@ using Microsoft.EntityFrameworkCore;
 namespace Cosmetics.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize]
+    [Authorize(Roles = "Admin")]
+
     public class ProductController : Controller
     {
         private readonly DataContext _dataContext;

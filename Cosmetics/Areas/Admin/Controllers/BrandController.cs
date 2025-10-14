@@ -9,7 +9,8 @@ using System.Threading.Tasks;
 namespace Cosmetics.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize]
+    [Route("Admin/Brand")]
+    [Authorize(Roles = "Publisher ,Author")]
 
     [Route("Admin/Brand")]
     public class BrandController : Controller
