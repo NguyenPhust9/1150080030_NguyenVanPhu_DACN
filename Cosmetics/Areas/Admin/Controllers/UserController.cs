@@ -74,6 +74,27 @@ namespace Cosmetics.Areas.Admin.Controllers
             ViewBag.Roles = new SelectList(roles, "Id", "Name");
             return View(user);
         }
-       
+        [HttpGet]
+        [Route("Delete")]
+        public async Task<IActionResult> Delete(string id)
+        {
+            if (string.IsNullOrEmpty(id))
+            {
+                return NotFound();
+            }
+            var user = await _userManager.FindByIdAsync(id);
+            if (user == null)
+            {
+                return NotFound();
+            }
+            var deleteResult = await _userManager.DeleteAsync(user);
+            if (!deleteResult.Succeeded)
+            {
+                return View("Error");
+
+            }
+            TempData["success"] = "User đã được xóa thành công";
+            return RedirectToAction("Index");
+        }
     }
 }
