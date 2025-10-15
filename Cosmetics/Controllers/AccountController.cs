@@ -84,7 +84,7 @@ namespace Cosmetics.Controllers
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
-            return RedirectToAction("Index", "Cart");
+            return RedirectToAction("Index", "Home");
         }
     }
 }

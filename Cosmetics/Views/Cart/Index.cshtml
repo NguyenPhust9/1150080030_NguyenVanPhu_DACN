@@ -44,6 +44,10 @@
             background: #fff !important;
             box-shadow: 0 1px 4px rgba(0,0,0,0.1);
         }
+
+        .table td, .table th {
+            vertical-align: middle;
+        }
     </style>
 </head>
 
@@ -65,7 +69,7 @@
                 </div>
 
                 <div class="card-body">
-                    @if (Model.CartItems != null && Model.CartItems.Count > 0)
+                    @if (Model?.CartItems != null && Model.CartItems.Any())
                     {
                         <div class="table-responsive">
                             <table class="table align-middle text-center">
@@ -84,8 +88,10 @@
                                     {
                                         <tr>
                                             <td>
-                                                <img src="@Url.Content($"~/images/{item.Image}")" alt="@item.ProductName"
-                                                     class="img-thumbnail" style="width:80px; height:auto;">
+                                                <img src="@Url.Content($"~/media/products/{item.Image}")"
+                                                     alt="@item.ProductName"
+                                                     class="img-thumbnail"
+                                                     style="width:80px; height:auto;">
                                             </td>
                                             <td class="text-start">
                                                 <h6 class="fw-semibold mb-0">@item.ProductName</h6>
@@ -95,18 +101,36 @@
                                             </td>
                                             <td>
                                                 <div class="d-flex justify-content-center align-items-center gap-2">
-                                                    <a class="btn btn-outline-secondary btn-sm" asp-controller="Cart" asp-action="Decrease" asp-route-id="@item.ProductId"><i class="fa fa-minus"></i></a>
-                                                    <input type="text" class="form-control text-center" value="@item.Quantity" readonly style="width:60px;">
-                                                    <a class="btn btn-outline-secondary btn-sm" asp-controller="Cart" asp-action="Increase" asp-route-id="@item.ProductId"><i class="fa fa-plus"></i></a>
+                                                    <a class="btn btn-outline-secondary btn-sm"
+                                                       asp-controller="Cart"
+                                                       asp-action="Decrease"
+                                                       asp-route-id="@item.ProductId">
+                                                        <i class="fa fa-minus"></i>
+                                                    </a>
+                                                    <input type="text"
+                                                           class="form-control text-center"
+                                                           value="@item.Quantity"
+                                                           readonly
+                                                           style="width:60px;">
+                                                    <a class="btn btn-outline-secondary btn-sm"
+                                                       asp-controller="Cart"
+                                                       asp-action="Increase"
+                                                       asp-route-id="@item.ProductId">
+                                                        <i class="fa fa-plus"></i>
+                                                    </a>
                                                 </div>
                                             </td>
                                             <td>
                                                 <span class="fw-bold text-success">
-                                                    @(item.Quantity* item.Price).ToString("N0") ₫
+                                                    @((item.Quantity * item.Price).ToString("N0")) ₫
                                                 </span>
+
                                             </td>
                                             <td>
-                                                <a class="btn btn-danger btn-sm" asp-controller="Cart" asp-action="Remove" asp-route-id="@item.ProductId">
+                                                <a class="btn btn-danger btn-sm"
+                                                   asp-controller="Cart"
+                                                   asp-action="Remove"
+                                                   asp-route-id="@item.ProductId">
                                                     <i class="fa fa-trash"></i> Xóa
                                                 </a>
                                             </td>
@@ -115,8 +139,11 @@
                                     <tr class="table-light">
                                         <td colspan="4" class="text-end fw-bold">Tổng cộng:</td>
                                         <td colspan="2" class="text-start fw-bold text-danger fs-5">
-                                            @Model.GrandTotal.ToString("N0") ₫
+                                            @((Model.GrandTotal).ToString("N0")) ₫
                                         </td>
+
+
+
                                     </tr>
                                 </tbody>
                             </table>
@@ -136,7 +163,9 @@
                         <div class="text-center py-5">
                             <i class="fa-solid fa-cart-shopping fa-3x text-muted mb-3"></i>
                             <h5>Giỏ hàng của bạn đang trống</h5>
-                            <a class="btn btn-primary mt-3" asp-controller="Home" asp-action="Index">Tiếp tục mua sắm</a>
+                            <a class="btn btn-primary mt-3" asp-controller="Home" asp-action="Index">
+                                Tiếp tục mua sắm
+                            </a>
                         </div>
                     }
                 </div>
