@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="">
     <meta name="author" content="">
-    <title>@ViewData["title"] - Khu vực Quản trị</title>
+    <title>@ViewData["title"] - Admin</title>
 
     <link href="~/css/bootstrap.min.css" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-xh6O/B5V4vM7Qv6sZc2eGv8V5QrcU59XU7zcy4H6r0qqh7vOISuR0Q6l0vTBgxN5bQd+SGqfJh8t8+Y8Ix+K8w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -13,6 +13,7 @@
     <link href="~/css/price-range.css" rel="stylesheet" />
     <link href="~/css/animate.css" rel="stylesheet" />
     <link href="~/css/main.css" rel="stylesheet" />
+
     <link href="~/css/responsive.css" rel="stylesheet" />
 </head>
 
@@ -118,7 +119,16 @@
     <script src="~/js/jquery.prettyPhoto.js"></script>
     <script src="~/js/main.js"></script>
     <script src="~/backend/js/site.js"></script>
-
+    <script src="
+https://cdn.jsdelivr.net/npm/sweetalert2@11.26.2/dist/sweetalert2.all.min.js
+"></script>
+        <script>
+            $(function(){
+                var message = '@TempData["success"]';
+                if(message!='')
+                Swal.fire(message);
+            });
+        </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

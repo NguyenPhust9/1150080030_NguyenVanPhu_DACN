@@ -13,7 +13,9 @@
 	<link href="~/css/animate.css" rel="stylesheet">
 	<link href="~/css/main.css" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
-
+	<link href="
+https://cdn.jsdelivr.net/npm/sweetalert2@11.26.2/dist/sweetalert2.min.css
+" rel="stylesheet">
 	<link href="~/css/responsive.css" rel="stylesheet">
 	<!--[if lt IE 9]>
 	<script src="js/html5shiv.js"></script>
@@ -553,6 +555,22 @@
 	<script src="~/js/jquery.prettyPhoto.js"></script>
 	<script src="~/js/main.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+	<script src="
+https://cdn.jsdelivr.net/npm/sweetalert2@11.26.2/dist/sweetalert2.all.min.js
+"></script>
+	<script>
+		$(document).ready(function () {
+			var message = '@Html.Raw(TempData["success"])';
+			if (message && message.trim() !== "" && message.toLowerCase() !== "null") {
+				Swal.fire({
+					title: "Thành công!",
+					text: message,
+					icon: "success",
+					confirmButtonText: "OK"
+				});
+			}
+		});
+	</script>
 	<script>
 		const swiper = new Swiper('.best-sellers-swiper', {
 			slidesPerView: 4,

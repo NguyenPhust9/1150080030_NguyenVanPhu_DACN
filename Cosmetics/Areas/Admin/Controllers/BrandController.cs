@@ -10,9 +10,7 @@ namespace Cosmetics.Areas.Admin.Controllers
 {
     [Area("Admin")]
     [Route("Admin/Brand")]
-    [Authorize(Roles = "Publisher ,Author")]
-
-    [Route("Admin/Brand")]
+    [Authorize(Roles = "Admin, Publisher ,Author")]
     public class BrandController : Controller
     {
         private readonly DataContext _dataContext;
@@ -22,16 +20,31 @@ namespace Cosmetics.Areas.Admin.Controllers
             _dataContext = context;
         }
 
-        [HttpGet("")]
-        [HttpGet("Index")]
-        public async Task<IActionResult> Index()
+        [Route("Index")]
+        public async Task<IActionResult> Index(int pg = 1)
         {
-            var brands = await _dataContext.Brands
-                .OrderByDescending(p => p.Id)
-                .ToListAsync();
+            List<BrandModel> brand = _dataContext.Brands.ToList();
 
-            return View(brands);
+
+            const int pageSize = 10;
+
+            if (pg < 1)
+            {
+                pg = 1;
+            }
+            int recsCount = brand.Count();
+
+            var pager = new Paginate(recsCount, pg, pageSize);
+
+            int recSkip = (pg - 1) * pageSize;
+
+            var data = brand.Skip(recSkip).Take(pager.PageSize).ToList();
+
+            ViewBag.Pager = pager;
+
+            return View(data);
         }
+
         [Route("Create")]
 
         public IActionResult Create()
@@ -94,6 +107,8 @@ namespace Cosmetics.Areas.Admin.Controllers
                 _dataContext.Update(brand);
                 await _dataContext.SaveChangesAsync();
                 TempData["success"] = "Cập nhật thương hiệu thành công";
+                TempData.Keep("success");
+
                 return RedirectToAction("Index");
 
             }

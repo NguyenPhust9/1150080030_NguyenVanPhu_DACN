@@ -1,3 +1,5 @@
+using Cosmetics;
+using Cosmetics.Areas.Admin.Repository;
 using Cosmetics.Models;
 using Cosmetics.Repository;
 using Microsoft.AspNetCore.Builder;
@@ -9,7 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Connection DB
 builder.Services.AddDbContext<DataContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("PostgresConnection")));
-
+//Email
+builder.Services.AddTransient<IEmailSender, EmailSender>();
 // Add services
 builder.Services.AddControllersWithViews();
 builder.Services.AddDistributedMemoryCache();
