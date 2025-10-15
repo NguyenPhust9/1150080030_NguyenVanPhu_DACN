@@ -13,8 +13,8 @@
 
     <div class="card shadow-sm border-0">
         <div class="card-body p-0">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-primary text-center">
+            <table class="table table-hover align-middle mb-0" id="myTable">
+                <thead class="table-primary text-center" >
                     <tr>
                         <th>#</th>
                         <th>Tên sản phẩm</th>
@@ -63,6 +63,17 @@
         </div>
     </div>
 </div>
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            new DataTable('#myTable', {
+                lengthChange: false,  // ẩn "Show entries"
+                paging: true,         // giữ phân trang
+                info: false           // ẩn "Showing 1 to 25 of X entries"
+            });
+        });
+    </script>
+}
 
 <style>
     body {

@@ -1,49 +1,74 @@
 ﻿@model IEnumerable<ProductModel>
+
 <div class="col-sm-3">
-	@Html.Partial("_SideBarPartial")
-	</div>
-	<style>
-		.product-image-wrapper{
-			height:450px;
-		}
-	</style>
+    @Html.Partial("_SideBarPartial")
+</div>
+
+<style>
+    .product-image-wrapper {
+        height: 450px;
+    }
+</style>
+
 <div class="col-sm-9 padding-right">
-	<div class="features_items">
-		<!--features_items-->
-			
-		<h2 class="title text-center">Features Items</h2>
-			@foreach (var item in Model)
-			{
+    <div class="features_items">
+        <!--features_items-->
 
-				<div class="col-sm-4">
-					<div class="product-image-wrapper">
-						
-						<div class="single-products">
-							<div class="productinfo text-center">
-							<a asp-action="Details" asp-controller="Product" asp-route-Id="@item.Id">
+        <h2 class="title text-center">Features Items</h2>
 
-								<img src="~/media/products/@item.Image" alt="@item.Name" width="100%"/>
-							
-							<p>@item.Name</p>
-							<p>Danh mục :@item.Category.Name</p>
-							<p>Thương hiệu :@item.Brand.Name</p></a>
-							<h2>@item.Price.ToString("N0")₫</h2>
-							<a class="btn btn-default add-to-cart" asp-action="Add" asp-controller="Cart" asp-route-Id="@item.Id"><i class="fa fa-shopping-cart"></i>Thêm vào giỏ</a>
-							</div>
-						</div>
-					
-						<div class="choose">
-							<ul class="nav nav-pills nav-justified">
-								<li><a href="#"><i class="fa fa-plus-square"></i>Add to wishlist</a></li>
-								<li><a href="#"><i class="fa fa-plus-square"></i>Add to compare</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-				 
-			}
+        @foreach (var item in Model)
+        {
+            <div class="col-sm-4">
+                <div class="product-image-wrapper">
+                    <div class="single-products">
+                        <div class="productinfo text-center">
+                            <a asp-action="Details" asp-controller="Product" asp-route-id="@item.Id">
+                                <img src="~/media/products/@item.Image" alt="@item.Name" width="100%" />
+                                <p>@item.Name</p>
+                                <p>Danh mục: @item.Category?.Name</p>
+                                <p>Thương hiệu: @item.Brand?.Name</p>
+                            </a>
+                            <h2>@item.Price.ToString("N0") ₫</h2>
+                            <button class="btn btn-default add-to-cart" data-product-id="@item.Id">
+                                <i class="fa fa-shopping-cart"></i> Thêm giỏ hàng
+                            </button>
+                        </div>
+                    </div>
 
-	</div><!--features_items-->
-
+                    <div class="choose">
+                        <ul class="nav nav-pills nav-justified">
+                            <li><a href="#"><i class="fa fa-plus-square"></i> Add to wishlist</a></li>
+                            <li><a href="#"><i class="fa fa-plus-square"></i> Add to compare</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+    </div><!--features_items-->
 </div>
-</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('.add-to-cart').click(function () {
+                var id = $(this).data("product-id");
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("Add", "Cart")",
+                    data: { Id: id }, // gửi dữ liệu lên server
+                    success: function (result) {
+                        if (result) {
+                            Swal.fire("Thêm giỏ hàng thành công.");
+                        } else {
+                            Swal.fire("Không thể thêm sản phẩm vào giỏ.");
+                        }
+                    },
+                    error: function () {
+                        Swal.fire("Lỗi khi thêm sản phẩm vào giỏ hàng.");
+                    }
+                });
+            });
+        });
+    </script>
+}

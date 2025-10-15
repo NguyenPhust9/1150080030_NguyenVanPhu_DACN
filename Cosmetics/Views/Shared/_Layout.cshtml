@@ -249,9 +249,13 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.26.2/dist/sweetalert2.min.css
 					</div>
 					<div class="col-sm-3">
 						<div class="search_box pull-right">
-							<input type="text" placeholder="Tìm kiếm" />
+							<form asp-controller="Product" asp-action="Search" method="get">
+								<input type="text" placeholder="Tìm kiếm" name="searchTerm" />
+								<button class="btn btn-warning" type="submit">Tìm kiếm</button>
+							</form>
 						</div>
 					</div>
+
 				</div>
 			</div>
 		</div><!--/header-bottom-->

@@ -39,7 +39,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach (var item in Model)
+            @foreach (var item in Model.OrderBy(x => x.Id))
             {
                 <tr>
                     <td>@item.Id</td>
@@ -64,6 +64,17 @@
             }
         </tbody>
     </table>
+    @section Scripts {
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                new DataTable('#myTable', {
+                    lengthChange: false,  // ẩn "Show entries"
+                    paging: true,         // giữ phân trang
+                    info: false           // ẩn "Showing 1 to 25 of X entries"
+                });
+            });
+        </script>
+    }
     <partial name="_paging" model="@pager" />
 </body>
 </html>
