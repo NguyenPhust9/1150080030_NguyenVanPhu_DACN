@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="description" content="">
 	<meta name="author" content="">
-	<title>Home | E-Shopper</title>
+	<title>Nguyễn Phú Shop</title>
 	<link href="~/css/bootstrap.min.css" rel="stylesheet">
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
 	<link href="~/css/prettyPhoto.css" rel="stylesheet">
@@ -13,7 +13,9 @@
 	<link href="~/css/animate.css" rel="stylesheet">
 	<link href="~/css/main.css" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
-
+	<link href="
+https://cdn.jsdelivr.net/npm/sweetalert2@11.26.2/dist/sweetalert2.min.css
+" rel="stylesheet">
 	<link href="~/css/responsive.css" rel="stylesheet">
 	<!--[if lt IE 9]>
 	<script src="js/html5shiv.js"></script>
@@ -26,20 +28,20 @@
 	<link rel="apple-touch-icon-precomposed" href="images/ico/apple-touch-icon-57-precomposed.png">
 	<script src="https://maps.googleapis.com/maps/api/js"></script>
 	<style>
-		<style >
 		.card-img-top {
 			width: 100%;
-			height: 250px; /* Chiều cao cố định */
-			object-fit: cover; /* Giữ tỷ lệ, cắt nếu cần */
-		}
-		/* Chiều cao cố định cho ảnh */
-		#flash-deal .card-img-top {
-			width: 100%;
-			height: 250px; /* hoặc 300px tuỳ bạn */
-			object-fit: cover; /* giữ tỉ lệ, cắt nếu cần */
+			height: 250px;
+			object-fit: cover;
 		}
 
-		/* Đồng đều chiều cao card */
+		/* Flash deal hình ảnh */
+		#flash-deal .card-img-top {
+			width: 100%;
+			height: 250px;
+			object-fit: cover;
+		}
+
+		/* Card flash deal */
 		#flash-deal .card {
 			height: 100%;
 			display: flex;
@@ -47,6 +49,7 @@
 			justify-content: space-between;
 		}
 
+		/* Best seller slide */
 		.best-sellers-swiper .swiper-slide {
 			background: #fff;
 			border-radius: 5px;
@@ -64,6 +67,44 @@
 			flex-direction: row !important;
 		}
 
+		
+
+		/* ✅ Ô tìm kiếm */
+		.search_box input[type="text"] {
+			border: 2px solid #007bff; /* viền xanh đậm hơn cho đồng bộ nút */
+			border-radius: 6px; /* bo góc giống nút đăng nhập */
+			padding: 8px 15px;
+			font-size: 16px; /* 
+
+			color: #007bff; /* chữ xanh dương */
+			font-weight: 500;
+			outline: none;
+			background-color: transparent; /* nền trong suốt ban đầu */
+			transition: all 0.3s ease;
+			margin-left: 8px; /* tạo khoảng cách nhẹ với menu */
+		}
+
+			/* ✅ Khi hover hoặc focus */
+			.search_box input[type="text"]:hover,
+			.search_box input[type="text"]:focus {
+				background-color: #007bff; /* nền xanh */
+				color: #fff; /* chữ trắng */
+				box-shadow: 0 0 8px rgba(0, 123, 255, 0.4); /* hiệu ứng sáng nhẹ */
+			}
+
+		/* ✅ Placeholder */
+		.search_box input::placeholder {
+			color: #007bff; /* placeholder xanh nhẹ */
+			transition: color 0.3s ease;
+		}
+
+		/* ✅ Khi hover hoặc focus placeholder đổi sáng hơn */
+		.search_box input:hover::placeholder,
+		.search_box input:focus::placeholder {
+			color: #e0e0e0;
+		}
+
+
 	</style>
 
 </head>
@@ -78,7 +119,7 @@
 					<div class="col-sm-6">
 						<div class="contactinfo">
 							<ul class="nav nav-pills">
-								<li><a href="#"><i class="fa fa-phone"></i> +2 95 01 88 821</a></li>
+								<li><a href="#"><i class="fa fa-phone"></i> +0123456789</a></li>
 								<li><a href="#"><i class="fa fa-envelope"></i> nguyenphust9@gmail.com</a></li>
 							</ul>
 						</div>
@@ -132,10 +173,15 @@
 								else
 								{
 									<li>
-										<a asp-controller="Account" asp-action="Login">
-											<i class="fa fa-lock"></i> Đăng nhập
+										<a asp-controller="Account" asp-action="Login"
+										   style="display:inline-block;padding:8px 15px;border:2px solid #007bff;border-radius:6px;color:#007bff;font-weight:500;text-decoration:none;margin-left:10px;transition:all 0.3s ease;"
+										   onmouseover="this.style.backgroundColor='#007bff';this.style.color='#fff';"
+										   onmouseout="this.style.backgroundColor='transparent';this.style.color='#007bff';">
+											<i class='fa fa-lock'></i> Đăng nhập
 										</a>
 									</li>
+
+
 								}
 							</ul>
 						</div>
@@ -160,7 +206,7 @@
 						</div>
 						<div class="mainmenu pull-left">
 							<ul class="nav navbar-nav collapse navbar-collapse">
-								<li><a asp-controller="Home" class="active">Trang chủ</a></li>
+								<li><a asp-controller="Home" class="#">Trang chủ</a></li>
 								<li class="dropdown">
 									<a asp-controller="Product">Shop<i class="fa fa-angle-down"></i></a>
 									<ul role="menu" class="sub-menu">
@@ -172,22 +218,26 @@
 									</ul>
 								</li>
 								<li class="dropdown">
-									<a href="#">Blog<i class="fa fa-angle-down"></i></a>
+									<a href="#">Hệ thống cửa hàng<i class="fa fa-angle-down"></i></a>
 									<ul role="menu" class="sub-menu">
 										<li><a href="blog.html">Blog List</a></li>
 										<li><a href="blog-single.html">Blog Single</a></li>
 									</ul>
 								</li>
 								<li><a href="404.html">Bảo hành</a></li>
-								<li><a href="contact-us.html">Hỗ trợ khách hàng</a></li>
+
 							</ul>
 						</div>
 					</div>
 					<div class="col-sm-3">
 						<div class="search_box pull-right">
-							<input type="text" placeholder="Tìm kiếm" />
+							<form asp-controller="Product" asp-action="Search" method="get">
+								<input type="text" placeholder="Tìm kiếm" name="searchTerm" />
+								<button class="btn btn-warning" type="submit">Tìm kiếm</button>
+							</form>
 						</div>
 					</div>
+
 				</div>
 			</div>
 		</div><!--/header-bottom-->
@@ -323,88 +373,12 @@
 	</section>
 
 	<footer id="footer">
+		<partial name="_FooterPartial" />
+
 		<!--Footer-->
-		<div class="footer-top">
-			<div class="container">
-				<div class="row">
-					<div class="col-sm-2">
-						<div class="companyinfo">
-							<h2><span>Nguyễn</span>-Phú Shop</h2>
-							<p>Chúng tôi cung cấp sản phẩm chất lượng cao, phục vụ khách hàng tận tâm và nhanh chóng.</p>
-						</div>
-					</div>
-					<div class="col-sm-7">
-						<div class="col-sm-3">
-							<div class="video-gallery text-center">
-								<a href="#">
-									<div class="iframe-img">
-										<img src="images/kemat.jpg" alt="" />
-									</div>
-									<div class="overlay-icon">
-										<i class="fa fa-play-circle-o"></i>
-									</div>
-								</a>
-								<p>Sản phẩm nổi bật</p>
-								<h2>12 TH10 2025</h2>
-							</div>
-						</div>
+	
 
-						<div class="col-sm-3">
-							<div class="video-gallery text-center">
-								<a href="#">
-									<div class="iframe-img">
-										<img src="images/maybelinemas.jpg" alt="" />
-									</div>
-									<div class="overlay-icon">
-										<i class="fa fa-play-circle-o"></i>
-									</div>
-								</a>
-								<p>Sản phẩm nổi bật</p>
-								<h2>12 TH10 2025</h2>
-							</div>
-						</div>
-
-						<div class="col-sm-3">
-							<div class="video-gallery text-center">
-								<a href="#">
-									<div class="iframe-img">
-										<img src="images/black.jpeg" alt="" />
-									</div>
-									<div class="overlay-icon">
-										<i class="fa fa-play-circle-o"></i>
-									</div>
-								</a>
-								<p>Sản phẩm nổi bật</p>
-								<h2>12 TH10 2025</h2>
-							</div>
-						</div>
-
-						<div class="col-sm-3">
-							<div class="video-gallery text-center">
-								<a href="#">
-									<div class="iframe-img">
-										<img src="images/mahong.jpg" alt="" />
-									</div>
-									<div class="overlay-icon">
-										<i class="fa fa-play-circle-o"></i>
-									</div>
-								</a>
-								<p>Sản phẩm nổi bật</p>
-								<h2>12 TH10 2025</h2>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="address">
-							<img src="images/home/map.png" alt="" />
-							<p>505 Đại lộ S Atlantic, Virginia Beach, VA (Virginia)</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="footer-widget">
+		@* <div class="footer-widget">
 			<div class="container">
 				<div class="row">
 					<div class="col-sm-2">
@@ -469,7 +443,7 @@
 
 				</div>
 			</div>
-		</div>
+		</div> *@
 
 		<div class="footer-bottom">
 			<div class="container">
@@ -491,6 +465,22 @@
 	<script src="~/js/jquery.prettyPhoto.js"></script>
 	<script src="~/js/main.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+	<script src="
+https://cdn.jsdelivr.net/npm/sweetalert2@11.26.2/dist/sweetalert2.all.min.js
+"></script>
+	<script>
+		$(document).ready(function () {
+			var message = '@Html.Raw(TempData["success"])';
+			if (message && message.trim() !== "" && message.toLowerCase() !== "null") {
+				Swal.fire({
+					title: "Thành công!",
+					text: message,
+					icon: "success",
+					confirmButtonText: "OK"
+				});
+			}
+		});
+	</script>
 	<script>
 		const swiper = new Swiper('.best-sellers-swiper', {
 			slidesPerView: 4,

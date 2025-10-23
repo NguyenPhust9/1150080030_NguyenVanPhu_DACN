@@ -24,6 +24,7 @@
     <Folder Include="Areas\Admin\Models\" />
     <Folder Include="wwwroot\Backend\css\" />
     <Folder Include="wwwroot\Backend\image\" />
+    <Folder Include="wwwroot\media\logo\" />
     <Folder Include="wwwroot\media\products\" />
   </ItemGroup>
 

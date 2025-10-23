@@ -3,6 +3,7 @@ using Cosmetics.Models;
 using Microsoft.AspNetCore.Mvc;
 using Cosmetics.Repository;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 namespace Cosmetics.Controllers
 {
     public class HomeController : Controller
@@ -42,6 +43,10 @@ namespace Cosmetics.Controllers
 
             }
         }
-
+        public async Task<IActionResult> Contact()
+        {
+            var contact = await _dataContext.Contact.FirstAsync();
+            return View(contact);
+        }
     }
 }

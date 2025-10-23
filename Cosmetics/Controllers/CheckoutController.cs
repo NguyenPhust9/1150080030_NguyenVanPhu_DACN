@@ -1,4 +1,5 @@
-﻿using Cosmetics.Models;
+﻿using Cosmetics.Areas.Admin.Repository;
+using Cosmetics.Models;
 using Cosmetics.Repository;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -9,10 +10,11 @@ namespace Cosmetics.Controllers
     public class CheckoutController : Controller
     {
         private readonly DataContext _dataContext;
-
-        public CheckoutController(DataContext context)
+        private readonly IEmailSender _emailSender;
+        public CheckoutController(IEmailSender emailSender,DataContext context)
         {
             _dataContext = context;
+            _emailSender = emailSender;
         }
 
         public async Task<IActionResult> Checkout()
@@ -47,7 +49,12 @@ namespace Cosmetics.Controllers
                     _dataContext.SaveChanges();
                 }
                 HttpContext.Session.Remove("Cart");
-                TempData["success"] = "Checkout thành công, vui lòng chờ duyệt đơn hàng";
+                //sendEmail
+                var receiver = userEmail;
+                var subject = "Đặt hàng thành công";
+                var message = "Đặt hàng thành công";
+                await _emailSender.SendEmailAsync(receiver,subject, message);
+                TempData["success"] = "Đơn hàng đã được tạo thành công, vui lòng chờ duyệt đơn hàng";
                 return RedirectToAction("Index","Cart");
             }
             return View();

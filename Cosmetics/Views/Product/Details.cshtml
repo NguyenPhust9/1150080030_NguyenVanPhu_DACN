@@ -1,297 +1,221 @@
-﻿
-<div class="row">
-	<div class="col-sm-3">
-		@Html.Partial("_SideBarPartial")
-	</div>
+﻿@model ProductDetailsViewModel
 
-	<div class="col-sm-9 padding-right">
-		<div class="product-details">
-			<!--product-details-->
-			<div class="col-sm-5">
-				<div class="view-product">
-					<img src="~/images/@Model.Image" alt="@Model.Name" />
-					<h3>ZOOM</h3>
-				</div>
-				<div id="similar-product" class="carousel slide" data-ride="carousel">
+@{
+    ViewData["Title"] = "Chi Tiết Sản Phẩm";
+    Layout = null;
+}
 
-					<!-- Wrapper for slides -->
-					<div class="carousel-inner">
-						<div class="item active">
-							<a href=""><img src="images/product-details/similar1.jpg" alt=""></a>
-							<a href=""><img src="images/product-details/similar2.jpg" alt=""></a>
-							<a href=""><img src="images/product-details/similar3.jpg" alt=""></a>
-						</div>
-						
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success">@TempData["success"]</div>
+}
+@if (TempData["error"] != null)
+{
+    <div class="alert alert-danger">@TempData["error"]</div>
+}
 
-					</div>
+<!-- Bootstrap 5 & Font Awesome -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-					<!-- Controls -->
-					<a class="left item-control" href="#similar-product" data-slide="prev">
-						<i class="fa fa-angle-left"></i>
-					</a>
-					<a class="right item-control" href="#similar-product" data-slide="next">
-						<i class="fa fa-angle-right"></i>
-					</a>
-				</div>
+<div class="container my-5">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 col-md-4 mb-4">
+            <partial name="_SidebarPartial" />
+        </div>
 
-			</div>
-			<div class="col-sm-7">
-				<div class="product-information">
-					<!--/product-information-->
-					<h2>@Model.Name</h2>
-					<span>
-						<span>US @Model.Price</span>
-						<label>Quantity: 1</label>
-						<input type="text" value="3" />
-						<button type="button" class="btn btn-fefault cart">
-							<i class="fa fa-shopping-cart"></i>
-							Add to cart
-						</button>
-					</span>
-					<p><b>Availability:</b> In Stock</p>
-					<p><b>Condition:</b> New</p>
-					<p><b>Brand:</b> @Model.Brand.Name</p>
-					<p><b>Brand:</b> @Model.Category.Name</p>
+        <!-- Thông Tin Sản Phẩm -->
+        <div class="col-lg-9 col-md-8">
+            <div class="card mb-4 shadow-sm">
+                <div class="row g-0">
+                    <!-- Ảnh & Carousel -->
+                    <div class="col-md-5 text-center p-3">
+                        <img src="~/media/products/@Model.ProductDetails.Image" class="img-fluid rounded" alt="@Model.ProductDetails.Name" />
 
-					<a href=""><img src="images/product-details/share.png" class="share img-responsive" alt="" /></a>
-				</div><!--/product-information-->
-			</div>
-		</div><!--/product-details-->
+                        <div id="similar-product" class="carousel slide mt-3" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <div class="d-flex justify-content-around">
+                                        <img src="images/product-details/similar1.jpg" class="img-thumbnail" alt="">
+                                        <img src="images/product-details/similar2.jpg" class="img-thumbnail" alt="">
+                                        <img src="images/product-details/similar3.jpg" class="img-thumbnail" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#similar-product" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#similar-product" data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+                        </div>
+                    </div>
 
-		<div class="category-tab shop-details-tab">
-			<!--category-tab-->
-			<div class="col-sm-12">
-				<ul class="nav nav-tabs">
-					<li class ="active"><a href="#details" data-toggle="tab">Details</a></li>
-					<li><a href="#companyprofile" data-toggle="tab">Company Profile</a></li>
-					<li><a href="#tag" data-toggle="tab">Tag</a></li>
-					<li ><a href="#reviews" data-toggle="tab">Reviews (5)</a></li>
-				</ul>
-			</div>
-			<div class="tab-content">
-				<div class="tab-pane fade active in " id="details">
-					@Model.Description
+                    <!-- Chi Tiết Sản Phẩm -->
+                    <div class="col-md-7 p-4">
+                        <h2 class="fw-bold">@Model.ProductDetails.Name</h2>
+                        <h4 class="text-danger">@Model.ProductDetails.Price.ToString("#,##0 VNĐ")</h4>
 
-				<div class="tab-pane fade" id="companyprofile">
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery1.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery3.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery2.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery4.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
+                        <!-- Brand & Category -->
+                        <div class="mb-3">
+                            @if (!string.IsNullOrEmpty(Model.ProductDetails.Brand?.Name))
+                            {
+                                <span class="badge bg-primary me-2">@Model.ProductDetails.Brand.Name</span>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.ProductDetails.Category?.Name))
+                            {
+                                <span class="badge bg-secondary">@Model.ProductDetails.Category.Name</span>
+                            }
+                        </div>
 
-				<div class="tab-pane fade" id="tag">
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery1.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery2.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery3.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery4.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
+                        <!-- Số lượng & Thêm vào giỏ -->
+                        <div class="mb-3">
+                            <label for="quantity" class="form-label">Số lượng:</label>
+                            <input id="quantity" type="number" value="1" class="form-control w-25" min="1" />
+                            <button type="button" class="btn btn-primary mt-2">
+                                Thêm vào giỏ
+                            </button>
+                        </div>
 
-				<div class="tab-pane fade active in" id="reviews">
-					<div class="col-sm-12">
-						<ul>
-							<li><a href=""><i class="fa fa-user"></i>EUGEN</a></li>
-							<li><a href=""><i class="fa fa-clock-o"></i>12:41 PM</a></li>
-							<li><a href=""><i class="fa fa-calendar-o"></i>31 DEC 2014</a></li>
-						</ul>
-						<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-						<p><b>Write Your Review</b></p>
+                        <!-- Thông tin thêm -->
+                        <ul class="list-unstyled mb-3">
+                            <li><b>Tình trạng:</b> Còn hàng</li>
+                            <li><b>Đặc điểm:</b> Mới</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
 
-						<form action="#">
-							<span>
-								<input type="text" placeholder="Your Name" />
-								<input type="email" placeholder="Email Address" />
-							</span>
-							<textarea name=""></textarea>
-							<b>Rating: </b> <img src="images/product-details/rating.png" alt="" />
-							<button type="button" class="btn btn-default pull-right">
-								Submit
-							</button>
-						</form>
-					</div>
-				</div>
+            <!-- Tabs -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <ul class="nav nav-tabs card-header-tabs" id="productTab" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active" id="details-tab" data-bs-toggle="tab" data-bs-target="#details" type="button" role="tab">Chi Tiết</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="company-tab" data-bs-toggle="tab" data-bs-target="#companyprofile" type="button" role="tab">Công Ty Sản Xuất</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tag-tab" data-bs-toggle="tab" data-bs-target="#tag" type="button" role="tab">Tag</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab">Đánh Giá (5)</button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-content p-3">
+                    <!-- Chi Tiết Tab -->
+                    <div class="tab-pane fade show active" id="details" role="tabpanel">
+                        @Html.Raw(Model.ProductDetails.Description)
+                    </div>
 
-			</div>
-		</div><!--/category-tab-->
+                    <!-- Công Ty / Sản Phẩm Liên Quan -->
+                    <div class="tab-pane fade" id="companyprofile" role="tabpanel">
+                        <div class="row">
+                            @foreach (var relatedProduct in ViewBag.RelatedProducts as IEnumerable<ProductModel>)
+                            {
+                                <div class="col-md-3 mb-3">
+                                    <div class="card h-100 text-center">
+                                        <img src="~/media/products/@relatedProduct.Image" class="card-img-top" alt="@relatedProduct.Name" />
+                                        <div class="card-body">
+                                            <h6 class="card-title text-danger">@relatedProduct.Price.ToString("#,##0 VNĐ")</h6>
+                                            <p class="card-text">@relatedProduct.Name</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
 
-		<div class="recommended_items">
-			<!--recommended_items-->
-			<h2 class="title text-center">recommended items</h2>
+                    <!-- Tag Tab -->
+                    <div class="tab-pane fade" id="tag" role="tabpanel">
+                        <div class="row">
+                            @for (int i = 1; i <= 4; i++)
+                            {
+                                <div class="col-md-3 mb-3">
+                                    <div class="card h-100 text-center">
+                                        <img src="images/home/gallery@i.jpg" class="card-img-top" alt="Hình @i" />
+                                        <div class="card-body">
+                                            <h6 class="card-title text-danger">56$</h6>
+                                            <p class="card-text">Phiên bản Easy Polo</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
 
-			<div id="recommended-item-carousel" class="carousel slide" data-ride="carousel">
-				<div class="carousel-inner">
-					<div class="item active">
-						<div class="col-sm-4">
-							<div class="product-image-wrapper">
-								<div class="single-products">
-									<div class="productinfo text-center">
-										<img src="images/home/recommend1.jpg" alt="" />
-										<h2>$56</h2>
-										<p>Easy Polo Black Edition</p>
-										<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-sm-4">
-							<div class="product-image-wrapper">
-								<div class="single-products">
-									<div class="productinfo text-center">
-										<img src="images/home/recommend2.jpg" alt="" />
-										<h2>$56</h2>
-										<p>Easy Polo Black Edition</p>
-										<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-sm-4">
-							<div class="product-image-wrapper">
-								<div class="single-products">
-									<div class="productinfo text-center">
-										<img src="images/home/recommend3.jpg" alt="" />
-										<h2>$56</h2>
-										<p>Easy Polo Black Edition</p>
-										<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="item">
-						<div class="col-sm-4">
-							<div class="product-image-wrapper">
-								<div class="single-products">
-									<div class="productinfo text-center">
-										<img src="images/home/recommend1.jpg" alt="" />
-										<h2>$56</h2>
-										<p>Easy Polo Black Edition</p>
-										<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-sm-4">
-							<div class="product-image-wrapper">
-								<div class="single-products">
-									<div class="productinfo text-center">
-										<img src="images/home/recommend2.jpg" alt="" />
-										<h2>$56</h2>
-										<p>Easy Polo Black Edition</p>
-										<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-sm-4">
-							<div class="product-image-wrapper">
-								<div class="single-products">
-									<div class="productinfo text-center">
-										<img src="images/home/recommend3.jpg" alt="" />
-										<h2>$56</h2>
-										<p>Easy Polo Black Edition</p>
-										<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<a class="left recommended-item-control" href="#recommended-item-carousel" data-slide="prev">
-					<i class="fa fa-angle-left"></i>
-				</a>
-				<a class="right recommended-item-control" href="#recommended-item-carousel" data-slide="next">
-					<i class="fa fa-angle-right"></i>
-				</a>
-			</div>
-		</div><!--/recommended_items-->
+                    <!-- Đánh Giá Tab -->
+                    <div class="tab-pane fade" id="reviews" role="tabpanel">
+                        <div class="mb-3">
+                            <ul class="list-inline">
+                                <li class="list-inline-item">EUGEN</li>
+                                <li class="list-inline-item">12:41 PM</li>
+                                <li class="list-inline-item">31/12/2014</li>
+                            </ul>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit...</p>
+                        </div>
 
-	</div>
+                        <form asp-action="CommentProduct" asp-controller="Product" method="POST" autocomplete="off">
+                            <input asp-for="Rating.ProductId" type="hidden" value="@Model.ProductDetails.Id" />
+                            <input asp-for="Rating.Star" type="hidden" value="5" />
+
+                            <div class="mb-3">
+                                <label asp-for="Rating.Name" class="form-label">Tên của bạn</label>
+                                <input asp-for="Rating.Name" class="form-control" placeholder="Nhập tên..." />
+                                <span asp-validation-for="Rating.Name" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Rating.Email" class="form-label">Email</label>
+                                <input asp-for="Rating.Email" class="form-control" placeholder="Nhập email..." />
+                                <span asp-validation-for="Rating.Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Rating.Comment" class="form-label">Bình luận</label>
+                                <textarea asp-for="Rating.Comment" class="form-control" placeholder="Nhập bình luận..."></textarea>
+                                <span asp-validation-for="Rating.Comment" class="text-danger"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary float-end">Gửi đánh giá</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản Phẩm Liên Quan -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0">Sản Phẩm Liên Quan</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        @foreach (var relatedProduct in ViewBag.RelatedProducts as IEnumerable<ProductModel>)
+                        {
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100 text-center">
+                                    <a asp-action="Detail" asp-controller="Product" asp-route-Id="@relatedProduct.Id">
+                                        <img src="~/media/products/@relatedProduct.Image" class="card-img-top" alt="@relatedProduct.Name" />
+                                        <div class="card-body">
+                                            <h6 class="card-title text-danger">@relatedProduct.Price.ToString("#,##0 VNĐ")</h6>
+                                            <p class="card-text">@relatedProduct.Name</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
