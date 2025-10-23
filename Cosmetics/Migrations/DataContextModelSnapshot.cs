@@ -148,6 +148,28 @@ namespace Cosmetics.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("Cosmetics.Models.CompareModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Compare");
+                });
+
             modelBuilder.Entity("Cosmetics.Models.ContactModel", b =>
                 {
                     b.Property<string>("Name")
@@ -308,6 +330,28 @@ namespace Cosmetics.Migrations
                     b.ToTable("Ratings");
                 });
 
+            modelBuilder.Entity("Cosmetics.Models.WishlistModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Wishlist");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -440,6 +484,17 @@ namespace Cosmetics.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Cosmetics.Models.CompareModel", b =>
+                {
+                    b.HasOne("Cosmetics.Models.ProductModel", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("Cosmetics.Models.OrderDetails", b =>
                 {
                     b.HasOne("Cosmetics.Models.ProductModel", "Product")
@@ -474,6 +529,17 @@ namespace Cosmetics.Migrations
                 {
                     b.HasOne("Cosmetics.Models.ProductModel", "Product")
                         .WithMany("Ratings")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("Cosmetics.Models.WishlistModel", b =>
+                {
+                    b.HasOne("Cosmetics.Models.ProductModel", "Product")
+                        .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();

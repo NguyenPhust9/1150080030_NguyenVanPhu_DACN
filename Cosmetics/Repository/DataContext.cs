@@ -19,6 +19,8 @@ namespace Cosmetics.Repository
         public DbSet<OrderDetails> OrdersDetails { get; set; }
 
         public DbSet<ContactModel> Contact { get; set; }
+        public DbSet<WishlistModel> Wishlist { get; set; }
+        public DbSet<CompareModel> Compare { get; set; }
 
 
     }
