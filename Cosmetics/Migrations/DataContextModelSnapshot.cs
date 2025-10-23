@@ -148,6 +148,35 @@ namespace Cosmetics.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("Cosmetics.Models.ContactModel", b =>
+                {
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("LogoImg")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Map")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Name");
+
+                    b.ToTable("Contact");
+                });
+
             modelBuilder.Entity("Cosmetics.Models.OrderDetails", b =>
                 {
                     b.Property<int>("Id")

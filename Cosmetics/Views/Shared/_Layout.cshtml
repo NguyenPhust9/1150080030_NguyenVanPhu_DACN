@@ -67,25 +67,7 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.26.2/dist/sweetalert2.min.css
 			flex-direction: row !important;
 		}
 
-		.mainmenu ul.nav > li > a {
-			display: inline-block;
-			padding: 5px 5px;
-			border: 2px solid #007bff;
-			border-radius: 6px;
-			color: #007bff;
-			font-weight: 500;
-			text-decoration: none;
-			margin: 1px 1px; /* cho sát nhau hơn */
-			transition: all 0.3s ease;
-		}
-
-			/* Khi hover */
-			.mainmenu ul.nav > li > a:hover,
-			.mainmenu ul.nav > li.active > a {
-				background-color: #007bff;
-				color: #fff;
-				box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
-			}
+		
 
 		/* ✅ Ô tìm kiếm */
 		.search_box input[type="text"] {
@@ -243,7 +225,7 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.26.2/dist/sweetalert2.min.css
 									</ul>
 								</li>
 								<li><a href="404.html">Bảo hành</a></li>
-								<li><a href="contact-us.html">Hỗ trợ khách hàng</a></li>
+
 							</ul>
 						</div>
 					</div>
@@ -391,88 +373,12 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.26.2/dist/sweetalert2.min.css
 	</section>
 
 	<footer id="footer">
+		<partial name="_FooterPartial" />
+
 		<!--Footer-->
-		<div class="footer-top">
-			<div class="container">
-				<div class="row">
-					<div class="col-sm-2">
-						<div class="companyinfo">
-							<h2><span>Nguyễn</span>-Phú Shop</h2>
-							<p>Chúng tôi cung cấp sản phẩm chất lượng cao, phục vụ khách hàng tận tâm và nhanh chóng.</p>
-						</div>
-					</div>
-					<div class="col-sm-7">
-						<div class="col-sm-3">
-							<div class="video-gallery text-center">
-								<a href="#">
-									<div class="iframe-img">
-										<img src="images/kemat.jpg" alt="" />
-									</div>
-									<div class="overlay-icon">
-										<i class="fa fa-play-circle-o"></i>
-									</div>
-								</a>
-								<p>Sản phẩm nổi bật</p>
-								<h2>12 TH10 2025</h2>
-							</div>
-						</div>
+	
 
-						<div class="col-sm-3">
-							<div class="video-gallery text-center">
-								<a href="#">
-									<div class="iframe-img">
-										<img src="images/maybelinemas.jpg" alt="" />
-									</div>
-									<div class="overlay-icon">
-										<i class="fa fa-play-circle-o"></i>
-									</div>
-								</a>
-								<p>Sản phẩm nổi bật</p>
-								<h2>12 TH10 2025</h2>
-							</div>
-						</div>
-
-						<div class="col-sm-3">
-							<div class="video-gallery text-center">
-								<a href="#">
-									<div class="iframe-img">
-										<img src="images/black.jpeg" alt="" />
-									</div>
-									<div class="overlay-icon">
-										<i class="fa fa-play-circle-o"></i>
-									</div>
-								</a>
-								<p>Sản phẩm nổi bật</p>
-								<h2>12 TH10 2025</h2>
-							</div>
-						</div>
-
-						<div class="col-sm-3">
-							<div class="video-gallery text-center">
-								<a href="#">
-									<div class="iframe-img">
-										<img src="images/mahong.jpg" alt="" />
-									</div>
-									<div class="overlay-icon">
-										<i class="fa fa-play-circle-o"></i>
-									</div>
-								</a>
-								<p>Sản phẩm nổi bật</p>
-								<h2>12 TH10 2025</h2>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="address">
-							<img src="images/home/map.png" alt="" />
-							<p>505 Đại lộ S Atlantic, Virginia Beach, VA (Virginia)</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="footer-widget">
+		@* <div class="footer-widget">
 			<div class="container">
 				<div class="row">
 					<div class="col-sm-2">
@@ -537,7 +443,7 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.26.2/dist/sweetalert2.min.css
 
 				</div>
 			</div>
-		</div>
+		</div> *@
 
 		<div class="footer-bottom">
 			<div class="container">

@@ -66,15 +66,38 @@
     @section Scripts {
         <script>
             document.addEventListener('DOMContentLoaded', function () {
-                new DataTable('#myTable', {
-                    lengthChange: false,  // ẩn "Show entries"
-                    paging: true,         // giữ phân trang
-                    info: false           // ẩn "Showing 1 to 25 of X entries"
-                });
+                // Kiểm tra xem DataTable đã khởi tạo chưa, tránh lỗi reinitialise
+                if (!DataTable.instances?.some(dt => dt.table.id === 'myTable')) {
+                    new DataTable('#myTable', {
+                        layout: {
+                            topStart: {
+                                buttons: [
+                                    { extend: 'copy', text: '📋 Sao chép' },
+                                    { extend: 'csv', text: '📄 Xuất CSV' },
+                                    { extend: 'excel', text: '📊 Xuất Excel' },
+                                    { extend: 'pdf', text: '🧾 Xuất PDF' },
+                                    { extend: 'print', text: '🖨️ In' }
+                                ]
+                            }
+                        },
+                        paging: true,
+                        lengthChange: false, // ẩn "Show entries"
+                        info: false,         // ẩn "Showing 1 to 25 of X entries"
+                        language: {
+                            search: " Tìm kiếm:",
+                            zeroRecords: "Không tìm thấy kết quả phù hợp",
+                            emptyTable: "Không có dữ liệu",
+                            paginate: {
+                                next: "Trang sau",
+                                previous: "Trang trước"
+                            }
+                        }
+                    });
+                }
             });
         </script>
     }
-    <partial name="_paging" model="@pager"  />
+
     
 </body>
 </html>

@@ -18,7 +18,7 @@ namespace Cosmetics.Controllers
         {
                return View();
         }
-        public async Task<IActionResult> Detail(int Id)
+        public async Task<IActionResult> Details(int Id)
         {
             if (Id == 0) return RedirectToAction("Index");
 
