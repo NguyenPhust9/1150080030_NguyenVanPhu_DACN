@@ -18,6 +18,9 @@
                     <tr>
                         <th>#</th>
                         <th>Tên sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Đã bán</th>
+
                         <th>Mô tả</th>
                         <th>Giá</th>
                         <th>Hình ảnh</th>
@@ -33,6 +36,9 @@
                         <tr>
                             <td class="text-center">@item.Id</td>
                             <td class="fw-medium">@item.Name</td>
+                            <td ><b>@item.Quantity</b><br /><a asp-controller="Product" asp-action="AddQuantity" asp-route-Id="@item.Id">Thêm số lượng</a></td>
+                            <td><b>@item.Sold</b></td>
+
                             <td>@Html.Raw(item.Description)</td>
                             <td class="text-danger fw-semibold">@item.Price.ToString("N0") ₫</td>
                             <td class="text-center">

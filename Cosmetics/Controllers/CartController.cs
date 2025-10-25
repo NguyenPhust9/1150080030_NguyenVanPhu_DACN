@@ -2,6 +2,7 @@
 using Cosmetics.Models.ViewModels;
 using Cosmetics.Repository;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
 
 namespace Cosmetics.Controllers
@@ -69,16 +70,19 @@ namespace Cosmetics.Controllers
 
         public async Task<IActionResult> Increase(int Id)
         {
+            ProductModel product = await _dataContext.Products.Where(p => p.Id == Id).FirstOrDefaultAsync();
             List<CartItemModel> cart = HttpContext.Session.GetJSon<List<CartItemModel>>("Cart");
             CartItemModel cartItem = cart.Where(c => c.ProductId == Id).FirstOrDefault();
-            if (cartItem.Quantity >= 1)
+            if (cartItem.Quantity >= 1 && product.Quantity > cartItem.Quantity)
             {
                 ++cartItem.Quantity;
+                TempData["success"] = "Increase Product Quantity to cart successfully!";
+
             }
             else
             {
-                cart.RemoveAll(p => p.ProductId == Id);
-
+                cartItem.Quantity = product.Quantity;
+                TempData["success"] = "Maximum Product Quantity to cart successfully!";
             }
             if (cart.Count == 0)
             {

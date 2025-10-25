@@ -32,6 +32,11 @@ namespace Cosmetics.Models
         // BrandId bắt buộc
         [Required(ErrorMessage = "Bạn phải chọn thương hiệu")]
         public int BrandId { get; set; }
+        public int Quantity { get; set; }
+
+        public int Sold { get; set; }
+
+
 
         public BrandModel? Brand { get; set; }
         public ICollection<RatingModel> Ratings { get; set; } = new List<RatingModel>();

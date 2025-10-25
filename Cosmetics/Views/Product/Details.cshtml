@@ -73,9 +73,18 @@
                         <div class="mb-3">
                             <label for="quantity" class="form-label">Số lượng:</label>
                             <input id="quantity" type="number" value="1" class="form-control w-25" min="1" />
-                            <button type="button" class="btn btn-primary mt-2">
-                                Thêm vào giỏ
-                            </button>
+                            @if (Model.ProductDetails.Quantity > 0)
+                            {
+                                <button type="button" class="btn btn-primary mt-2">
+                                    Thêm vào giỏ
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-default mt-2">
+                                   Hết hàng
+                                </button>
+                            }
                         </div>
 
                         <!-- Thông tin thêm -->

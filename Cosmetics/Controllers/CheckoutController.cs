@@ -3,6 +3,7 @@ using Cosmetics.Models;
 using Cosmetics.Repository;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
 namespace Cosmetics.Controllers
@@ -45,6 +46,12 @@ namespace Cosmetics.Controllers
                     orderdetails.ProductId = cart.ProductId;
                     orderdetails.Price = cart.Price;
                     orderdetails.Quantity = cart.Quantity;
+                    //update số lượng sp
+                    var product = await _dataContext.Products.Where(p => p.Id == cart.ProductId).FirstAsync();
+                    product.Quantity -= cart.Quantity;
+                    product.Sold += cart.Quantity;
+                    _dataContext.Update(product);
+
                     _dataContext.Add(orderdetails);
                     _dataContext.SaveChanges();
                 }
