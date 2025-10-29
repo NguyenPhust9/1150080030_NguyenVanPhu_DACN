@@ -36,6 +36,7 @@ wwwroot\images\tonerlaroch.jpg
 wwwroot\images\tonerthayer.jpg
 wwwroot\images\xitkhoang.jpeg
 wwwroot\js\bootstrap.min.js
+wwwroot\js\chat.js
 wwwroot\js\contact.js
 wwwroot\js\gmaps.js
 wwwroot\js\html5shiv.js
