@@ -1,7 +1,9 @@
-﻿using Cosmetics.Models;
+﻿using Cosmetics.Areas.Admin.Repository;
+using Cosmetics.Models;
 using Cosmetics.Repository;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
 namespace Cosmetics.Controllers
@@ -9,10 +11,11 @@ namespace Cosmetics.Controllers
     public class CheckoutController : Controller
     {
         private readonly DataContext _dataContext;
-
-        public CheckoutController(DataContext context)
+        private readonly IEmailSender _emailSender;
+        public CheckoutController(IEmailSender emailSender,DataContext context)
         {
             _dataContext = context;
+            _emailSender = emailSender;
         }
 
         public async Task<IActionResult> Checkout()
@@ -43,11 +46,22 @@ namespace Cosmetics.Controllers
                     orderdetails.ProductId = cart.ProductId;
                     orderdetails.Price = cart.Price;
                     orderdetails.Quantity = cart.Quantity;
+                    //update số lượng sp
+                    var product = await _dataContext.Products.Where(p => p.Id == cart.ProductId).FirstAsync();
+                    product.Quantity -= cart.Quantity;
+                    product.Sold += cart.Quantity;
+                    _dataContext.Update(product);
+
                     _dataContext.Add(orderdetails);
                     _dataContext.SaveChanges();
                 }
                 HttpContext.Session.Remove("Cart");
-                TempData["success"] = "Checkout thành công, vui lòng chờ duyệt đơn hàng";
+                //sendEmail
+                var receiver = userEmail;
+                var subject = "Đặt hàng thành công";
+                var message = "Đặt hàng thành công";
+                await _emailSender.SendEmailAsync(receiver,subject, message);
+                TempData["success"] = "Đơn hàng đã được tạo thành công, vui lòng chờ duyệt đơn hàng";
                 return RedirectToAction("Index","Cart");
             }
             return View();

@@ -1,49 +1,135 @@
 ﻿@model IEnumerable<ProductModel>
+
 <div class="col-sm-3">
-	@Html.Partial("_SideBarPartial")
-	</div>
-	<style>
-		.product-image-wrapper{
-			height:450px;
-		}
-	</style>
+    @Html.Partial("_SideBarPartial")
+</div>
+
+<style>
+    .product-image-wrapper {
+        height: 450px;
+        margin-bottom: 20px;
+        position: relative;
+        border: 1px solid #f0f0f0;
+        padding: 10px;
+        background: #fff;
+    }
+
+    .single-products img {
+        max-height: 200px;
+        object-fit: cover;
+    }
+
+    .productinfo h2 {
+        margin: 10px 0;
+        color: #fe980f;
+    }
+
+    .choose {
+        margin-top: 10px;
+    }
+
+        .choose a {
+            margin: 0 5px;
+        }
+</style>
+
 <div class="col-sm-9 padding-right">
-	<div class="features_items">
-		<!--features_items-->
-			
-		<h2 class="title text-center">Features Items</h2>
-			@foreach (var item in Model)
-			{
+    <div class="features_items">
+        <h2 class="title text-center">Features Items</h2>
 
-				<div class="col-sm-4">
-					<div class="product-image-wrapper">
-						
-						<div class="single-products">
-							<div class="productinfo text-center">
-							<a asp-action="Details" asp-controller="Product" asp-route-Id="@item.Id">
+        @foreach (var item in Model)
+        {
+            <div class="col-sm-4">
+                <div class="product-image-wrapper">
+                    <div class="single-products">
+                        <div class="productinfo text-center">
+                            <a asp-action="Details" asp-controller="Product" asp-route-id="@item.Id">
+                                <img src="~/media/products/@item.Image" alt="@item.Name" class="img-responsive" />
+                                <p>@item.Name</p>
+                                <p>Danh mục: @item.Category?.Name</p>
+                                <p>Thương hiệu: @item.Brand?.Name</p>
+                            </a>
+                            <h2>@item.Price.ToString("N0") ₫</h2>
+                            @if(item.Quantity>0){
+                            <button class="btn btn-default add-to-cart" data-product-id="@item.Id">
+                                <i class="fa fa-shopping-cart"></i> Thêm giỏ hàng
+                                </button>
+                            }
+                            else
+                            {
+                                
+                             <button class="btn btn-default   " >
+                                    <i class="fa fa-shopping-cart">  </i>
+                                Hết hàng
+                                </button>}
+                              
+     
+                        </div>
+                    </div>
 
-								<img src="~/media/products/@item.Image" alt="@item.Name" width="100%"/>
-							
-							<p>@item.Name</p>
-							<p>Danh mục :@item.Category.Name</p>
-							<p>Thương hiệu :@item.Brand.Name</p></a>
-							<h2>@item.Price.ToString("N0")₫</h2>
-							<a class="btn btn-default add-to-cart" asp-action="Add" asp-controller="Cart" asp-route-Id="@item.Id"><i class="fa fa-shopping-cart"></i>Thêm vào giỏ</a>
-							</div>
-						</div>
-					
-						<div class="choose">
-							<ul class="nav nav-pills nav-justified">
-								<li><a href="#"><i class="fa fa-plus-square"></i>Add to wishlist</a></li>
-								<li><a href="#"><i class="fa fa-plus-square"></i>Add to compare</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-				 
-			}
-
-	</div><!--features_items-->
-
+                    <div class="choose text-center">
+                        <a href="#" class="btn btn-outline-warning btn-sm add-btn-wishlist" data-product_id="@item.Id">
+                            <i class="fa fa-heart"></i> Yêu thích
+                        </a>
+                        <a href="#" class="btn btn-outline-info btn-sm add-btn-compare" data-product_id="@item.Id">
+                            <i class="fa fa-exchange"></i> So sánh
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div><!--features_items-->
 </div>
-</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            // Thêm giỏ hàng
+            $('.add-to-cart').click(function () {
+                var id = $(this).data("product-id");
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("Add", "Cart")",
+                    data: { Id: id },
+                    success: function (result) {
+                        if (result) Swal.fire("Thêm giỏ hàng thành công.");
+                        else Swal.fire("Không thể thêm sản phẩm vào giỏ.");
+                    },
+                    error: function () { Swal.fire("Lỗi khi thêm sản phẩm vào giỏ hàng."); }
+                });
+            });
+
+            // Thêm yêu thích
+            $('.add-btn-wishlist').click(function (e) {
+                e.preventDefault();
+                var Id = $(this).data("product_id");
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("AddWishlist", "Home")",
+                    data: { Id: Id },
+                    success: function (result) {
+                        if (result) Swal.fire("Thêm yêu thích sản phẩm thành công.");
+                    },
+                    error: function () { Swal.fire("Lỗi khi thêm yêu thích."); }
+                });
+            });
+
+            // Thêm so sánh
+            $('.add-btn-compare').click(function (e) {
+                e.preventDefault();
+                var Id = $(this).data("product_id");
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("AddCompare", "Home")",
+                    data: { Id: Id },
+                    success: function (result) {
+                        if (result) Swal.fire("Thêm so sánh thành công.");
+                    },
+                    error: function () { Swal.fire("Lỗi khi thêm so sánh."); }
+                });
+            });
+
+        });
+    </script>
+}
