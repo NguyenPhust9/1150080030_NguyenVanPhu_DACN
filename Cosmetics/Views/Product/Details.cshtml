@@ -1,297 +1,352 @@
-﻿
-<div class="row">
-	<div class="col-sm-3">
-		@Html.Partial("_SideBarPartial")
-	</div>
+﻿@model ProductDetailsViewModel
+@{
+    ViewData["Title"] = "Chi Tiết Sản Phẩm";
+    Layout = "_Layout";
+}
 
-	<div class="col-sm-9 padding-right">
-		<div class="product-details">
-			<!--product-details-->
-			<div class="col-sm-5">
-				<div class="view-product">
-					<img src="~/images/@Model.Image" alt="@Model.Name" />
-					<h3>ZOOM</h3>
-				</div>
-				<div id="similar-product" class="carousel slide" data-ride="carousel">
+@section Styles {
+    <style>
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            font-family: "Segoe UI", sans-serif;
+            padding-top: 70px;
+        }
 
-					<!-- Wrapper for slides -->
-					<div class="carousel-inner">
-						<div class="item active">
-							<a href=""><img src="images/product-details/similar1.jpg" alt=""></a>
-							<a href=""><img src="images/product-details/similar2.jpg" alt=""></a>
-							<a href=""><img src="images/product-details/similar3.jpg" alt=""></a>
-						</div>
-						
+        /* Banner */
+        .banner-section {
+            position: relative;
+            height: 420px;
+            overflow: hidden;
+            margin-bottom: 0;
+        }
 
-					</div>
+            .banner-section img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                filter: brightness(0.85);
+                transition: transform 0.6s ease;
+            }
 
-					<!-- Controls -->
-					<a class="left item-control" href="#similar-product" data-slide="prev">
-						<i class="fa fa-angle-left"></i>
-					</a>
-					<a class="right item-control" href="#similar-product" data-slide="next">
-						<i class="fa fa-angle-right"></i>
-					</a>
-				</div>
+            .banner-section:hover img {
+                transform: scale(1.03);
+                filter: brightness(1);
+            }
 
-			</div>
-			<div class="col-sm-7">
-				<div class="product-information">
-					<!--/product-information-->
-					<h2>@Model.Name</h2>
-					<span>
-						<span>US @Model.Price</span>
-						<label>Quantity: 1</label>
-						<input type="text" value="3" />
-						<button type="button" class="btn btn-fefault cart">
-							<i class="fa fa-shopping-cart"></i>
-							Add to cart
-						</button>
-					</span>
-					<p><b>Availability:</b> In Stock</p>
-					<p><b>Condition:</b> New</p>
-					<p><b>Brand:</b> @Model.Brand.Name</p>
-					<p><b>Brand:</b> @Model.Category.Name</p>
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            color: #fff;
+        }
 
-					<a href=""><img src="images/product-details/share.png" class="share img-responsive" alt="" /></a>
-				</div><!--/product-information-->
-			</div>
-		</div><!--/product-details-->
+            .banner-overlay h2 {
+                font-size: 2.5rem;
+                font-weight: 700;
+                margin-bottom: 10px;
+                text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+            }
 
-		<div class="category-tab shop-details-tab">
-			<!--category-tab-->
-			<div class="col-sm-12">
-				<ul class="nav nav-tabs">
-					<li class ="active"><a href="#details" data-toggle="tab">Details</a></li>
-					<li><a href="#companyprofile" data-toggle="tab">Company Profile</a></li>
-					<li><a href="#tag" data-toggle="tab">Tag</a></li>
-					<li ><a href="#reviews" data-toggle="tab">Reviews (5)</a></li>
-				</ul>
-			</div>
-			<div class="tab-content">
-				<div class="tab-pane fade active in " id="details">
-					@Model.Description
+            .banner-overlay p {
+                font-size: 1.1rem;
+                color: #f1f1f1;
+                max-width: 600px;
+            }
 
-				<div class="tab-pane fade" id="companyprofile">
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery1.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery3.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery2.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery4.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
+        .btn-banner {
+            margin-top: 20px;
+            background: linear-gradient(45deg, #ff4b2b, #ff416c);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
 
-				<div class="tab-pane fade" id="tag">
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery1.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery2.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery3.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="product-image-wrapper">
-							<div class="single-products">
-								<div class="productinfo text-center">
-									<img src="images/home/gallery4.jpg" alt="" />
-									<h2>$56</h2>
-									<p>Easy Polo Black Edition</p>
-									<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
+            .btn-banner:hover {
+                background: linear-gradient(45deg, #ff416c, #ff4b2b);
+                transform: translateY(-2px);
+            }
 
-				<div class="tab-pane fade active in" id="reviews">
-					<div class="col-sm-12">
-						<ul>
-							<li><a href=""><i class="fa fa-user"></i>EUGEN</a></li>
-							<li><a href=""><i class="fa fa-clock-o"></i>12:41 PM</a></li>
-							<li><a href=""><i class="fa fa-calendar-o"></i>31 DEC 2014</a></li>
-						</ul>
-						<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-						<p><b>Write Your Review</b></p>
+        /* Product detail */
+        .product-detail {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            padding: 2rem;
+            margin-top: 50px;
+        }
 
-						<form action="#">
-							<span>
-								<input type="text" placeholder="Your Name" />
-								<input type="email" placeholder="Email Address" />
-							</span>
-							<textarea name=""></textarea>
-							<b>Rating: </b> <img src="images/product-details/rating.png" alt="" />
-							<button type="button" class="btn btn-default pull-right">
-								Submit
-							</button>
-						</form>
-					</div>
-				</div>
+        .product-image img {
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 10px;
+            background-color: #fff;
+            border: 1px solid #eee;
+            padding: 10px;
+            transition: transform 0.3s ease;
+        }
 
-			</div>
-		</div><!--/category-tab-->
+            .product-image img:hover {
+                transform: scale(1.05);
+            }
 
-		<div class="recommended_items">
-			<!--recommended_items-->
-			<h2 class="title text-center">recommended items</h2>
+        .price {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #e60023;
+        }
 
-			<div id="recommended-item-carousel" class="carousel slide" data-ride="carousel">
-				<div class="carousel-inner">
-					<div class="item active">
-						<div class="col-sm-4">
-							<div class="product-image-wrapper">
-								<div class="single-products">
-									<div class="productinfo text-center">
-										<img src="images/home/recommend1.jpg" alt="" />
-										<h2>$56</h2>
-										<p>Easy Polo Black Edition</p>
-										<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-sm-4">
-							<div class="product-image-wrapper">
-								<div class="single-products">
-									<div class="productinfo text-center">
-										<img src="images/home/recommend2.jpg" alt="" />
-										<h2>$56</h2>
-										<p>Easy Polo Black Edition</p>
-										<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-sm-4">
-							<div class="product-image-wrapper">
-								<div class="single-products">
-									<div class="productinfo text-center">
-										<img src="images/home/recommend3.jpg" alt="" />
-										<h2>$56</h2>
-										<p>Easy Polo Black Edition</p>
-										<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="item">
-						<div class="col-sm-4">
-							<div class="product-image-wrapper">
-								<div class="single-products">
-									<div class="productinfo text-center">
-										<img src="images/home/recommend1.jpg" alt="" />
-										<h2>$56</h2>
-										<p>Easy Polo Black Edition</p>
-										<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-sm-4">
-							<div class="product-image-wrapper">
-								<div class="single-products">
-									<div class="productinfo text-center">
-										<img src="images/home/recommend2.jpg" alt="" />
-										<h2>$56</h2>
-										<p>Easy Polo Black Edition</p>
-										<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-sm-4">
-							<div class="product-image-wrapper">
-								<div class="single-products">
-									<div class="productinfo text-center">
-										<img src="images/home/recommend3.jpg" alt="" />
-										<h2>$56</h2>
-										<p>Easy Polo Black Edition</p>
-										<button type="button" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</button>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<a class="left recommended-item-control" href="#recommended-item-carousel" data-slide="prev">
-					<i class="fa fa-angle-left"></i>
-				</a>
-				<a class="right recommended-item-control" href="#recommended-item-carousel" data-slide="next">
-					<i class="fa fa-angle-right"></i>
-				</a>
-			</div>
-		</div><!--/recommended_items-->
+        /* Quantity */
+        .quantity-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
 
-	</div>
+        .quantity-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .quantity-btn {
+            background-color: #f1f1f1;
+            border: none;
+            width: 36px;
+            height: 36px;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .quantity-btn:hover {
+                background-color: #e9ecef;
+            }
+
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border: none;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        /* Buttons */
+        .btn-add-cart, .btn-buy-now {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-add-cart {
+            background: linear-gradient(45deg, #ff4b2b, #ff416c);
+            color: #fff;
+        }
+
+            .btn-add-cart:hover {
+                background: linear-gradient(45deg, #ff416c, #ff4b2b);
+                transform: translateY(-2px);
+            }
+
+        .btn-buy-now {
+            background: linear-gradient(45deg, #ff9900, #ff6600);
+            color: #fff;
+        }
+
+            .btn-buy-now:hover {
+                background: linear-gradient(45deg, #ff6600, #ff9900);
+                transform: translateY(-2px);
+            }
+
+        .nav-tabs .nav-link.active {
+            border-bottom: 3px solid #e60023;
+            color: #e60023;
+        }
+
+        .tab-content {
+            background: #fff;
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* Related section & reviews */
+        .related-products, .reviews-section {
+            margin-top: 60px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+        }
+
+            .related-products h4, .reviews-section h4 {
+                font-weight: 700;
+                color: #222;
+                border-bottom: 2px solid #ff416c;
+                padding-bottom: 10px;
+                margin-bottom: 30px;
+            }
+
+        .related-card {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+            .related-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            }
+    </style>
+}
+
+<!-- 🖼️ Banner -->
+<div class="banner-section">
+    <img src="~/assets/images/banner1.jpg" alt="Banner Sản Phẩm" />
+    <div class="banner-overlay">
+        <h2>Bộ Sưu Tập Mới 💖</h2>
+        <p>Khám phá các sản phẩm chăm sóc sắc đẹp chính hãng, chất lượng cao.</p>
+        <a href="/Home/Sale" class="btn-banner">Mua Ngay</a>
+    </div>
 </div>
+
+<!-- 🧴 Chi tiết sản phẩm -->
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="product-detail mb-4">
+                <div class="row g-4 align-items-center">
+                    <!-- Ảnh -->
+                    <div class="col-md-5 text-center product-image">
+                        <img src="~/media/products/@Model.ProductDetails.Image"
+                             alt="@Model.ProductDetails.Name"
+                             class="img-fluid" />
+                    </div>
+
+                    <!-- Thông tin -->
+                    <div class="col-md-7">
+                        <h2 class="fw-bold mb-2">@Model.ProductDetails.Name</h2>
+                        <p class="text-muted mb-1">Danh mục: <strong>@Model.ProductDetails.Category?.Name</strong></p>
+                        <p class="text-muted mb-1">Thương hiệu: <strong>@Model.ProductDetails.Brand?.Name</strong></p>
+
+                        <div class="price mb-3">@Model.ProductDetails.Price.ToString("#,##0 VNĐ")</div>
+
+                        <form asp-controller="Cart" method="post" id="cartForm">
+                            <input type="hidden" name="id" value="@Model.ProductDetails.Id" />
+
+                            <div class="quantity-group">
+                                <label for="quantity" class="fw-semibold">Số lượng:</label>
+                                <div class="quantity-wrapper">
+                                    <button type="button" class="quantity-btn" id="decrease">–</button>
+                                    <input id="quantity" name="quantity" type="number" value="1" min="1" class="quantity-input" />
+                                    <button type="button" class="quantity-btn" id="increase">+</button>
+                                </div>
+                            </div>
+
+                            @if (Model.ProductDetails.Quantity > 0)
+                            {
+                                <button formaction="/Cart/Add" type="submit" class="btn btn-add-cart me-2">
+                                    <i class="bi bi-cart-plus"></i> Thêm vào giỏ
+                                </button>
+
+                                <button formaction="/Cart/BuyNow" type="submit" class="btn btn-buy-now">
+                                    <i class="bi bi-lightning-charge"></i> Mua ngay
+                                </button>
+                            }
+                            else
+                            {
+                                <button class="btn btn-outline-secondary" disabled>Hết hàng</button>
+                            }
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🔹 Tabs chỉ hiển thị mô tả -->
+            <ul class="nav nav-tabs" id="productTab" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#details">Chi Tiết Sản Phẩm</button>
+                </li>
+            </ul>
+
+            <div class="tab-content p-4 bg-white rounded-bottom shadow-sm">
+                <div class="tab-pane fade show active" id="details">
+                    @Html.Raw(Model.ProductDetails.Description)
+                </div>
+            </div>
+
+            <!-- 🧴 Sản phẩm liên quan -->
+            <div class="related-products mt-5">
+                <h4><i class="bi bi-bag-heart"></i> Sản phẩm liên quan</h4>
+                <div class="row g-4">
+                    @foreach (var item in ViewBag.RelatedProducts as IEnumerable<ProductModel>)
+                    {
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card related-card text-center">
+                                <img src="~/media/products/@item.Image" class="card-img-top" alt="@item.Name" />
+                                <div class="card-body">
+                                    <h6 class="text-danger">@item.Price.ToString("#,##0 VNĐ")</h6>
+                                    <p class="card-text">@item.Name</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- 💬 Đánh giá -->
+            <div class="reviews-section mt-5">
+                <h4><i class="bi bi-chat-dots"></i> Đánh giá sản phẩm</h4>
+                <form asp-action="CommentProduct" asp-controller="Product" method="POST" class="mt-3">
+                    <input asp-for="Rating.ProductId" type="hidden" value="@Model.ProductDetails.Id" />
+                    <input asp-for="Rating.Star" type="hidden" value="5" />
+
+                    <div class="mb-3">
+                        <label asp-for="Rating.Name" class="form-label">Tên của bạn</label>
+                        <input asp-for="Rating.Name" class="form-control" placeholder="Nhập tên..." />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Rating.Comment" class="form-label">Bình luận</label>
+                        <textarea asp-for="Rating.Comment" class="form-control" rows="3" placeholder="Nhập bình luận..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger"><i class="bi bi-send"></i> Gửi đánh giá</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const quantityInput = document.getElementById("quantity");
+        document.getElementById("increase").addEventListener("click", () => {
+            quantityInput.value = parseInt(quantityInput.value || 1) + 1;
+        });
+        document.getElementById("decrease").addEventListener("click", () => {
+            const current = parseInt(quantityInput.value || 1);
+            if (current > 1) quantityInput.value = current - 1;
+        });
+    </script>
+
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}
