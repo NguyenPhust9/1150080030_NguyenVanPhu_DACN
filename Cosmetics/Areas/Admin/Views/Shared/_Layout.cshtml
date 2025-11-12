@@ -95,12 +95,15 @@
                         <ul class="nav navbar-nav collapse navbar-collapse">
                             <li><a asp-area="Admin" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
                             <li><a asp-area="Admin" asp-controller="Product" asp-action="Index">Sản phẩm</a></li>
+                            <li><a asp-area="Admin" asp-controller="Shipping" asp-action="Index">Vận chuyển</a></li>
+
                             <li><a asp-area="Admin" asp-controller="Category" asp-action="Index">Danh mục</a></li>
                             <li><a asp-area="Admin" asp-controller="Brand" asp-action="Index">Thương hiệu</a></li>
                             <li><a asp-area="Admin" asp-controller="Order" asp-action="Index">Đơn hàng</a></li>
                             <li><a asp-area="Admin" asp-controller="User" asp-action="Index">Người dùng</a></li>
                             <li><a asp-area="Admin" asp-controller="Role" asp-action="Index">Phân Quyền</a></li>
                             <li><a asp-area="Admin" asp-controller="Contact" asp-action="Index">Liên Hệ</a></li>
+
                         </ul>
                     </div>
                 </div>
@@ -140,5 +143,80 @@
     </script>
 
     @await RenderSectionAsync("Scripts", required: false)
+    <!-- ========== NÚT CHAT NỔI ADMIN ========== -->
+    <a href="/Admin/Chat/Index" id="chat-floating-btn" title="Chat với khách hàng">
+        💬
+        <span id="chat-badge">0</span>
+    </a>
+
+    <!-- CSS cho nút chat -->
+    <style>
+        #chat-floating-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #007bff;
+            color: white;
+            font-size: 26px;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            text-align: center;
+            line-height: 60px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            text-decoration: none;
+            z-index: 1050;
+            transition: all 0.3s ease;
+        }
+
+            #chat-floating-btn:hover {
+                background: #0056b3;
+                transform: scale(1.1);
+            }
+
+        #chat-badge {
+            position: absolute;
+            top: 6px;
+            right: 10px;
+            background: red;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 50%;
+            padding: 2px 6px;
+            display: none;
+        }
+    </style>
+
+    <!-- SignalR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+
+    <script>
+        // ==========================
+        // Nút chat realtime
+        // ==========================
+        const connection = new signalR.HubConnectionBuilder().withUrl("/chathub").build();
+        const badge = document.getElementById("chat-badge");
+        let unreadCount = 0;
+
+        // Nhận thông báo khi có user mới nhắn tin
+        connection.on("NotifyNewMessage", (sender, message) => {
+            unreadCount++;
+            badge.textContent = unreadCount;
+            badge.style.display = "inline";
+        });
+
+        // Reset số tin chưa đọc khi admin vào trang chat
+        if (window.location.pathname.toLowerCase().includes("/admin/chat")) {
+            unreadCount = 0;
+            badge.style.display = "none";
+        }
+
+        connection.start()
+            .then(() => console.log("✅ SignalR connected (chat notification ready)"))
+            .catch(err => console.error("❌ SignalR error:", err));
+    </script>
+    <!-- ========== HẾT NÚT CHAT NỔI ADMIN ========== -->
+
 </body>
 </html>

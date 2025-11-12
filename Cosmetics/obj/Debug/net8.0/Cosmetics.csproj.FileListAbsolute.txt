@@ -284,3 +284,8 @@ G:\DACN\Cosmetics\Cosmetics\bin\Debug\net8.0\UglyToad.PdfPig.Package.dll
 G:\DACN\Cosmetics\Cosmetics\bin\Debug\net8.0\UglyToad.PdfPig.Tokenization.dll
 G:\DACN\Cosmetics\Cosmetics\bin\Debug\net8.0\UglyToad.PdfPig.Tokens.dll
 G:\DACN\Cosmetics\Cosmetics\bin\Debug\net8.0\UglyToad.PdfPig.dll
+G:\DACN\Cosmetics\Cosmetics\bin\Debug\net8.0\NetTopologySuite.dll
+G:\DACN\Cosmetics\Cosmetics\bin\Debug\net8.0\NetTopologySuite.IO.PostGis.dll
+G:\DACN\Cosmetics\Cosmetics\bin\Debug\net8.0\Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite.dll
+G:\DACN\Cosmetics\Cosmetics\bin\Debug\net8.0\Npgsql.NetTopologySuite.dll
+G:\DACN\Cosmetics\Cosmetics\obj\Debug\net8.0\EFCoreNpgsqlNetTopologySuite.cs

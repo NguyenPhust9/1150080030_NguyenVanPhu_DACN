@@ -722,6 +722,22 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Cosmetics.Controllers.ChatController",
+    "Method": "GetChatHistory",
+    "RelativePath": "chat/history/{userId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Cosmetics.Controllers.QueryController",
     "Method": "Post",
     "RelativePath": "query",

@@ -4,7 +4,6 @@ namespace Cosmetics.Controllers
 {
     public class ChatPageController : Controller
     {
-        // Khi truy cập /chat → render view
         [HttpGet("/chat")]
         public IActionResult Index()
         {

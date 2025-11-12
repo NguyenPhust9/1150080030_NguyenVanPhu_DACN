@@ -8,6 +8,7 @@
 	}
 </style>
 <div class="col-sm-9 padding-right">
+	<partial name="_FilterProductsPartial" />
 	<div class="features_items">
 		<!--features_items-->
 
@@ -51,6 +52,20 @@
 		}
 
 	</div><!--features_items-->
+	<script type="text/javascript">
+		$(document).ready(function () {
 
+			$('#sort_by').on('change', function () {
+
+				var url = $(this).val();
+				// alert(url);
+				if (url) {
+					window.location = url;
+				}
+				return false;
+			});
+
+		});
+	</script>
 </div>
 </div>

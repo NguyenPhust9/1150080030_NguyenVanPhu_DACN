@@ -74,6 +74,10 @@
               "target": "Package",
               "version": "[9.0.4, )"
             },
+            "Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            },
             "OpenAI": {
               "target": "Package",
               "version": "[2.5.0, )"

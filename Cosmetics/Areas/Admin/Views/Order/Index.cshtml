@@ -11,6 +11,8 @@
         <tr>
             <th>#</th>
             <th>Mã đơn hàng</th>
+            <th>Giá vận chuyển</th>
+
             <th>Tên</th>
             <th>Ngày đặt hàng</th>
             <th>Trạng thái</th>
@@ -23,6 +25,8 @@
             <tr>
                 <th>#</th>
                 <th scope="row">@item.OrderCode</th>
+                <th scope="row">@item.ShippingCost.ToString("#,##0 VNĐ")</th>
+
                 <td>@item.UserName</td>
              <td>@item.CreatedDate</td>
              <td>

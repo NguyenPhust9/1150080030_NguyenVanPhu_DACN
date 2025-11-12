@@ -23,6 +23,10 @@ namespace Cosmetics.Repository
         public DbSet<CompareModel> Compare { get; set; }
         public DbSet<ProductQuantityModel> ProductQuantities { get; set; }
 
+        public DbSet<ShippingModel> Shippings { get; set; }
+        public DbSet<ChatMessage> ChatMessages { get; set; }
+        public DbSet<Store> Stores { get; set; }
+
 
     }
 }

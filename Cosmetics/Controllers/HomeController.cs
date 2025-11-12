@@ -137,5 +137,15 @@ namespace Cosmetics.Controllers
             }
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
+        public IActionResult Sale()
+        {
+            var saleProducts = _dataContext.Products
+                .Where(p => p.Price < 200000)
+                .Include("Category")
+                .Include("Brand")
+                .ToList();
+
+            return View(saleProducts);
+        }
     }
 }

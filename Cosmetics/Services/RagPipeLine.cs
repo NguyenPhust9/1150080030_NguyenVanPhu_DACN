@@ -70,7 +70,7 @@ namespace Cosmetics.Services
 
             // Step 3: Get the answer from the LLM
             var answer = await _llmChatProvider.AskAsync(systemPrompt, userPrompt, cancellationToken);
-            answer += "\n\nSources:\n" + citations;
+           // answer += "\n\nSources:\n" + citations;
 
             var respHits = dedupedHits.Select(h => new QueryHit(h.Id, h.Score, h.Text, h.Source)).ToList();
 

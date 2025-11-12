@@ -80,7 +80,7 @@ namespace Cosmetics.Controllers
                             completion.Content != null && completion.Content.Count > 0
                                 ? completion.Content[0].Text
                                 : string.Empty;
-                        reply += BuildCitations(lastHits);
+                     //   reply += BuildCitations(lastHits);
                         return Ok(new { reply });
 
                     case ChatFinishReason.ToolCalls:

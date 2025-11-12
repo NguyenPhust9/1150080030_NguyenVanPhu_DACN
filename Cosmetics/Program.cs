@@ -1,5 +1,6 @@
 ﻿using Cosmetics;
 using Cosmetics.Areas.Admin.Repository;
+using Cosmetics.Hubs; // 👈 Thêm dòng này
 using Cosmetics.Models;
 using Cosmetics.Repository;
 using Cosmetics.Services;
@@ -13,12 +14,16 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OpenAI.Chat;
 using OpenAI.Embeddings;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Infrastructure; // cho UseNetTopologySuite()
 
 var builder = WebApplication.CreateBuilder(args);
 
 // ================== DATABASE ==================
 builder.Services.AddDbContext<DataContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("PostgresConnection")));
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("PostgresConnection"),
+        o => o.UseNetTopologySuite() // ✅ Bắt buộc để map cột "location" (PostGIS Point)
+    ));
 
 // ================== EMAIL SERVICE ==================
 builder.Services.AddSingleton<IEmailSender, EmailSender>();
@@ -33,11 +38,10 @@ builder.Services.AddSingleton(configuration);
 builder.Services.AddHttpClient();
 
 // ================== OPENAI / LLM ==================
-// Lưu ý: ChatClient Singleton, OpenAIChatProvider Singleton
 if (configuration.Provider == "OpenAI")
 {
     builder.Services.AddSingleton<ILlmChatProvider, OpenAIChatProvider>();
-    builder.Services.AddSingleton<IEmbeddingProvider, OpenAIEmbeddingProvider>(); 
+    builder.Services.AddSingleton<IEmbeddingProvider, OpenAIEmbeddingProvider>();
 
     builder.Services.AddSingleton(new ChatClient(configuration.OpenAI.ChatModel, configuration.OpenAI.ApiKey));
     builder.Services.AddSingleton(new EmbeddingClient(configuration.OpenAI.EmbedModel, configuration.OpenAI.ApiKey));
@@ -49,14 +53,14 @@ else
 }
 
 // ================== RAG PIPELINE ==================
-// Vì tất cả dependency đều Singleton → RagPipeline Singleton
 builder.Services.AddSingleton<IQdrantClient, QdrantHttpClient>();
 builder.Services.AddSingleton<RagPipeline>();
 builder.Services.Configure<FormOptions>(o =>
 {
-    o.MultipartBodyLengthLimit = 1024L * 1024L * 200L;//200MB
+    o.MultipartBodyLengthLimit = 1024L * 1024L * 200L; //200MB
 });
-builder.Services.AddSingleton<SearchDocsTool>();// tool service
+builder.Services.AddSingleton<SearchDocsTool>(); // tool service
+
 // ================== MVC + SWAGGER ==================
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -68,6 +72,9 @@ builder.Services.AddSwaggerGen(c =>
         Version = "v1"
     });
 });
+
+builder.Services.AddSignalR(); // 👈 Thêm dòng này để đăng ký SignalR
+
 builder.Services.AddControllersWithViews();
 
 // ================== SESSION + IDENTITY ==================
@@ -138,6 +145,9 @@ app.MapControllerRoute(
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+// 👇 Đăng ký ChatHub tại đây
+app.MapHub<ChatHub>("/chathub");
 
 // ================== SEED DATABASE ==================
 using (var scope = app.Services.CreateScope())
