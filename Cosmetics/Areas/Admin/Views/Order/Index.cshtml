@@ -11,6 +11,9 @@
         <tr>
             <th>#</th>
             <th>Mã đơn hàng</th>
+            <th>Giá vận chuyển</th>
+            <th>Giảm giá</th>
+
             <th>Tên</th>
             <th>Ngày đặt hàng</th>
             <th>Trạng thái</th>
@@ -23,9 +26,14 @@
             <tr>
                 <th>#</th>
                 <th scope="row">@item.OrderCode</th>
+                <th scope="row">@item.ShippingCost.ToString("#,##0 VNĐ")</th>
+                <th scope="row">@item.CouponCode</th>
+
+                
+
                 <td>@item.UserName</td>
-             <td>@item.CreatedDate</td>
-             <td>
+                <td>@item.CreatedDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
                     @if (@item.Status == 1)
                     {
                         <span class="text text-success">Đơn hàng mới</span>
