@@ -3,450 +3,68 @@
   "WorkspaceRootPath": "G:\\DACN\\Cosmetics\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\stores\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\stores\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251112175849_AddStoreDetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Cosmetics\\Migrations\\20251112175849_AddStoreDetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251112172336_UpdateStoreWithImageUrl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Cosmetics\\Migrations\\20251112172336_UpdateStoreWithImageUrl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\controllers\\storescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\controllers\\storescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251112052821_updatedatabasewithstorelocation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251112052821_updatedatabasewithstorelocation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251112051219_addstorestable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251112051219_addstorestable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\repository\\datacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\repository\\datacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\shared\\components\\brands\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\shared\\components\\brands\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\shared\\components\\categories\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\shared\\components\\categories\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\category\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\category\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\shared\\_sidebarpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\shared\\_sidebarpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\product\\search.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\product\\search.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\shared\\_notificationpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\shared\\_notificationpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\repository\\components\\categoriesviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\repository\\components\\categoriesviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\chat\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\chat\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\controllers\\checkoutcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\controllers\\checkoutcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\order\\vieworder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\order\\vieworder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\shipping\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\shipping\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\chat\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\chat\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\ordermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\ordermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\brand\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\brand\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\controllers\\querycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\controllers\\querycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\controllers\\chatpagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\controllers\\chatpagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\controllers\\ingestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\controllers\\ingestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\controllers\\ragchatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\controllers\\ragchatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\home\\notfound.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\home\\notfound.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\hubs\\chathub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\hubs\\chathub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\checkout\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\checkout\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\chatmessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\chatmessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\viewmodels\\cartitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\viewmodels\\cartitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\viewmodels\\productdetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\viewmodels\\productdetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\home\\sale.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\home\\sale.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\home\\wishlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\home\\wishlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\services\\tools\\searchdocstool.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\services\\tools\\searchdocstool.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\services\\text\\pdftextextractor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\services\\text\\pdftextextractor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\categorymodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\categorymodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\shared\\_filterproductspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\shared\\_filterproductspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\controllers\\shippingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\controllers\\shippingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\repository\\sessionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\repository\\sessionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\repository\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\repository\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\ordermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\ordermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\orderdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\orderdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\controllers\\rolecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\controllers\\rolecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\controllers\\brandcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\controllers\\brandcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\brand\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\brand\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\shippingmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\shippingmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\services\\text\\textchunker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\services\\text\\textchunker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\wwwroot\\js\\chat.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\wwwroot\\js\\chat.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\services\\ragpipeline.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\services\\ragpipeline.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\brandmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\brandmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\dtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\dtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Acer\\AppData\\Roaming\\Microsoft\\UserSecrets\\35bf7ddf-86a8-46c2-9b6f-7735bc7c31a6\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\services\\llm\\ollamachatprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\services\\llm\\ollamachatprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\services\\embedding\\openaiembeddingprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\services\\embedding\\openaiembeddingprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\services\\llm\\illmchatprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\services\\llm\\illmchatprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\services\\embedding\\iembeddingprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\services\\embedding\\iembeddingprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\services\\llm\\openaichatprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\services\\llm\\openaichatprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\controllers\\contactcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\controllers\\contactcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Acer\\AppData\\Roaming\\Microsoft\\UserSecrets\\2e880e9e-01a3-4c47-8675-de6490eea673\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\product\\addquantity.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\product\\addquantity.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\product\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\product\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\productquantitymodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\productquantitymodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\home\\compare.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\home\\compare.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\wishlistmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\wishlistmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\shared\\components\\footer\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\shared\\components\\footer\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\views\\shared\\_footerpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\views\\shared\\_footerpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\comparemodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\comparemodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\repository\\components\\footerviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\repository\\components\\footerviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\contactmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\contactmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\contact\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\contact\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\contact\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\contact\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251022163034_AddContact.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Cosmetics\\Migrations\\20251022163034_AddContact.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\wwwroot\\css\\main.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\wwwroot\\css\\main.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\category\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\category\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\brand\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\brand\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\ratingmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\ratingmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251015175811_updatedatacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251015175811_updatedatacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251015173506_ratingsmigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251015173506_ratingsmigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\shared\\_notificationpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\shared\\_notificationpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251022163303_addcontact.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251022163303_addcontact.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\coupon\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\coupon\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251023161856_quantitytoproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251023161856_quantitytoproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251023160845_productquantity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251023160845_productquantity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\areas\\admin\\controllers\\couponcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\areas\\admin\\controllers\\couponcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251030062636_addshippingcost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251030062636_addshippingcost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\models\\couponmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\models\\couponmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251030053550_addshipping.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251030053550_addshipping.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251114050435_addcoupon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251114050435_addcoupon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251108073455_udtdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251108073455_udtdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251114055451_SyncCoupons.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Cosmetics\\Migrations\\20251114055451_SyncCoupons.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251112055658_addlocationtostores.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251112055658_addlocationtostores.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251114070843_couponcode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251114070843_couponcode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|g:\\dacn\\cosmetics\\cosmetics\\migrations\\20251114055642_synccouponmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8EFA906-C472-4070-A473-5DB6E226A108}|Cosmetics\\Cosmetics.csproj|solutionrelative:cosmetics\\migrations\\20251114055642_synccouponmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -461,1337 +79,117 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Stores\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Stores\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Stores\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Stores\\Index.cshtml",
-              "ViewState": "AgIAABMBAAAAAAAAAAAYwCMBAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-12T18:01:20.928Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "20251112175849_AddStoreDetails.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251112175849_AddStoreDetails.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251112175849_AddStoreDetails.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251112175849_AddStoreDetails.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251112175849_AddStoreDetails.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-12T17:58:49.482Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "20251112172336_UpdateStoreWithImageUrl.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251112172336_UpdateStoreWithImageUrl.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251112172336_UpdateStoreWithImageUrl.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251112172336_UpdateStoreWithImageUrl.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251112172336_UpdateStoreWithImageUrl.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-12T17:23:36.586Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 111,
-              "Title": "20251112055658_AddLocationToStores.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251112055658_AddLocationToStores.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251112055658_AddLocationToStores.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251112055658_AddLocationToStores.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251112055658_AddLocationToStores.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-12T05:56:58.96Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "20251112052821_UpdateDatabaseWithStoreLocation.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251112052821_UpdateDatabaseWithStoreLocation.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251112052821_UpdateDatabaseWithStoreLocation.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251112052821_UpdateDatabaseWithStoreLocation.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251112052821_UpdateDatabaseWithStoreLocation.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-12T05:28:21.586Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "20251112051219_AddStoresTable.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251112051219_AddStoresTable.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251112051219_AddStoresTable.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251112051219_AddStoresTable.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251112051219_AddStoresTable.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-12T05:12:19.634Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "StoresController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\StoresController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Controllers\\StoresController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\StoresController.cs",
-              "RelativeToolTip": "Cosmetics\\Controllers\\StoresController.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAYwCMAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-12T03:52:20.445Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "DataContext.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Repository\\DataContext.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Repository\\DataContext.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Repository\\DataContext.cs",
-              "RelativeToolTip": "Cosmetics\\Repository\\DataContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-15T17:31:20.711Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Program.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Program.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Program.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Program.cs",
-              "RelativeToolTip": "Cosmetics\\Program.cs",
-              "ViewState": "AgIAAHAAAAAAAAAAAAAYwKAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T06:35:46.966Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "Cosmetics\\Views\\Shared\\_Layout.cshtml",
               "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\_Layout.cshtml",
               "RelativeToolTip": "Cosmetics\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAD8AAAAAAAAAAAAAAEYAAAAWAAAAAAAAAA==",
+              "ViewState": "AgIAAHMAAAAAAAAAAADwv30AAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-15T06:38:49.435Z"
+              "WhenOpened": "2025-11-14T15:49:15.821Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Home\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-15T06:36:19.764Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Cart\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Cart\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Cart\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Cart\\Index.cshtml",
-              "ViewState": "AgIAAFQAAAAAAAAAAAAAAHwAAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-03T17:22:07.455Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "ProductController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\ProductController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Controllers\\ProductController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\ProductController.cs",
-              "RelativeToolTip": "Cosmetics\\Controllers\\ProductController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-15T16:35:56.909Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Product\\Details.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Product\\Details.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Product\\Details.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Product\\Details.cshtml",
-              "ViewState": "AgIAADIBAAAAAAAAAAAYwEEBAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-15T16:54:07.874Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Category\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Category\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Category\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Category\\Index.cshtml",
-              "ViewState": "AgIAACEAAAAAAAAAAAAYwDgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-15T16:39:26.223Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Product\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Product\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Product\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Product\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-16T05:35:53.923Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Default.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\Components\\Brands\\Default.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Shared\\Components\\Brands\\Default.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\Components\\Brands\\Default.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Shared\\Components\\Brands\\Default.cshtml",
-              "ViewState": "AgIAACQAAAAAAAAAAAAYwC4AAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T06:35:24.606Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Default.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\Components\\Categories\\Default.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Shared\\Components\\Categories\\Default.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\Components\\Categories\\Default.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Shared\\Components\\Categories\\Default.cshtml",
-              "ViewState": "AgIAACUAAAAAAAAAAAAYwFUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T06:35:27.134Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "_SideBarPartial.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\_SideBarPartial.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Shared\\_SideBarPartial.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\_SideBarPartial.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Shared\\_SideBarPartial.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T06:35:07.287Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "_NotificationPartial.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\_NotificationPartial.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Shared\\_NotificationPartial.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\_NotificationPartial.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Shared\\_NotificationPartial.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T06:35:14.399Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "Search.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Product\\Search.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Product\\Search.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Product\\Search.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Product\\Search.cshtml",
-              "ViewState": "AgIAABsAAAAAAAAAAAAYwEkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-15T16:39:12.456Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "CategoriesViewComponent.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Repository\\Components\\CategoriesViewComponent.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Repository\\Components\\CategoriesViewComponent.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Repository\\Components\\CategoriesViewComponent.cs",
-              "RelativeToolTip": "Cosmetics\\Repository\\Components\\CategoriesViewComponent.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-09T02:35:53.991Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Shipping\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Shipping\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Shipping\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Shipping\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-30T05:31:23.744Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Chat\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Chat\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Chat\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Chat\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-08T07:12:43.551Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 3,
               "Title": "CheckoutController.cs",
               "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\CheckoutController.cs",
               "RelativeDocumentMoniker": "Cosmetics\\Controllers\\CheckoutController.cs",
               "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\CheckoutController.cs",
               "RelativeToolTip": "Cosmetics\\Controllers\\CheckoutController.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAAAAAE0AAAASAAAAAAAAAA==",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwC0AAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-15T17:58:31.579Z"
+              "WhenOpened": "2025-11-14T07:10:23.323Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "CategoryController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\CategoryController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Controllers\\CategoryController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\CategoryController.cs",
-              "RelativeToolTip": "Cosmetics\\Controllers\\CategoryController.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAAYwB4AAABcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-30T16:42:28.614Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "ViewOrder.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Order\\ViewOrder.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Order\\ViewOrder.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Order\\ViewOrder.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Order\\ViewOrder.cshtml",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAcwF0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-16T06:22:49.494Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Chat\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Chat\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Chat\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Chat\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-29T04:06:23.885Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "CartController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\CartController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Controllers\\CartController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\CartController.cs",
-              "RelativeToolTip": "Cosmetics\\Controllers\\CartController.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAD4vzAAAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-15T06:30:58.116Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Brand\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Brand\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Brand\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Brand\\Index.cshtml",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAACYAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-24T16:39:08.376Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "QueryController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\QueryController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Controllers\\QueryController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\QueryController.cs",
-              "RelativeToolTip": "Cosmetics\\Controllers\\QueryController.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB0AAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T16:03:23.871Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "ChatPageController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\ChatPageController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Controllers\\ChatPageController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\ChatPageController.cs",
-              "RelativeToolTip": "Cosmetics\\Controllers\\ChatPageController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T04:09:39.438Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "ChatController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\ChatController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Controllers\\ChatController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\ChatController.cs",
-              "RelativeToolTip": "Cosmetics\\Controllers\\ChatController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-08T07:17:44.472Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 32,
-              "Title": "IngestController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\IngestController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Controllers\\IngestController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\IngestController.cs",
-              "RelativeToolTip": "Cosmetics\\Controllers\\IngestController.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAYwDkAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T16:30:53.562Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 33,
-              "Title": "RagChatController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\RagChatController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Controllers\\RagChatController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\RagChatController.cs",
-              "RelativeToolTip": "Cosmetics\\Controllers\\RagChatController.cs",
-              "ViewState": "AgIAAI0AAAAAAAAAAAAgwL0AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T03:41:00.349Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "NotFound.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\NotFound.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Home\\NotFound.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\NotFound.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Home\\NotFound.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAPAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-03T16:39:50.973Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 35,
-              "Title": "Error.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\Error.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Shared\\Error.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\Error.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Shared\\Error.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T06:35:21.735Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 36,
-              "Title": "ChatHub.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Hubs\\ChatHub.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Hubs\\ChatHub.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Hubs\\ChatHub.cs",
-              "RelativeToolTip": "Cosmetics\\Hubs\\ChatHub.cs",
-              "ViewState": "AgIAAD4AAAAAAAAAAAAIwGwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-08T07:05:13.921Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 37,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Checkout\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Checkout\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Checkout\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Checkout\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-03T17:17:29.277Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 38,
-              "Title": "ChatController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\ChatController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Controllers\\ChatController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\ChatController.cs",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Controllers\\ChatController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-08T07:38:30.419Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 110,
-              "Title": "20251108073455_udtdb.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251108073455_udtdb.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251108073455_udtdb.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251108073455_udtdb.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251108073455_udtdb.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-08T07:34:56.065Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 39,
-              "Title": "ChatMessage.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ChatMessage.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\ChatMessage.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ChatMessage.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\ChatMessage.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-08T07:16:10.182Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 40,
-              "Title": "CartItemViewModel.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ViewModels\\CartItemViewModel.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\ViewModels\\CartItemViewModel.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ViewModels\\CartItemViewModel.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\ViewModels\\CartItemViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-30T06:18:59.635Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 41,
-              "Title": "ProductDetailsViewModel.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ViewModels\\ProductDetailsViewModel.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\ViewModels\\ProductDetailsViewModel.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ViewModels\\ProductDetailsViewModel.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\ViewModels\\ProductDetailsViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-15T17:37:59.379Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 42,
-              "Title": "LoginViewModel.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ViewModels\\LoginViewModel.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\ViewModels\\LoginViewModel.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ViewModels\\LoginViewModel.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\ViewModels\\LoginViewModel.cs",
+              "DocumentIndex": 14,
+              "Title": "20251114070843_couponcode.cs",
+              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251114070843_couponcode.cs",
+              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251114070843_couponcode.cs",
+              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251114070843_couponcode.cs",
+              "RelativeToolTip": "Cosmetics\\Migrations\\20251114070843_couponcode.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-03T17:29:44.903Z"
+              "WhenOpened": "2025-11-14T07:08:43.987Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
-              "Title": "Wishlist.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\Wishlist.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Home\\Wishlist.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\Wishlist.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Home\\Wishlist.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T07:06:01.532Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 43,
-              "Title": "Sale.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\Sale.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Home\\Sale.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\Sale.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Home\\Sale.cshtml",
-              "ViewState": "AgIAAKIAAAAAAAAAAAAowL0AAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-03T16:32:20.116Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 45,
-              "Title": "Privacy.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\Privacy.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Home\\Privacy.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\Privacy.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Home\\Privacy.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-03T16:39:51.862Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 47,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Controllers\\HomeController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "Cosmetics\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAAH8AAAAAAAAAAAA5wJQAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-22T16:23:19.781Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 48,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\appsettings.json",
-              "RelativeDocumentMoniker": "Cosmetics\\appsettings.json",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\appsettings.json",
-              "RelativeToolTip": "Cosmetics\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-10-25T06:52:47.475Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 46,
-              "Title": "Contact.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\Contact.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Home\\Contact.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\Contact.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Home\\Contact.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-22T16:22:58.567Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 49,
-              "Title": "SearchDocsTool.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Tools\\SearchDocsTool.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Services\\Tools\\SearchDocsTool.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Tools\\SearchDocsTool.cs",
-              "RelativeToolTip": "Cosmetics\\Services\\Tools\\SearchDocsTool.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAowEkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T03:19:54.285Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 50,
-              "Title": "PdfTextExtractor.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Text\\PdfTextExtractor.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Services\\Text\\PdfTextExtractor.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Text\\PdfTextExtractor.cs",
-              "RelativeToolTip": "Cosmetics\\Services\\Text\\PdfTextExtractor.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAkwCsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T06:33:43.658Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 52,
-              "Title": "_FilterProductsPartial.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\_FilterProductsPartial.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Shared\\_FilterProductsPartial.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\_FilterProductsPartial.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Shared\\_FilterProductsPartial.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-30T16:28:24.686Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 51,
-              "Title": "CategoryModel.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\CategoryModel.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\CategoryModel.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\CategoryModel.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\CategoryModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-30T16:42:26.521Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 53,
-              "Title": "ShippingController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\ShippingController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Controllers\\ShippingController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\ShippingController.cs",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Controllers\\ShippingController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-30T05:31:02.024Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 54,
-              "Title": "SessionExtensions.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Repository\\SessionExtensions.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Repository\\SessionExtensions.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Repository\\SessionExtensions.cs",
-              "RelativeToolTip": "Cosmetics\\Repository\\SessionExtensions.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-30T06:43:00.792Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 55,
-              "Title": "SeedData.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Repository\\SeedData.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Repository\\SeedData.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Repository\\SeedData.cs",
-              "RelativeToolTip": "Cosmetics\\Repository\\SeedData.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T16:57:52.887Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 56,
-              "Title": "OrderController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\OrderController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Controllers\\OrderController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\OrderController.cs",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Controllers\\OrderController.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAABUAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-30T07:04:32.654Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 57,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Order\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Order\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Order\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Order\\Index.cshtml",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABEAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-25T06:14:06.174Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 58,
+              "DocumentIndex": 4,
               "Title": "OrderModel.cs",
               "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\OrderModel.cs",
               "RelativeDocumentMoniker": "Cosmetics\\Models\\OrderModel.cs",
               "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\OrderModel.cs",
               "RelativeToolTip": "Cosmetics\\Models\\OrderModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-30T06:22:57.033Z"
+              "WhenOpened": "2025-11-14T07:08:00.328Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 59,
-              "Title": "OrderDetails.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\OrderDetails.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\OrderDetails.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\OrderDetails.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\OrderDetails.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAjAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "CartItemViewModel.cs",
+              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ViewModels\\CartItemViewModel.cs",
+              "RelativeDocumentMoniker": "Cosmetics\\Models\\ViewModels\\CartItemViewModel.cs",
+              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ViewModels\\CartItemViewModel.cs",
+              "RelativeToolTip": "Cosmetics\\Models\\ViewModels\\CartItemViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-22T15:55:45.007Z"
+              "WhenOpened": "2025-11-14T07:04:24.178Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 108,
-              "Title": "20251030062636_addshippingcost.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251030062636_addshippingcost.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251030062636_addshippingcost.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251030062636_addshippingcost.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251030062636_addshippingcost.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "Cosmetics\\Controllers\\CartController.cs",
+              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Controllers\\CartController.cs",
+              "RelativeToolTip": "Cosmetics\\Controllers\\CartController.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAUwDQAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-30T06:26:36.968Z"
+              "WhenOpened": "2025-11-14T06:31:32.346Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 61,
-              "Title": "RoleController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\RoleController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Controllers\\RoleController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\RoleController.cs",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Controllers\\RoleController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-30T05:45:29.35Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 60,
-              "Title": "ProductController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\ProductController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Controllers\\ProductController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\ProductController.cs",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Controllers\\ProductController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T16:26:26.27Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 62,
-              "Title": "CategoryController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\CategoryController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Controllers\\CategoryController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\CategoryController.cs",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Controllers\\CategoryController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAzAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T17:19:06.818Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 63,
-              "Title": "BrandController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\BrandController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Controllers\\BrandController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\BrandController.cs",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Controllers\\BrandController.cs",
-              "ViewState": "AgIAAF8AAAAAAAAAAAAmwG4AAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T17:14:40.269Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 64,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Controllers\\AccountController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Controllers\\AccountController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-30T05:44:53.97Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 109,
-              "Title": "20251030053550_AddShipping.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251030053550_AddShipping.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251030053550_AddShipping.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251030053550_AddShipping.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251030053550_AddShipping.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-30T05:35:51.008Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 66,
-              "Title": "ShippingModel.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ShippingModel.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\ShippingModel.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ShippingModel.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\ShippingModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-30T05:32:00.812Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 68,
-              "Title": "chat.js",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\wwwroot\\js\\chat.js",
-              "RelativeDocumentMoniker": "Cosmetics\\wwwroot\\js\\chat.js",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\wwwroot\\js\\chat.js",
-              "RelativeToolTip": "Cosmetics\\wwwroot\\js\\chat.js",
-              "ViewState": "AgIAAJYAAAAAAAAAAAAYwLIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2025-10-29T04:07:16.114Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 69,
-              "Title": "RagPipeLine.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\RagPipeLine.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Services\\RagPipeLine.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\RagPipeLine.cs",
-              "RelativeToolTip": "Cosmetics\\Services\\RagPipeLine.cs",
-              "ViewState": "AgIAADgAAAAAAAAAAAAkwFYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T16:04:27.466Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 65,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Brand\\Create.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Brand\\Create.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Brand\\Create.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Brand\\Create.cshtml",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAowCsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T16:29:08.836Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 74,
-              "Title": "_ViewStart.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\_ViewStart.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\_ViewStart.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\_ViewStart.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\_ViewStart.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T06:35:33.203Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 67,
-              "Title": "TextChunker.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Text\\TextChunker.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Services\\Text\\TextChunker.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Text\\TextChunker.cs",
-              "RelativeToolTip": "Cosmetics\\Services\\Text\\TextChunker.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAqAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T06:31:57.42Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 70,
-              "Title": "BrandModel.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\BrandModel.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\BrandModel.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\BrandModel.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\BrandModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T06:39:27.359Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 72,
-              "Title": "secrets.json",
-              "DocumentMoniker": "C:\\Users\\Acer\\AppData\\Roaming\\Microsoft\\UserSecrets\\35bf7ddf-86a8-46c2-9b6f-7735bc7c31a6\\secrets.json",
-              "ToolTip": "C:\\Users\\Acer\\AppData\\Roaming\\Microsoft\\UserSecrets\\35bf7ddf-86a8-46c2-9b6f-7735bc7c31a6\\secrets.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-10-28T16:55:38.571Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 73,
-              "Title": "_ViewImports.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\_ViewImports.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\_ViewImports.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\_ViewImports.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\_ViewImports.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-15T16:56:56.724Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 71,
-              "Title": "Dtos.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\Dtos.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\Dtos.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\Dtos.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\Dtos.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T16:22:35.351Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 75,
-              "Title": "OllamaChatProvider.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Llm\\OllamaChatProvider.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Services\\Llm\\OllamaChatProvider.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Llm\\OllamaChatProvider.cs",
-              "RelativeToolTip": "Cosmetics\\Services\\Llm\\OllamaChatProvider.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-25T06:53:45.937Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 76,
-              "Title": "OpenAIEmbeddingProvider.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Embedding\\OpenAIEmbeddingProvider.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Services\\Embedding\\OpenAIEmbeddingProvider.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Embedding\\OpenAIEmbeddingProvider.cs",
-              "RelativeToolTip": "Cosmetics\\Services\\Embedding\\OpenAIEmbeddingProvider.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAxwBcAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T04:12:28.432Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 77,
-              "Title": "ILlmChatProvider.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Llm\\ILlmChatProvider.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Services\\Llm\\ILlmChatProvider.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Llm\\ILlmChatProvider.cs",
-              "RelativeToolTip": "Cosmetics\\Services\\Llm\\ILlmChatProvider.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-25T06:35:37.942Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 78,
-              "Title": "IEmbeddingProvider.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Embedding\\IEmbeddingProvider.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Services\\Embedding\\IEmbeddingProvider.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Embedding\\IEmbeddingProvider.cs",
-              "RelativeToolTip": "Cosmetics\\Services\\Embedding\\IEmbeddingProvider.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAABWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T04:06:42.58Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 79,
-              "Title": "OpenAIChatProvider.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Llm\\OpenAIChatProvider.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Services\\Llm\\OpenAIChatProvider.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Services\\Llm\\OpenAIChatProvider.cs",
-              "RelativeToolTip": "Cosmetics\\Services\\Llm\\OpenAIChatProvider.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-25T06:37:41.99Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 80,
-              "Title": "ContactController.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\ContactController.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Controllers\\ContactController.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\ContactController.cs",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Controllers\\ContactController.cs",
-              "ViewState": "AgIAABQAAAAAAAAAAAAQwCcAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-22T16:34:54.257Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 81,
-              "Title": "secrets.json",
-              "DocumentMoniker": "C:\\Users\\Acer\\AppData\\Roaming\\Microsoft\\UserSecrets\\2e880e9e-01a3-4c47-8675-de6490eea673\\secrets.json",
-              "ToolTip": "C:\\Users\\Acer\\AppData\\Roaming\\Microsoft\\UserSecrets\\2e880e9e-01a3-4c47-8675-de6490eea673\\secrets.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-10-25T15:28:02.733Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 82,
-              "Title": "AddQuantity.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Product\\AddQuantity.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Product\\AddQuantity.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Product\\AddQuantity.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Product\\AddQuantity.cshtml",
-              "ViewState": "AgIAABgAAAAAAAAAAIBZwDEAAAAwAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T16:12:52.389Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 83,
+              "DocumentIndex": 1,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Product\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Product\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Product\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Product\\Index.cshtml",
-              "ViewState": "AgIAABgAAAAAAAAAAIBZwCgAAAAAAAAAAAAAAA==",
+              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Cart\\Index.cshtml",
+              "RelativeDocumentMoniker": "Cosmetics\\Views\\Cart\\Index.cshtml",
+              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Cart\\Index.cshtml",
+              "RelativeToolTip": "Cosmetics\\Views\\Cart\\Index.cshtml",
+              "ViewState": "AgIAAIoBAAAAAAAAAAAAwKABAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-15T15:39:58.855Z"
+              "WhenOpened": "2025-11-14T06:18:31.011Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 84,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-24T16:13:14.091Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 85,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Product\\Create.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Product\\Create.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Product\\Create.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Product\\Create.cshtml",
-              "ViewState": "AgIAAAwAAAAAAAAAAIBZwAcAAABNAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T15:56:39.212Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 107,
-              "Title": "20251023160845_ProductQuantity.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251023160845_ProductQuantity.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251023160845_ProductQuantity.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251023160845_ProductQuantity.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251023160845_ProductQuantity.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAIBZwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T16:08:45.21Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 106,
-              "Title": "20251023161856_quantitytoproduct.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251023161856_quantitytoproduct.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251023161856_quantitytoproduct.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251023161856_quantitytoproduct.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251023161856_quantitytoproduct.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T16:18:56.823Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 86,
-              "Title": "ProductQuantityModel.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ProductQuantityModel.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\ProductQuantityModel.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ProductQuantityModel.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\ProductQuantityModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T16:04:10.967Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 87,
-              "Title": "Compare.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\Compare.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Home\\Compare.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Home\\Compare.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Home\\Compare.cshtml",
-              "ViewState": "AgIAABcAAAAAAAAAAIBZwCwAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T07:06:09.741Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 88,
-              "Title": "WishlistModel.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\WishlistModel.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\WishlistModel.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\WishlistModel.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\WishlistModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAqAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T06:16:41.047Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 90,
-              "Title": "Default.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\Components\\Footer\\Default.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Shared\\Components\\Footer\\Default.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\Components\\Footer\\Default.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Shared\\Components\\Footer\\Default.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T04:10:48.145Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 89,
-              "Title": "_ValidationScriptsPartial.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T06:35:05.951Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 91,
-              "Title": "_FooterPartial.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\_FooterPartial.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Views\\Shared\\_FooterPartial.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Views\\Shared\\_FooterPartial.cshtml",
-              "RelativeToolTip": "Cosmetics\\Views\\Shared\\_FooterPartial.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T04:10:03.873Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 92,
-              "Title": "CompareModel.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\CompareModel.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\CompareModel.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\CompareModel.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\CompareModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T06:07:35.251Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 94,
-              "Title": "ContactModel.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ContactModel.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\ContactModel.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\ContactModel.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\ContactModel.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAkwBQAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-22T16:24:45.54Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 93,
-              "Title": "FooterViewComponent.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Repository\\Components\\FooterViewComponent.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Repository\\Components\\FooterViewComponent.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Repository\\Components\\FooterViewComponent.cs",
-              "RelativeToolTip": "Cosmetics\\Repository\\Components\\FooterViewComponent.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T04:11:27.595Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 95,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Contact\\Edit.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Contact\\Edit.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Contact\\Edit.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Contact\\Edit.cshtml",
-              "ViewState": "AgIAACwAAAAAAAAAAAAmwEcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-23T03:37:40.849Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 96,
+              "DocumentIndex": 2,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Contact\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Contact\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Contact\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Contact\\Index.cshtml",
-              "ViewState": "AgIAAA8AAAAAAAAAAIBZwCgAAAAYAAAAAAAAAA==",
+              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Order\\Index.cshtml",
+              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Order\\Index.cshtml",
+              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Order\\Index.cshtml",
+              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Order\\Index.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAABEAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-22T16:36:52.838Z"
+              "WhenOpened": "2025-11-14T06:05:54.927Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 105,
-              "Title": "20251022163303_AddContact.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251022163303_AddContact.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251022163303_AddContact.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251022163303_AddContact.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251022163303_AddContact.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-22T16:33:03.897Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 97,
-              "Title": "20251022163034_AddContact.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251022163034_AddContact.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251022163034_AddContact.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251022163034_AddContact.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251022163034_AddContact.cs",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-22T16:30:34.304Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 98,
-              "Title": "main.css",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\wwwroot\\css\\main.css",
-              "RelativeDocumentMoniker": "Cosmetics\\wwwroot\\css\\main.css",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\wwwroot\\css\\main.css",
-              "RelativeToolTip": "Cosmetics\\wwwroot\\css\\main.css",
-              "ViewState": "AgIAALgJAAAAAAAAAIBZwMsJAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-10-22T16:03:18.79Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 99,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Category\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Category\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Category\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Category\\Index.cshtml",
-              "ViewState": "AgIAAFMAAAAAAAAAAAAYwFYAAAAlAAAAAAAAAA==",
+              "DocumentIndex": 9,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-15T16:28:01.87Z"
+              "WhenOpened": "2025-11-14T06:05:58.904Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 100,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Brand\\Index.cshtml",
-              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Brand\\Index.cshtml",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Brand\\Index.cshtml",
-              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Brand\\Index.cshtml",
-              "ViewState": "AgIAAEcAAAAAAAAAAAAYwFcAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-15T16:29:17.148Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 101,
-              "Title": "RatingModel.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\RatingModel.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Models\\RatingModel.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\RatingModel.cs",
-              "RelativeToolTip": "Cosmetics\\Models\\RatingModel.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAswBYAAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-15T17:27:24.842Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 102,
-              "Title": "20251015175811_UpdateDataContext.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251015175811_UpdateDataContext.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251015175811_UpdateDataContext.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251015175811_UpdateDataContext.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251015175811_UpdateDataContext.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAwwBQAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-15T17:58:11.149Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 103,
-              "Title": "20251015173506_RatingsMigration.cs",
-              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251015173506_RatingsMigration.cs",
-              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251015173506_RatingsMigration.cs",
-              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251015173506_RatingsMigration.cs",
-              "RelativeToolTip": "Cosmetics\\Migrations\\20251015173506_RatingsMigration.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-15T17:35:06.593Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 104,
+              "DocumentIndex": 7,
               "Title": "_NotificationPartial.cshtml",
               "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Shared\\_NotificationPartial.cshtml",
               "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Shared\\_NotificationPartial.cshtml",
@@ -1799,7 +197,79 @@
               "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Shared\\_NotificationPartial.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-15T15:46:30.828Z"
+              "WhenOpened": "2025-11-14T06:05:58.02Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Coupon\\Index.cshtml",
+              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Views\\Coupon\\Index.cshtml",
+              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Views\\Coupon\\Index.cshtml",
+              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Views\\Coupon\\Index.cshtml",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAYwGcAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-14T06:05:29.588Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "CouponModel.cs",
+              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\CouponModel.cs",
+              "RelativeDocumentMoniker": "Cosmetics\\Models\\CouponModel.cs",
+              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Models\\CouponModel.cs",
+              "RelativeToolTip": "Cosmetics\\Models\\CouponModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-14T06:01:22.579Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "20251114055642_SyncCouponModel.cs",
+              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251114055642_SyncCouponModel.cs",
+              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251114055642_SyncCouponModel.cs",
+              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251114055642_SyncCouponModel.cs",
+              "RelativeToolTip": "Cosmetics\\Migrations\\20251114055642_SyncCouponModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-14T05:56:42.769Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "20251114050435_addcoupon.cs",
+              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251114050435_addcoupon.cs",
+              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251114050435_addcoupon.cs",
+              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251114050435_addcoupon.cs",
+              "RelativeToolTip": "Cosmetics\\Migrations\\20251114050435_addcoupon.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwCIAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-14T05:55:50.491Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "20251114055451_SyncCoupons.cs",
+              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251114055451_SyncCoupons.cs",
+              "RelativeDocumentMoniker": "Cosmetics\\Migrations\\20251114055451_SyncCoupons.cs",
+              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Migrations\\20251114055451_SyncCoupons.cs",
+              "RelativeToolTip": "Cosmetics\\Migrations\\20251114055451_SyncCoupons.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-14T05:54:51.951Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CouponController.cs",
+              "DocumentMoniker": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\CouponController.cs",
+              "RelativeDocumentMoniker": "Cosmetics\\Areas\\Admin\\Controllers\\CouponController.cs",
+              "ToolTip": "G:\\DACN\\Cosmetics\\Cosmetics\\Areas\\Admin\\Controllers\\CouponController.cs",
+              "RelativeToolTip": "Cosmetics\\Areas\\Admin\\Controllers\\CouponController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAuwBQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-14T05:07:27.396Z"
             }
           ]
         }

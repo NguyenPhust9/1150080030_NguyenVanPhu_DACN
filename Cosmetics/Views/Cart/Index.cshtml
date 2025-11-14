@@ -8,14 +8,15 @@
     ViewData["Title"] = "Giỏ hàng";
     Layout = null;
 }
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
-    <title>@ViewData["Title"] - NguyenPhuShop</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>@ViewData["Title"] - NguyenPhuShop</title>
+
+    <link rel="stylesheet" href="/lib/fontawesome/css/all.min.css" />
+
     <style>
         body {
             font-family: 'Poppins', sans-serif;
@@ -61,13 +62,13 @@
 
         .quantity-wrapper {
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             gap: 5px;
         }
 
         .quantity-input {
-            width: 60px;
+            width: 55px;
             text-align: center;
         }
 
@@ -76,10 +77,6 @@
             border: none;
             cursor: pointer;
             border-radius: 5px;
-        }
-
-        .btn-sm {
-            font-size: 0.85rem;
         }
 
         .btn-default {
@@ -93,45 +90,77 @@
 
         .grand-total {
             text-align: right;
-            font-weight: 700;
+            font-size: 18px;
+            font-weight: bold;
             margin-top: 20px;
         }
+
+        .location-wrapper {
+            text-align: left;
+            padding: 10px;
+        }
+
+            .location-wrapper label {
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+            .location-wrapper select {
+                width: 100%;
+                padding: 6px;
+                margin-bottom: 10px;
+            }
     </style>
 </head>
+
 <body>
     <div class="container">
         <h2>Giỏ hàng của bạn</h2>
+
+        <!-- BẢNG GIỎ HÀNG -->
         <table>
             <thead>
                 <tr>
-                    <th>Item</th>
-                    <th>Tên sản phẩm</th>
+                    <th>Ảnh</th>
+                    <th>Sản phẩm</th>
                     <th>Giá</th>
                     <th>Số lượng</th>
                     <th>Tổng</th>
-                    <th>Hành động</th>
+                    <th>Xóa</th>
                 </tr>
             </thead>
+
             <tbody>
-                @if (Model.CartItems.Count > 0)
+                @if (Model.CartItems.Any())
                 {
                     foreach (var item in Model.CartItems)
                     {
                         var maxQty = _context.Products.FirstOrDefault(p => p.Id == item.ProductId)?.Quantity ?? 0;
-                        <tr data-product-id="@item.ProductId" data-max-quantity="@maxQty">
-                            <td><img src="~/media/products/@item.Image" alt="@item.ProductName" width="70" height="100" /></td>
+
+                        <tr data-id="@item.ProductId" data-max="@maxQty">
+                            <td><img src="~/media/products/@item.Image" width="70" height="100" /></td>
+
                             <td>@item.ProductName</td>
+
                             <td class="price">@item.Price.ToString("N0")</td>
+
                             <td>
                                 <div class="quantity-wrapper">
-                                    <button class="btn btn-default btn-sm btn-decrease" data-product-id="@item.ProductId">-</button>
-                                    <input type="number" min="1" max="@maxQty" value="@item.Quantity" class="quantity-input" data-product-id="@item.ProductId" />
-                                    <button class="btn btn-default btn-sm btn-increase" data-product-id="@item.ProductId">+</button>
+                                    <button class="btn btn-default btn-decrease" data-id="@item.ProductId">-</button>
+                                    <input type="number" min="1" max="@maxQty" value="@item.Quantity"
+                                           class="quantity-input" data-id="@item.ProductId" />
+                                    <button class="btn btn-default btn-increase" data-id="@item.ProductId">+</button>
                                 </div>
                             </td>
-                            <td class="total">@((item.Quantity * item.Price).ToString("N0"))</td>
+
+                            <td class="total">@((item.Price * item.Quantity).ToString("N0"))</td>
                             <td>
-                                <a class="btn btn-danger btn-sm" asp-action="Remove" asp-controller="Cart" asp-route-id="@item.ProductId"><i class="fa fa-times"></i></a>
+                                <a class="btn btn-danger"
+                                   asp-controller="Cart"
+                                   asp-action="Remove"
+                                   asp-route-id="@item.ProductId">
+                                    <i class="fa fa-times"></i>
+                                </a>
                             </td>
                         </tr>
                     }
@@ -140,8 +169,7 @@
                 {
                     <tr>
                         <td colspan="6">
-                            Giỏ hàng trống
-                            <br />
+                            Giỏ hàng trống <br />
                             <a class="btn btn-primary mt-2" asp-controller="Home" asp-action="Index">Tiếp tục mua sắm</a>
                         </td>
                     </tr>
@@ -149,81 +177,258 @@
             </tbody>
         </table>
 
-        @if (Model.CartItems.Count > 0)
+        @if (Model.CartItems.Any())
         {
             <div class="grand-total">
-                Tổng tiền: <strong id="grand-total">@Model.GrandTotal.ToString("N0")</strong> VNĐ
+                Tổng tiền: <span id="grand-total">@Model.GrandTotal.ToString("N0")</span> VNĐ <br>
+                <form>
+                    Mã giảm giá: <input type="text" class="form-control coupon-value" /> 
+                    <span class="text text-success">@Model.CouponCode</span>
+                    <input type="button" value="Apply" class="btn btn-sm btn-primary btn-apply-coupon" />
+                </form>
+                Tiền ship: <span class="cart_total_price">@Model.ShippingCost.ToString("N0")</span> VNĐ
+                <p><a asp-action="DeleteShipping" asp-controller="Cart">Xóa shipping</a></p>
             </div>
+
         }
-    </div>
 
-    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+        <!-- KHU VỰC ĐỊA CHỈ -->
+        <div class="location-wrapper">
+            <label>Tỉnh / Thành phố</label>
+            <select id="tinh"><option value="0">Chọn tỉnh</option></select>
+
+            <label>Quận / Huyện</label>
+            <select id="quan"><option value="0">Chọn quận</option></select>
+
+            <label>Phường / Xã</label>
+            <select id="phuong"><option value="0">Chọn phường</option></select>
+        </div>
+
+        <!-- NÚT TÍNH PHÍ SHIP (Nằm bên trong container) -->
+        <button type="button" class="btn btn-default btn-add-shipping" style="margin-top:10px;">
+            Tính phí ship
+        </button>
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <td>
+                <a id="btnCheckout" class="btn btn-primary btn-sm" asp-action="Checkout" asp-controller="Checkout">
+                    Đặt hàng
+                </a>
+                <span id="ship-warning" class="text text-danger" style="display:none;">
+                    Yêu cầu tính phí vận chuyển trước khi đặt hàng
+                </span>
+            </td>
+        }
+
+    </div> <!-- ĐÓNG CONTAINER -->
+    <!-- SCRIPT -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/lib/sweetalert2/sweetalert2.all.min.js"></script>
+
+    <!-- UPDATE GIỎ HÀNG -->
+
     <script>
-        $(document).ready(function(){
+        $(function () {
 
-            function recalcGrandTotal() {
+            // Cập nhật tổng tiền
+            function updateTotal() {
                 let total = 0;
-                $('tbody tr').each(function () {
-                    const qty = parseInt($(this).find('.quantity-input').val());
-                    const price = parseInt($(this).find('.price').text().replace(/\./g,''));
-                    if (!isNaN(qty) && !isNaN(price)) {
-                        const rowTotal = qty * price;
-                        $(this).find('.total').text(rowTotal.toLocaleString('vi-VN'));
-                        total += rowTotal;
-                    }
+
+                $("tbody tr[data-id]").each(function () {
+                    const qty = parseInt($(this).find(".quantity-input").val());
+                    const price = parseInt($(this).find(".price").text().replace(/\./g, ""));
+                    const rowTotal = qty * price;
+
+                    $(this).find(".total").text(rowTotal.toLocaleString('vi-VN'));
+                    total += rowTotal;
                 });
-                $('#grand-total').text(total.toLocaleString('vi-VN'));
+
+                $("#grand-total").text(total.toLocaleString('vi-VN'));
             }
 
-            function updateQuantity(productId, qty, input){
-                const maxQty = parseInt(input.attr('max'));
-                if(qty < 1) qty = 1;
-                if(qty > maxQty) qty = maxQty;
+            // Gửi update lên server
+            function sendUpdate(id, qty) {
+                $.post("@Url.Action("UpdateQuantity", "Cart")",
+                    { id: id, quantity: qty }
+                );
+            }
+
+            // Tăng
+            $(".btn-increase").click(function () {
+                const id = $(this).data("id");
+                const input = $(".quantity-input[data-id='" + id + "']");
+                let qty = parseInt(input.val()) + 1;
+                const max = parseInt(input.attr("max"));
+
+                if (qty > max) qty = max;
+
                 input.val(qty);
+                updateTotal();
+                sendUpdate(id, qty);
+            });
 
-                // Cập nhật tiền ngay
-                recalcGrandTotal();
+            // Giảm
+            $(".btn-decrease").click(function () {
+                const id = $(this).data("id");
+                const input = $(".quantity-input[data-id='" + id + "']");
+                let qty = parseInt(input.val()) - 1;
+                if (qty < 1) qty = 1;
 
-                // Gửi ajax update server
-                $.ajax({
-                    type: "POST",
-                    url: "@Url.Action("UpdateQuantity", "Cart")",
-                    data: { id: productId, quantity: qty },
-                    success: function(res){
-                        // Không cần reload
-                    },
-                    error: function(){
-                        console.log("Lỗi khi cập nhật số lượng.");
-                    }
-                });
-            }
+                input.val(qty);
+                updateTotal();
+                sendUpdate(id, qty);
+            });
 
-            // Nhấn Enter
-            $('.quantity-input').on('keypress', function(e){
-                if(e.which === 13){
-                    const productId = $(this).data('product-id');
-                    const qty = parseInt($(this).val());
-                    updateQuantity(productId, qty, $(this));
+            // Nhập số lượng
+            $(".quantity-input").change(function () {
+                const id = $(this).data("id");
+                let qty = parseInt($(this).val());
+                const max = parseInt($(this).attr("max"));
+
+                if (qty < 1) qty = 1;
+                if (qty > max) qty = max;
+
+                $(this).val(qty);
+                updateTotal();
+                sendUpdate(id, qty);
+            });
+
+            //----------------------------------
+            // LOAD TỈNH - QUẬN - PHƯỜNG
+            //----------------------------------
+
+            $.getJSON("https://esgoo.net/api-tinhthanh/1/0.htm", function (res) {
+                if (res.error === 0) {
+                    $.each(res.data, function (_, item) {
+                        $("#tinh").append(`<option value="${item.id}">${item.full_name}</option>`);
+                    });
                 }
             });
 
-            // Nút +
-            $('.btn-increase').click(function(){
-                const productId = $(this).data('product-id');
-                const input = $('.quantity-input[data-product-id="'+productId+'"]');
-                const qty = parseInt(input.val()) + 1;
-                updateQuantity(productId, qty, input);
+            $("#tinh").change(function () {
+                const id = $(this).val();
+                $("#quan").html('<option value="0">Chọn quận</option>');
+                $("#phuong").html('<option value="0">Chọn phường</option>');
+
+                $.getJSON(`https://esgoo.net/api-tinhthanh/2/${id}.htm`, function (res) {
+                    if (res.error === 0) {
+                        $.each(res.data, function (_, item) {
+                            $("#quan").append(`<option value="${item.id}">${item.full_name}</option>`);
+                        });
+                    }
+                });
             });
 
-            // Nút -
-            $('.btn-decrease').click(function(){
-                const productId = $(this).data('product-id');
-                const input = $('.quantity-input[data-product-id="'+productId+'"]');
-                const qty = parseInt(input.val()) - 1;
-                updateQuantity(productId, qty, input);
+            $("#quan").change(function () {
+                const id = $(this).val();
+
+                $("#phuong").html('<option value="0">Chọn phường</option>');
+
+                $.getJSON(`https://esgoo.net/api-tinhthanh/3/${id}.htm`, function (res) {
+                    if (res.error === 0) {
+                        $.each(res.data, function (_, item) {
+                            $("#phuong").append(`<option value="${item.id}">${item.full_name}</option>`);
+                        });
+                    }
+                });
             });
 
         });
     </script>
+    <!-- MÃ giảm giá -->
+    <script>
+        $(".btn-apply-coupon").click(function () {
+            var coupon_value = $(".coupon-value").val();
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetCoupon", "Cart")',
+                data: { coupon_value: coupon_value },
+                success: function (result) {
+                    if (result.success) {
+                        Swal.fire(result.message);
+                        location.reload();
+                    } else {
+                        Swal.fire(result.message);
+                    }
+                },
+                error: function () {
+                    Swal.fire("Lỗi khi áp dụng mã giảm giá!");
+                }
+            });
+        });
+    </script>
+
+
+    </script>
+    <!-- TÍNH PHÍ SHIP -->
+    <!-- TÍNH PHÍ SHIP -->
+    <script>
+        $(document).ready(function () {
+                    // 🚫 Khi mới vào trang, khóa nút đặt hàng
+        $("#btnCheckout").addClass("disabled").css("pointer-events", "none");
+        $("#ship-warning").show();
+
+            $(".btn-add-shipping").click(function (e) {
+                e.preventDefault();
+                console.log("CLICK SHIP OK");
+
+                let tinh = $("#tinh").val();
+                let quan = $("#quan").val();
+                let phuong = $("#phuong").val();
+
+                if (tinh === "0" || quan === "0" || phuong === "0") {
+                    Swal.fire("Vui lòng chọn đầy đủ Tỉnh, Quận và Phường");
+                    return;
+                }
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("GetShipping", "Cart")',
+                    data: {
+                        tinh: tinh,
+                        quan: quan,
+                        phuong: phuong
+                    },
+                             success: function (result) {
+            console.log("RESULT:", result);
+
+            Swal.fire("Phí ship: " + result.shippingPrice.toLocaleString("vi-VN") + " VNĐ");
+
+            // 🔥 Cập nhật phí ship
+            $(".cart_total_price").text(result.shippingPrice.toLocaleString("vi-VN"));
+
+            // 🔥 Disable nút đặt hàng nếu phí ship < 0
+            if (result.shippingPrice < 0) {
+                $("#btnCheckout").addClass("disabled").css("pointer-events", "none");
+                $("#ship-warning").show();
+            } else {
+                $("#btnCheckout").removeClass("disabled").css("pointer-events", "auto");
+                $("#ship-warning").hide();
+            }
+
+            // 🔥 Cập nhật tổng tiền
+            let productTotal = 0;
+            $("tbody tr[data-id]").each(function () {
+                const qty = parseInt($(this).find(".quantity-input").val());
+                const price = parseInt($(this).find(".price").text().replace(/\./g, ""));
+                productTotal += qty * price;
+            });
+
+            let newGrand = productTotal + result.shippingPrice;
+            $("#grand-total").text(newGrand.toLocaleString("vi-VN"));
+        },
+
+
+                    error: function () {
+                        Swal.fire("Đã xảy ra lỗi khi tính phí ship");
+                    }
+                }); // 🔥 đóng ajax
+
+            }); // 🔥 đóng click
+
+        }); // 🔥 đóng document.ready
+    </script>
+
 </body>
 </html>

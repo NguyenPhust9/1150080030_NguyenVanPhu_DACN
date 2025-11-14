@@ -2,7 +2,9 @@
 using Cosmetics.Models.ViewModels;
 using Cosmetics.Repository;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualStudio.Web.CodeGenerators.Mvc;
 using Newtonsoft.Json;
 
 namespace Cosmetics.Controllers
@@ -24,6 +26,9 @@ namespace Cosmetics.Controllers
             // Lấy giá shipping từ cookie
             var shippingPriceCookie = Request.Cookies["ShippingPrice"];
             decimal shippingPrice = 0;
+            // Nhận mã giảm
+            var coupon_code = Request.Cookies["CouponTitle"];
+
 
             if (shippingPriceCookie != null)
             {
@@ -44,6 +49,8 @@ namespace Cosmetics.Controllers
             {
                 CartItems = cartItems,
                 GrandTotal = cartItems.Sum(x => x.Quantity * x.Price),
+                ShippingCost = shippingPrice,
+                CouponCode = coupon_code
             };
 
             return View(cartVM);
@@ -187,40 +194,103 @@ namespace Cosmetics.Controllers
         }
 
         [HttpPost]
-        [Route("Cart/GetShipping")]
-        public async Task<IActionResult> GetShipping(ShippingModel shippingModel, string quan, string tinh, string phuong)
+        public async Task<IActionResult> GetShipping(string quan, string tinh, string phuong)
         {
+            string cityName = await GetLocationName(1, "0", tinh);
+            string districtName = await GetLocationName(2, tinh, quan);
+            string wardName = await GetLocationName(3, quan, phuong);
+
             var existingShipping = await _dataContext.Shippings
-                .FirstOrDefaultAsync(x => x.City == tinh && x.District == quan && x.Ward == phuong);
+                .FirstOrDefaultAsync(x =>
+                    x.City == cityName &&
+                    x.District == districtName &&
+                    x.Ward == wardName);
 
-            decimal shippingPrice = existingShipping?.Price ?? 50000; // mặc định 50k nếu không tìm thấy
-            var shippingPriceJson = JsonConvert.SerializeObject(shippingPrice);
+            decimal shippingPrice = existingShipping?.Price ?? 50000;
 
+            // 🔥 LƯU COOKIE — quan trọng nhất
+            Response.Cookies.Append("ShippingPrice", shippingPrice.ToString(), new CookieOptions
+            {
+                Expires = DateTimeOffset.UtcNow.AddHours(2),
+                HttpOnly = false
+            });
+
+            return Json(new { shippingPrice });
+        }
+
+        private async Task<string> GetLocationName(int type, string parentId, string id)
+        {
+            using (var client = new HttpClient())
+            {
+                string url = $"https://esgoo.net/api-tinhthanh/{type}/{parentId}.htm";
+
+                var resp = await client.GetStringAsync(url);
+                dynamic data = JsonConvert.DeserializeObject(resp);
+
+                foreach (var item in data.data)
+                {
+                    if ((string)item.id == id)
+                        return (string)item.full_name;
+                }
+
+                return null;
+            }
+        }
+
+
+        [HttpGet]
+        [Route("Cart/DeleteShipping")]
+        public IActionResult DeleteShipping()
+        {
+            Response.Cookies.Delete("ShippingPrice");
+            return RedirectToAction("Index","Cart");
+        }
+        [HttpPost]
+        [Route("Cart/GetCoupon")]
+        public async Task<IActionResult> GetCoupon(CouponModel couponModel, string coupon_value)
+        {
+            // 1. Tìm coupon hợp lệ
+            var validCoupon = await _dataContext.Coupons
+                .FirstOrDefaultAsync(x => x.Name == coupon_value && x.Quantity >= 1);
+
+            if (validCoupon == null)
+            {
+                return Ok(new { success = false, message = "Coupon không tồn tại hoặc đã hết lượt sử dụng." });
+            }
+
+            // 2. Tạo tiêu đề coupon
+            string couponTitle = validCoupon.Name + "|" + validCoupon.Description;
+
+            // 3. Kiểm tra ngày hết hạn
+            TimeSpan remainingTime = validCoupon.DateExpired - DateTime.UtcNow;
+            int daysremaining = remainingTime.Days;
+
+            if (daysremaining < 0)
+            {
+                return Ok(new { success = false, message = "Coupon đã hết hạn." });
+            }
+
+            // 4. Áp dụng coupon → set cookie
             try
             {
                 var cookieOptions = new CookieOptions
                 {
                     HttpOnly = true,
                     Expires = DateTimeOffset.UtcNow.AddMinutes(30),
-                    Secure = Request.IsHttps
+                    Secure = true,
+                    SameSite = SameSiteMode.Strict
                 };
 
-                Response.Cookies.Append("ShippingPrice", shippingPriceJson, cookieOptions);
+                Response.Cookies.Append("CouponTitle", couponTitle, cookieOptions);
+
+                return Ok(new { success = true, message = "Áp dụng coupon thành công!", couponTitle });
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error adding shipping price cookie: {ex.Message}");
+                Console.WriteLine($"Error adding apply coupon cookie: {ex.Message}");
+                return Ok(new { success = false, message = "Không thể áp dụng coupon." });
             }
-
-            return Json(new { shippingPrice });
         }
 
-        [HttpPost]
-        [Route("Cart/RemoveShippingCookie")]
-        public IActionResult RemoveShippingCookie()
-        {
-            Response.Cookies.Delete("ShippingPrice");
-            return Json(new { success = true });
-        }
     }
 }

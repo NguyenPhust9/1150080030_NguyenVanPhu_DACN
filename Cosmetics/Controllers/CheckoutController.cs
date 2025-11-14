@@ -33,20 +33,22 @@ namespace Cosmetics.Controllers
                 var ordercode = Guid.NewGuid().ToString();
                 var orderItem = new OrderModel();
                 orderItem.OrderCode = ordercode;
-
-                orderItem.UserName = userEmail;
-                orderItem.Status = 1;
-                orderItem.CreatedDate = DateTime.Now;
-                // Retrieve shipping price from cookie
                 var shippingPriceCookie = Request.Cookies["ShippingPrice"];
                 decimal shippingPrice = 0;
+                var coupon_code = Request.Cookies["CouponTitle"];
 
-                if (shippingPriceCookie != null)
+                if(shippingPriceCookie != null)
                 {
                     var shippingPriceJson = shippingPriceCookie;
                     shippingPrice = JsonConvert.DeserializeObject<decimal>(shippingPriceJson);
                 }
                 orderItem.ShippingCost = shippingPrice;
+                orderItem.CouponCode = coupon_code;
+
+                orderItem.UserName = userEmail;
+                orderItem.Status = 1;
+                orderItem.CreatedDate = DateTime.UtcNow;
+                
                 //Nhận coupon code
                 var CouponCode = Request.Cookies["CouponTitle"];
                 _dataContext.Add(orderItem);
@@ -58,6 +60,7 @@ namespace Cosmetics.Controllers
                     var orderdetail = new OrderDetails();
                     orderdetail.UserName = userEmail;
                     orderdetail.OrderCode = ordercode;
+
                     orderdetail.ProductId = cart.ProductId;
                     orderdetail.Price = cart.Price;
                     orderdetail.Quantity = cart.Quantity;

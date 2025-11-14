@@ -368,6 +368,82 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Cosmetics.Areas.Admin.Controllers.CouponController",
+    "Method": "Index",
+    "RelativePath": "Admin/Coupon",
+    "HttpMethod": "",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cosmetics.Areas.Admin.Controllers.CouponController",
+    "Method": "Create",
+    "RelativePath": "Admin/Coupon/Create",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cosmetics.Areas.Admin.Controllers.CouponController",
+    "Method": "Create",
+    "RelativePath": "Admin/Coupon/Create",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "Name",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Description",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "DateStart",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "DateExpired",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "Quantity",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "Status",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cosmetics.Areas.Admin.Controllers.CouponController",
+    "Method": "Index",
+    "RelativePath": "Admin/Coupon/Index",
+    "HttpMethod": "",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Cosmetics.Areas.Admin.Controllers.OrderController",
     "Method": "Delete",
     "RelativePath": "Admin/Order/Delete",

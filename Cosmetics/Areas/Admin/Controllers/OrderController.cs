@@ -29,10 +29,8 @@ namespace Cosmetics.Areas.Admin.Controllers
             var DetailsOrder = await _dataContext.OrdersDetails.Include(od => od.Product)
                 .Where(od => od.OrderCode == ordercode).ToListAsync();
 
-            var Order = _dataContext.Orders.Where(o => o.OrderCode == ordercode).First();
-
-           // ViewBag.ShippingCost = Order.ShippingCost;
-            ViewBag.Status = Order.Status;
+            var ShippingCost = _dataContext.Orders.Where(o => o.OrderCode == ordercode).First();
+            ViewBag.ShippingCost = ShippingCost.ShippingCost;
             return View(DetailsOrder);
         }
         [HttpPost]

@@ -145,6 +145,7 @@ wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
 wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
 wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
 wwwroot\lib\bootstrap\LICENSE
+wwwroot\lib\fontawesome\css\all.min.css
 wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.js
 wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.min.js
 wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
@@ -156,7 +157,9 @@ wwwroot\lib\jquery-validation\LICENSE.md
 wwwroot\lib\jquery\dist\jquery.js
 wwwroot\lib\jquery\dist\jquery.min.js
 wwwroot\lib\jquery\dist\jquery.min.map
+wwwroot\lib\jquery\jquery.min.js
 wwwroot\lib\jquery\LICENSE.txt
+wwwroot\lib\sweetalert2\sweetalert2.all.min.js
 wwwroot\media\logo\5c6dd2b5-eeba-4e28-a504-2b49818006f6_abc.jpg
 wwwroot\media\logo\6f5e085e-9c3f-4cee-9d03-eb0562465cd4_mypham1.jpg
 wwwroot\media\products\00acfc83-3a54-4d69-ad8c-dae4def65b10_OIP (2).jfif

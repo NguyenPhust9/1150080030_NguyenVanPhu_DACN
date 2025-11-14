@@ -6,347 +6,270 @@
 
 @section Styles {
     <style>
+        /* ===== UI chỉnh gọn đẹp ===== */
         body {
-            background-color: #f8f9fa;
-            color: #333;
-            font-family: "Segoe UI", sans-serif;
-            padding-top: 70px;
+            padding-top: 120px !important; /* tránh header che */
+            background: #f8f9fa;
         }
 
-        /* Banner */
-        .banner-section {
-            position: relative;
-            height: 420px;
-            overflow: hidden;
-            margin-bottom: 0;
+        .product-detail {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
         }
 
-            .banner-section img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                filter: brightness(0.85);
-                transition: transform 0.6s ease;
-            }
-
-            .banner-section:hover img {
-                transform: scale(1.03);
-                filter: brightness(1);
-            }
-
-        .banner-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.35);
+        .product-image {
+            background: #fafafa;
+            border-radius: 10px;
+            padding: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-direction: column;
-            text-align: center;
-            color: #fff;
+            height: 420px;
         }
 
-            .banner-overlay h2 {
-                font-size: 2.5rem;
-                font-weight: 700;
-                margin-bottom: 10px;
-                text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-            }
-
-            .banner-overlay p {
-                font-size: 1.1rem;
-                color: #f1f1f1;
-                max-width: 600px;
-            }
-
-        .btn-banner {
-            margin-top: 20px;
-            background: linear-gradient(45deg, #ff4b2b, #ff416c);
-            color: #fff;
-            border: none;
-            padding: 10px 24px;
-            border-radius: 8px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-            .btn-banner:hover {
-                background: linear-gradient(45deg, #ff416c, #ff4b2b);
-                transform: translateY(-2px);
-            }
-
-        /* Product detail */
-        .product-detail {
-            background: #fff;
-            border-radius: 15px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-            overflow: hidden;
-            padding: 2rem;
-            margin-top: 50px;
-        }
-
-        .product-image img {
-            max-height: 420px;
-            object-fit: contain;
-            border-radius: 10px;
-            background-color: #fff;
-            border: 1px solid #eee;
-            padding: 10px;
-            transition: transform 0.3s ease;
-        }
-
-            .product-image img:hover {
-                transform: scale(1.05);
+            .product-image img {
+                max-height: 100%;
+                max-width: 100%;
+                object-fit: contain;
             }
 
         .price {
             font-size: 1.9rem;
-            font-weight: 700;
+            font-weight: 800;
             color: #e60023;
         }
 
-        /* Quantity */
-        .quantity-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 1.5rem;
+        .brand-badge {
+            font-size: 0.85rem;
+            color: #666;
         }
 
         .quantity-wrapper {
             display: flex;
             align-items: center;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            overflow: hidden;
-            background: #fff;
+            gap: 8px;
         }
 
         .quantity-btn {
-            background-color: #f1f1f1;
-            border: none;
-            width: 36px;
-            height: 36px;
-            font-size: 20px;
-            line-height: 1;
-            cursor: pointer;
-            transition: 0.2s;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            border: 1px solid #e9e9e9;
         }
-
-            .quantity-btn:hover {
-                background-color: #e9ecef;
-            }
 
         .quantity-input {
-            width: 60px;
+            width: 72px;
             text-align: center;
-            border: none;
-            font-weight: 500;
-            font-size: 1rem;
-        }
-
-        /* Buttons */
-        .btn-add-cart, .btn-buy-now {
-            padding: 0.6rem 1.2rem;
+            border: 1px solid #e9e9e9;
             border-radius: 8px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            border: none;
+            padding: .45rem;
         }
 
         .btn-add-cart {
-            background: linear-gradient(45deg, #ff4b2b, #ff416c);
+            background: linear-gradient(45deg,#ff416c,#ff4b2b);
             color: #fff;
+            border: none;
+            padding: .6rem 1.1rem;
+            border-radius: 10px;
         }
-
-            .btn-add-cart:hover {
-                background: linear-gradient(45deg, #ff416c, #ff4b2b);
-                transform: translateY(-2px);
-            }
 
         .btn-buy-now {
-            background: linear-gradient(45deg, #ff9900, #ff6600);
+            background: linear-gradient(45deg,#ff9900,#ff6600);
             color: #fff;
+            border: none;
+            padding: .6rem 1.1rem;
+            border-radius: 10px;
         }
-
-            .btn-buy-now:hover {
-                background: linear-gradient(45deg, #ff6600, #ff9900);
-                transform: translateY(-2px);
-            }
-
-        .nav-tabs .nav-link.active {
-            border-bottom: 3px solid #e60023;
-            color: #e60023;
-        }
-
-        .tab-content {
-            background: #fff;
-            border-radius: 0 0 10px 10px;
-        }
-
-        /* Related section & reviews */
-        .related-products, .reviews-section {
-            margin-top: 60px;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            padding: 2rem;
-        }
-
-            .related-products h4, .reviews-section h4 {
-                font-weight: 700;
-                color: #222;
-                border-bottom: 2px solid #ff416c;
-                padding-bottom: 10px;
-                margin-bottom: 30px;
-            }
 
         .related-card {
-            border: 1px solid #eee;
             border-radius: 10px;
             overflow: hidden;
-            transition: 0.3s;
+            border: 1px solid #f0f0f0;
+            transition: .25s;
         }
 
             .related-card:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-6px);
+                box-shadow: 0 8px 30px rgba(0,0,0,0.08);
             }
+
+        /* Toast */
+        .top-right-toast {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 12000;
+            min-width: 240px;
+        }
     </style>
 }
 
-<!-- 🖼️ Banner -->
-<div class="banner-section">
-    <img src="~/assets/images/banner1.jpg" alt="Banner Sản Phẩm" />
-    <div class="banner-overlay">
-        <h2>Bộ Sưu Tập Mới 💖</h2>
-        <p>Khám phá các sản phẩm chăm sóc sắc đẹp chính hãng, chất lượng cao.</p>
-        <a href="/Home/Sale" class="btn-banner">Mua Ngay</a>
+<!-- ===== Product Info ===== -->
+<div class="container mt-4">
+    <div class="product-detail row gx-5">
+        <div class="col-lg-5">
+            <div class="product-image">
+                <img src="~/media/products/@Model.ProductDetails.Image" alt="@Model.ProductDetails.Name" />
+            </div>
+
+            <div class="d-flex gap-2 mt-3">
+                <img src="~/media/products/@Model.ProductDetails.Image" class="img-thumbnail" style="width:84px;height:84px;object-fit:cover;" />
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <h1 class="h3 fw-bold">@Model.ProductDetails.Name</h1>
+
+            <div class="brand-badge mb-2">
+                Danh mục: <strong>@Model.ProductDetails.Category?.Name</strong> •
+                Thương hiệu: <strong>@Model.ProductDetails.Brand?.Name</strong>
+            </div>
+
+            <div class="mb-3">
+                <span class="price">@Model.ProductDetails.Price.ToString("#,##0 VNĐ")</span>
+                @if (Model.ProductDetails.Quantity <= 0)
+                {
+                    <span class="badge bg-secondary ms-2">Hết hàng</span>
+                }
+                else
+                {
+                    <span class="badge bg-success ms-2">Còn hàng</span>
+                }
+            </div>
+
+            <!-- ADD TO CART FORM -->
+            <form id="cartForm">
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="productId" value="@Model.ProductDetails.Id" />
+
+                <div class="d-flex align-items-center mb-3">
+                    <label class="me-3 fw-semibold mb-0">Số lượng</label>
+
+                    <div class="quantity-wrapper me-3">
+                        <button type="button" id="decrease" class="quantity-btn">−</button>
+                        <input id="quantity" type="number" min="1" value="1" class="quantity-input" />
+                        <button type="button" id="increase" class="quantity-btn">+</button>
+                    </div>
+
+                    @if (Model.ProductDetails.Quantity > 0)
+                    {
+                        <button type="button" class="btn-add-cart me-2 add-to-cart-btn">
+                            <i class="fa fa-cart-plus"></i> Thêm vào giỏ
+                        </button>
+
+                        <button formaction="/Checkout/Checkout" formmethod="post" class="btn-buy-now">
+                            <i class="fa fa-bolt"></i> Mua ngay
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn btn-outline-secondary" disabled>Hết hàng</button>
+                    }
+                </div>
+            </form>
+
+            <div class="text-muted small">
+                <i class="fa fa-truck"></i> Giao nhanh trong nội thành •
+                <i class="fa fa-undo-alt"></i> 30 ngày đổi trả
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Tabs ===== -->
+    <div class="mt-5">
+        <ul class="nav nav-tabs">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#desc">Chi tiết</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#reviews">Đánh giá</button></li>
+        </ul>
+
+        <div class="tab-content p-4 bg-white border border-top-0 rounded-bottom shadow-sm">
+            <div id="desc" class="tab-pane fade show active">@Html.Raw(Model.ProductDetails.Description)</div>
+
+            <div id="reviews" class="tab-pane fade">
+                <h5>Viết đánh giá</h5>
+                <form asp-action="CommentProduct" asp-controller="Product" method="post">
+                    <input asp-for="Rating.ProductId" type="hidden" value="@Model.ProductDetails.Id" />
+                    <div class="mb-3"><label>Tên</label><input asp-for="Rating.Name" class="form-control" /></div>
+                    <div class="mb-3"><label>Bình luận</label><textarea asp-for="Rating.Comment" class="form-control"></textarea></div>
+                    <button class="btn btn-danger">Gửi đánh giá</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Related Products ===== -->
+    <div class="mt-5">
+        <h4>Sản phẩm liên quan</h4>
+        <div class="row g-3 mt-2">
+            @foreach (var item in (IEnumerable<ProductModel>)ViewBag.RelatedProducts)
+            {
+                <div class="col-6 col-md-3">
+                    <div class="related-card p-2 text-center">
+                        <a asp-controller="Product" asp-action="Details" asp-route-id="@item.Id">
+                            <img src="~/media/products/@item.Image" class="img-fluid" style="max-height:140px;object-fit:cover;" />
+                        </a>
+                        <div class="text-danger fw-bold small">@item.Price.ToString("#,##0 VNĐ")</div>
+                        <div class="small text-truncate">@item.Name</div>
+                    </div>
+                </div>
+            }
+        </div>
     </div>
 </div>
 
-<!-- 🧴 Chi tiết sản phẩm -->
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-10">
-            <div class="product-detail mb-4">
-                <div class="row g-4 align-items-center">
-                    <!-- Ảnh -->
-                    <div class="col-md-5 text-center product-image">
-                        <img src="~/media/products/@Model.ProductDetails.Image"
-                             alt="@Model.ProductDetails.Name"
-                             class="img-fluid" />
-                    </div>
-
-                    <!-- Thông tin -->
-                    <div class="col-md-7">
-                        <h2 class="fw-bold mb-2">@Model.ProductDetails.Name</h2>
-                        <p class="text-muted mb-1">Danh mục: <strong>@Model.ProductDetails.Category?.Name</strong></p>
-                        <p class="text-muted mb-1">Thương hiệu: <strong>@Model.ProductDetails.Brand?.Name</strong></p>
-
-                        <div class="price mb-3">@Model.ProductDetails.Price.ToString("#,##0 VNĐ")</div>
-
-                        <form asp-controller="Cart" method="post" id="cartForm">
-                            <input type="hidden" name="id" value="@Model.ProductDetails.Id" />
-
-                            <div class="quantity-group">
-                                <label for="quantity" class="fw-semibold">Số lượng:</label>
-                                <div class="quantity-wrapper">
-                                    <button type="button" class="quantity-btn" id="decrease">–</button>
-                                    <input id="quantity" name="quantity" type="number" value="1" min="1" class="quantity-input" />
-                                    <button type="button" class="quantity-btn" id="increase">+</button>
-                                </div>
-                            </div>
-
-                            @if (Model.ProductDetails.Quantity > 0)
-                            {
-                                <button formaction="/Cart/Add" type="submit" class="btn btn-add-cart me-2">
-                                    <i class="bi bi-cart-plus"></i> Thêm vào giỏ
-                                </button>
-
-                                <button formaction="/Cart/BuyNow" type="submit" class="btn btn-buy-now">
-                                    <i class="bi bi-lightning-charge"></i> Mua ngay
-                                </button>
-                            }
-                            else
-                            {
-                                <button class="btn btn-outline-secondary" disabled>Hết hàng</button>
-                            }
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 🔹 Tabs chỉ hiển thị mô tả -->
-            <ul class="nav nav-tabs" id="productTab" role="tablist">
-                <li class="nav-item">
-                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#details">Chi Tiết Sản Phẩm</button>
-                </li>
-            </ul>
-
-            <div class="tab-content p-4 bg-white rounded-bottom shadow-sm">
-                <div class="tab-pane fade show active" id="details">
-                    @Html.Raw(Model.ProductDetails.Description)
-                </div>
-            </div>
-
-            <!-- 🧴 Sản phẩm liên quan -->
-            <div class="related-products mt-5">
-                <h4><i class="bi bi-bag-heart"></i> Sản phẩm liên quan</h4>
-                <div class="row g-4">
-                    @foreach (var item in ViewBag.RelatedProducts as IEnumerable<ProductModel>)
-                    {
-                        <div class="col-md-3 col-sm-6">
-                            <div class="card related-card text-center">
-                                <img src="~/media/products/@item.Image" class="card-img-top" alt="@item.Name" />
-                                <div class="card-body">
-                                    <h6 class="text-danger">@item.Price.ToString("#,##0 VNĐ")</h6>
-                                    <p class="card-text">@item.Name</p>
-                                </div>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </div>
-
-            <!-- 💬 Đánh giá -->
-            <div class="reviews-section mt-5">
-                <h4><i class="bi bi-chat-dots"></i> Đánh giá sản phẩm</h4>
-                <form asp-action="CommentProduct" asp-controller="Product" method="POST" class="mt-3">
-                    <input asp-for="Rating.ProductId" type="hidden" value="@Model.ProductDetails.Id" />
-                    <input asp-for="Rating.Star" type="hidden" value="5" />
-
-                    <div class="mb-3">
-                        <label asp-for="Rating.Name" class="form-label">Tên của bạn</label>
-                        <input asp-for="Rating.Name" class="form-control" placeholder="Nhập tên..." />
-                    </div>
-
-                    <div class="mb-3">
-                        <label asp-for="Rating.Comment" class="form-label">Bình luận</label>
-                        <textarea asp-for="Rating.Comment" class="form-control" rows="3" placeholder="Nhập bình luận..."></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-danger"><i class="bi bi-send"></i> Gửi đánh giá</button>
-                </form>
-            </div>
+<!-- TOAST -->
+<div class="top-right-toast">
+    <div id="cartToast" class="toast text-white bg-success">
+        <div class="d-flex">
+            <div class="toast-body">Đã thêm vào giỏ hàng.</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
         </div>
     </div>
 </div>
 
 @section Scripts {
     <script>
-        const quantityInput = document.getElementById("quantity");
-        document.getElementById("increase").addEventListener("click", () => {
-            quantityInput.value = parseInt(quantityInput.value || 1) + 1;
+        // Quantity
+        $("#increase").click(() => {
+            let q = $("#quantity");
+            q.val(Math.max(1, parseInt(q.val()) + 1));
         });
-        document.getElementById("decrease").addEventListener("click", () => {
-            const current = parseInt(quantityInput.value || 1);
-            if (current > 1) quantityInput.value = current - 1;
+        $("#decrease").click(() => {
+            let q = $("#quantity");
+            q.val(Math.max(1, parseInt(q.val()) - 1));
+        });
+
+        // Toast helper
+        function showToast(msg) {
+            var t = document.getElementById("cartToast");
+            t.querySelector(".toast-body").textContent = msg;
+            new bootstrap.Toast(t).show();
+        }
+
+        // AJAX Add to Cart
+        $(".add-to-cart-btn").click(function () {
+            let id = $("#productId").val();
+            let quantity = $("#quantity").val();
+            let token = $('input[name="__RequestVerificationToken"]').val();
+
+            $.ajax({
+                url: "/Cart/Add",
+                type: "POST",
+                data: {
+                    id: id,
+                    quantity: quantity,
+                    __RequestVerificationToken: token
+                },
+                success: function (resp) {
+                    if (resp.success) {
+                        $(".cart-count").text(resp.cartCount);
+                        showToast(resp.message);
+                    } else showToast(resp.message);
+                },
+                error: () => showToast("Không thể kết nối server")
+            });
         });
     </script>
-
-    @await Html.PartialAsync("_ValidationScriptsPartial")
 }
