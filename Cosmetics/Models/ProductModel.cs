@@ -28,10 +28,19 @@ namespace Cosmetics.Models
         [Required(ErrorMessage = "Bạn phải chọn danh mục")]
         public int CategoryId { get; set; }
         public CategoryModel? Category { get; set; }
+        [Required(ErrorMessage = "Bạn phải nhập giá vốn")]
 
+        public decimal CapitalPrice { get; set; }
         // BrandId bắt buộc
         [Required(ErrorMessage = "Bạn phải chọn thương hiệu")]
         public int BrandId { get; set; }
+        public int Quantity { get; set; }
+
+        public int Sold { get; set; }
+
+
+
         public BrandModel? Brand { get; set; }
+        public ICollection<RatingModel> Ratings { get; set; } = new List<RatingModel>();
     }
 }

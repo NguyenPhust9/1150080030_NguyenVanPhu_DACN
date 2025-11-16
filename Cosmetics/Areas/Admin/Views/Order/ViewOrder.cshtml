@@ -1,29 +1,144 @@
-﻿@model IEnumerable<Cosmetics.Models.OrderDetails>
+﻿@using Cosmetics.Models
+@model IEnumerable<OrderDetails>
+
 @{
-    ViewData["Title"] = "Order Details";
+    ViewData["Title"] = "Chi tiết đơn hàng";
+    decimal total = 0;
+    var orderCode = Model.FirstOrDefault()?.OrderCode;
+    var status = ViewBag.Status != null ? (int)ViewBag.Status : 1;
+    var shippingCost = ViewBag.ShippingCost != null ? (decimal)ViewBag.ShippingCost : 0;
 }
 
-<h3>Danh sách đặt hàng</h3>
+<h3>Chi tiết đơn hàng - @orderCode</h3>
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>#</th>
-            <th>Order Code</th>
-            <th>UserName</th>
-            <th>Order Date</th>
-            <th>Order Status</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
+<div class="mb-3 d-flex justify-content-between align-items-center">
+    <!-- Trạng thái đơn hàng -->
+    <div>
+        <label for="order-status" class="form-label fw-bold">Trạng thái đơn hàng:</label>
+        <select id="order-status" class="form-select w-auto d-inline-block" data-order="@orderCode">
+            <option value="1" selected="@(status == 1 ? "selected" : null)">Đơn hàng mới</option>
+            <option value="2" selected="@(status == 2 ? "selected" : null)">Đã xử lý</option>
+            <option value="0" selected="@(status == 0 ? "selected" : null)">Đã hủy</option>
+
+        </select>
+    </div>
+
+    <!-- Nút in đơn hàng -->
+    
+<div class="table-responsive mb-3">
+    <table class="table table-bordered table-hover text-center" id="order-detail-table">
+        <thead class="table-primary">
             <tr>
-                <td>#</td>
-                <td>@item.OrderCode</td>
-                <td>@item.UserName</td>
-                
+                <th>#</th>
+                <th>Sản phẩm</th>
+                <th>Giá</th>
+                <th>Số lượng</th>
+                <th>Tạm tính</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var subtotal = item.Price * item.Quantity;
+                total += subtotal;
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@(item.Product?.Name ?? $"ID: {item.ProductId}")</td>
+                    <td>@item.Price.ToString("#,##0 VNĐ")</td>
+                    <td>@item.Quantity</td>
+                    <td>@subtotal.ToString("#,##0 VNĐ")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="card p-3 mb-4">
+    <div class="row">
+        <div class="col-md-4">
+            <strong>Tổng tiền sản phẩm:</strong> @total.ToString("#,##0 VNĐ")
+        </div>
+        <div class="col-md-4">
+            <strong>Phí vận chuyển:</strong> @shippingCost.ToString("#,##0 VNĐ")
+        </div>
+        <div class="col-md-4">
+            @{
+                var grandTotal = total + shippingCost;
+            }
+            <strong>Tổng cộng:</strong> @grandTotal.ToString("#,##0 VNĐ")
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+
+            // DataTable chỉ để in (không hiện nút mặc định)
+            var table = $('#order-detail-table').DataTable({
+                paging: false,
+                info: false,
+                searching: false,
+                ordering: false,
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'print',
+                        text: 'In đơn hàng',
+                        title: 'Chi tiết đơn hàng - @orderCode',
+                        exportOptions: { columns: ':visible' }
+                    }
+                ]
+            });
+
+            // Nút in riêng trigger DataTable print
+            $('#print-order').click(function(){
+                table.button(0).trigger();
+            });
+
+            // AJAX update trạng thái đơn hàng
+                      $('#order-status').change(function() {
+                var status = parseInt($(this).val());
+                var orderCode = $(this).data('order');
+
+                if (!orderCode) {
+                    alert('Không tìm thấy mã đơn hàng!');
+                    return;
+                }
+
+                // Lấy token từ input
+                var token = $('#__RequestVerificationToken').val();
+
+                $.ajax({
+                    url: '@Url.Action("UpdateOrder", "Order", new { area = "Admin" })',
+                    type: 'POST',
+                    data: {
+                        __RequestVerificationToken: token, // token bắt buộc
+                        ordercode: orderCode,
+                        status: status
+                    },
+                    dataType: 'json',
+                    success: function(res) {
+                        if (res && res.success) {
+                            alert(res.message);
+                                        localStorage.setItem("orderUpdated", orderCode); // báo Index cập nhật
+
+                        } else {
+                            alert('Cập nhật thất bại: ' + (res ? res.message : 'Không xác định'));
+                        }
+                    },
+                    error: function(xhr) {
+                        alert('Cập nhật thất bại: ' + xhr.responseText);
+                    }
+                });
+            });
+
+
+        });
+    </script>
+}

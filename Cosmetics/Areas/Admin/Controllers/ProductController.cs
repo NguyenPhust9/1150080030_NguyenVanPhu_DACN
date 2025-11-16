@@ -8,7 +8,8 @@ using Microsoft.EntityFrameworkCore;
 namespace Cosmetics.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize]
+    [Authorize(Roles = "Admin")]
+
     public class ProductController : Controller
     {
         private readonly DataContext _dataContext;
@@ -122,6 +123,8 @@ namespace Cosmetics.Areas.Admin.Controllers
                 existedProduct.Slug = product.Name.Replace(" ", "-");
                 existedProduct.Name = product.Name;
                 existedProduct.Description = product.Description;
+                existedProduct.CapitalPrice = product.CapitalPrice;
+
                 existedProduct.Price = product.Price;
                 existedProduct.CategoryId = product.CategoryId;
                 existedProduct.BrandId = product.BrandId;
@@ -197,5 +200,40 @@ namespace Cosmetics.Areas.Admin.Controllers
             TempData["error"] = "Sản phẩm đã được xóa";
             return RedirectToAction("Index");
         }
+        [Route("AddQuantity")]
+        [HttpGet]
+        public async Task<IActionResult> AddQuantity(int Id)
+        {
+            var productbyquantity = await _dataContext.ProductQuantities.Where(pq => pq.ProductId == Id).ToListAsync();
+            ViewBag.ProductByQuantity = productbyquantity;
+            ViewBag.Id = Id;
+
+            return View();
+        }
+        [Route("StoreProductQuantity")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> StoreProductQuantity(ProductQuantityModel productQuantityModel)
+        {
+            var product = await _dataContext.Products.FindAsync(productQuantityModel.ProductId);
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            // Cập nhật lại số lượng của sản phẩm
+            product.Quantity += productQuantityModel.Quantity;
+
+            // Ghi lại lịch sử nhập kho
+            productQuantityModel.DateCreated = DateTime.UtcNow;
+
+            _dataContext.Add(productQuantityModel);
+            _dataContext.Update(product);
+            await _dataContext.SaveChangesAsync(); // <-- thêm await
+
+            TempData["success"] = "Thêm số lượng sản phẩm thành công";
+            return RedirectToAction("AddQuantity", "Product", new { Id = productQuantityModel.ProductId });
+        }
+
     }
 }

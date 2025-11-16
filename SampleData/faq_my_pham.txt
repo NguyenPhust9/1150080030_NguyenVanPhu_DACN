@@ -1,0 +1,131 @@
+Q: Làm sao để đặt hàng trên website/app?
+A: Bạn chỉ cần chọn sản phẩm, thêm vào giỏ hàng, sau đó tiến hành thanh toán theo hướng dẫn. Nếu đã có tài khoản, bạn nên đăng nhập để dễ theo dõi đơn hàng.
+
+Q: Tôi có thể mua hàng mà không cần tạo tài khoản không?
+A: Có. Bạn có thể đặt hàng với tư cách khách (guest), nhưng nên tạo tài khoản để theo dõi lịch sử mua hàng và nhận ưu đãi.
+
+Q: Làm sao để kiểm tra tình trạng đơn hàng?
+A: Bạn có thể vào mục “Đơn hàng của tôi” trong tài khoản, hoặc nhấp vào đường link theo dõi trong email xác nhận đơn hàng.
+
+Q: Tôi có thể hủy đơn hàng sau khi đặt không?
+A: Bạn có thể hủy đơn khi đơn hàng chưa được xử lý. Vui lòng liên hệ sớm với bộ phận chăm sóc khách hàng để được hỗ trợ.
+
+Q: Làm sao để thay đổi địa chỉ giao hàng sau khi đã đặt?
+A: Nếu đơn hàng chưa được vận chuyển, bạn có thể liên hệ với bộ phận hỗ trợ để thay đổi địa chỉ giao hàng.
+
+Q: Tại sao đơn hàng của tôi bị hủy tự động?
+A: Đơn hàng có thể bị hủy nếu thanh toán không thành công hoặc sản phẩm hết hàng. Bạn sẽ được hoàn tiền nếu đã thanh toán.
+
+Q: Những hình thức thanh toán nào được chấp nhận?
+A: Chúng tôi chấp nhận thanh toán bằng thẻ tín dụng, thẻ ghi nợ, ví điện tử (MoMo, ZaloPay, ShopeePay...) và thanh toán khi nhận hàng (COD).
+
+Q: Tôi có thể thanh toán khi nhận hàng không?
+A: Có, chúng tôi hỗ trợ hình thức COD cho hầu hết các đơn hàng trong nước.
+
+Q: Tại sao thanh toán của tôi bị từ chối?
+A: Có thể do thẻ hết hạn, sai thông tin, hoặc hệ thống ngân hàng bị gián đoạn. Vui lòng kiểm tra lại hoặc chọn hình thức thanh toán khác.
+
+Q: Tôi có thể dùng nhiều mã giảm giá trong một đơn không?
+A: Mỗi đơn hàng chỉ áp dụng một mã giảm giá. Một số chương trình khuyến mãi đặc biệt có thể có quy định riêng.
+
+Q: Tôi có thể tách hóa đơn không?
+A: Hiện tại chúng tôi chỉ hỗ trợ xuất một hóa đơn cho mỗi đơn hàng.
+
+Q: Phí vận chuyển được tính như thế nào?
+A: Phí vận chuyển được tính dựa trên trọng lượng, địa chỉ nhận hàng và đơn vị vận chuyển. Hệ thống sẽ hiển thị phí trước khi bạn xác nhận thanh toán.
+
+Q: Giao hàng tiêu chuẩn mất bao lâu?
+A: Giao hàng tiêu chuẩn thường mất 2–5 ngày làm việc tùy khu vực. Các tỉnh xa có thể lâu hơn một chút.
+
+Q: Có giao hàng nhanh hoặc trong ngày không?
+A: Có, chúng tôi cung cấp dịch vụ giao hàng nhanh trong 24h tại các thành phố lớn (Hà Nội, TP. HCM, Đà Nẵng).
+
+Q: Tôi có thể chọn đơn vị vận chuyển không?
+A: Một số khu vực cho phép bạn chọn đối tác giao hàng ưa thích khi thanh toán.
+
+Q: Làm sao để theo dõi hành trình đơn hàng?
+A: Sau khi đơn được gửi đi, bạn sẽ nhận được mã vận đơn để theo dõi trực tuyến trên website hoặc app của đơn vị vận chuyển.
+
+Q: Nếu giao hàng không thành công thì sao?
+A: Đơn vị vận chuyển sẽ liên hệ lại tối đa 2 lần. Nếu không thành công, đơn hàng sẽ được hoàn về kho và bạn có thể đặt lại.
+
+Q: Chính sách đổi trả hàng là gì?
+A: Bạn có thể đổi hoặc trả sản phẩm trong vòng 7 ngày kể từ khi nhận hàng nếu sản phẩm bị lỗi, hư hỏng hoặc giao sai.
+
+Q: Tôi có thể đổi trả trong bao lâu sau khi nhận hàng?
+A: Trong vòng 7 ngày kể từ ngày nhận, với điều kiện sản phẩm còn nguyên bao bì, chưa mở nắp hoặc sử dụng.
+
+Q: Sản phẩm bị lỗi hoặc vỡ, tôi phải làm gì?
+A: Vui lòng chụp ảnh sản phẩm bị lỗi/vỡ và gửi cho bộ phận chăm sóc khách hàng trong vòng 48h kể từ khi nhận để được hỗ trợ đổi mới hoặc hoàn tiền.
+
+Q: Tôi có thể đổi sang sản phẩm khác không?
+A: Có thể, nếu sản phẩm chưa mở nắp và còn nguyên bao bì. Chênh lệch giá (nếu có) sẽ được xử lý khi đổi.
+
+Q: Khi nào tôi sẽ nhận được tiền hoàn lại?
+A: Sau khi xác nhận hàng trả đã được nhận, tiền hoàn sẽ được xử lý trong 3–7 ngày làm việc tùy phương thức thanh toán.
+
+Q: Có sản phẩm nào không được đổi trả không?
+A: Không chấp nhận đổi trả đối với thẻ quà tặng, sản phẩm khuyến mãi hoặc mỹ phẩm đã mở nắp/sử dụng.
+
+Q: Sản phẩm này có chính hãng không?
+A: Tất cả sản phẩm trên sàn đều là hàng chính hãng, được nhập trực tiếp từ nhà phân phối hoặc thương hiệu uy tín.
+
+Q: Làm sao để biết hạn sử dụng của sản phẩm?
+A: Hạn sử dụng được in trên bao bì sản phẩm. Nếu không thấy, bạn có thể liên hệ để được hỗ trợ kiểm tra.
+
+Q: Sản phẩm có phù hợp với da nhạy cảm không?
+A: Tùy từng sản phẩm. Bạn nên tham khảo thông tin chi tiết hoặc liên hệ tư vấn trước khi mua.
+
+Q: Có mẫu thử (sample) không?
+A: Một số thương hiệu có tặng kèm mẫu thử trong các chương trình khuyến mãi. Hãy theo dõi thông tin trên trang sản phẩm.
+
+Q: Sản phẩm có chứa cồn/paraben không?
+A: Tùy theo thương hiệu và dòng sản phẩm. Thành phần chi tiết luôn được liệt kê rõ trong phần mô tả.
+
+Q: Làm sao để biết sản phẩm có gây dị ứng không?
+A: Nên thử sản phẩm ở vùng da nhỏ (như cổ tay) trước khi sử dụng toàn mặt để kiểm tra phản ứng da.
+
+Q: Làm sao để nhập mã giảm giá?
+A: Tại bước thanh toán, bạn nhập mã vào ô “Mã giảm giá” và nhấn “Áp dụng”. Mức giảm sẽ được hiển thị ngay.
+
+Q: Mã giảm giá có giới hạn thời gian không?
+A: Có. Mỗi mã giảm giá có thời hạn và điều kiện áp dụng cụ thể. Vui lòng kiểm tra chi tiết trên trang khuyến mãi.
+
+Q: Tôi có thể dùng mã giảm giá cùng với chương trình khuyến mãi không?
+A: Một số chương trình cho phép, nhưng đa phần chỉ áp dụng một ưu đãi cho mỗi đơn hàng.
+
+Q: Tôi không nhận được quà tặng kèm, phải làm sao?
+A: Vui lòng kiểm tra lại điều kiện chương trình. Nếu bạn đủ điều kiện nhưng chưa nhận quà, hãy liên hệ với chúng tôi để được hỗ trợ.
+
+Q: Tôi có thể đổi quà tặng sang sản phẩm khác không?
+A: Rất tiếc, quà tặng khuyến mãi không thể đổi hoặc quy đổi thành tiền mặt.
+
+Q: Làm sao để đăng ký / đăng nhập tài khoản?
+A: Chọn “Đăng ký” hoặc “Đăng nhập” trên trang chủ, nhập email hoặc số điện thoại và làm theo hướng dẫn.
+
+Q: Tôi quên mật khẩu, làm sao để lấy lại?
+A: Nhấn “Quên mật khẩu” tại trang đăng nhập, sau đó kiểm tra email hoặc SMS để đặt lại mật khẩu mới.
+
+Q: Làm sao để cập nhật thông tin cá nhân?
+A: Vào mục “Tài khoản của tôi” → “Chỉnh sửa thông tin” để thay đổi địa chỉ, số điện thoại hoặc mật khẩu.
+
+Q: Tài khoản của tôi bị khóa, tôi phải làm gì?
+A: Vui lòng liên hệ bộ phận hỗ trợ để xác minh thông tin và mở lại tài khoản.
+
+Q: Dữ liệu cá nhân của tôi có được bảo mật không?
+A: Chúng tôi tuân thủ nghiêm ngặt các quy định bảo mật và chỉ sử dụng thông tin cho mục đích giao dịch hợp pháp.
+
+Q: Tôi có thể nhận hóa đơn điện tử không?
+A: Có. Bạn có thể chọn “Yêu cầu hóa đơn điện tử” khi thanh toán hoặc liên hệ sau khi nhận hàng.
+
+Q: Làm sao để yêu cầu xuất hóa đơn VAT?
+A: Cung cấp thông tin doanh nghiệp khi thanh toán. Hóa đơn VAT sẽ được gửi qua email trong 3–5 ngày làm việc.
+
+Q: Sản phẩm có bảo hành không?
+A: Một số thiết bị làm đẹp, máy rửa mặt... có bảo hành 6–12 tháng tùy thương hiệu.
+
+Q: Làm sao để liên hệ bộ phận chăm sóc khách hàng?
+A: Bạn có thể liên hệ qua hotline, email hoặc chat trực tiếp trên website từ 8:00–22:00 mỗi ngày.
+
+Q: Giờ làm việc của trung tâm hỗ trợ là khi nào?
+A: Chúng tôi hỗ trợ từ 8:00 – 22:00 (Thứ 2 đến Chủ nhật), kể cả ngày lễ lớn.
