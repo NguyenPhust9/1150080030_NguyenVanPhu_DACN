@@ -14,10 +14,74 @@ namespace Cosmetics.Controllers
             _dataContext = context;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index(int? page, int? categoryId, int? brandId, string search, string sort_by)
         {
-               return View();
+            int pageSize = 12;                   // số sản phẩm mỗi trang
+            int pageNumber = page ?? 1;          // trang hiện tại
+
+            // Lấy queryable từ DB
+            var query = _dataContext.Products
+                        .Include(p => p.Category)
+                        .Include(p => p.Brand)
+                        .AsQueryable();
+
+            // -------------------
+            // Filter theo Category / Brand
+            // -------------------
+            if (categoryId.HasValue)
+                query = query.Where(p => p.CategoryId == categoryId.Value);
+
+            if (brandId.HasValue)
+                query = query.Where(p => p.BrandId == brandId.Value);
+
+            // -------------------
+            // Tìm kiếm không phân biệt chữ hoa/chữ thường
+            // -------------------
+            if (!string.IsNullOrEmpty(search))
+            {
+                string searchTerm = search.ToLower();
+                query = query.Where(p =>
+                    p.Name.ToLower().Contains(searchTerm) ||
+                    (p.Description != null && p.Description.ToLower().Contains(searchTerm))
+                );
+            }
+
+            // -------------------
+            // Sort sản phẩm
+            // -------------------
+            query = sort_by switch
+            {
+                "price_increase" => query.OrderBy(p => p.Price),
+                "price_decrease" => query.OrderByDescending(p => p.Price),
+                "newest" => query.OrderByDescending(p => p.Id), // hoặc theo ngày tạo nếu có
+                _ => query.OrderBy(p => p.Id)
+            };
+
+            // -------------------
+            // Phân trang
+            // -------------------
+            int totalItems = await query.CountAsync();  // tổng số sản phẩm sau filter/search
+            var products = await query
+                                .Skip((pageNumber - 1) * pageSize)
+                                .Take(pageSize)
+                                .ToListAsync();
+
+            // -------------------
+            // Truyền dữ liệu cho View
+            // -------------------
+            ViewBag.TotalItems = totalItems;
+            ViewBag.CurrentPage = pageNumber;
+            ViewBag.PageSize = pageSize;
+            ViewBag.CategoryId = categoryId;
+            ViewBag.BrandId = brandId;
+            ViewBag.Search = search;
+            ViewBag.SortBy = sort_by;
+
+            return View(products);
         }
+
+
+
         public async Task<IActionResult> Details(int Id)
         {
             if (Id == 0) return RedirectToAction("Index");

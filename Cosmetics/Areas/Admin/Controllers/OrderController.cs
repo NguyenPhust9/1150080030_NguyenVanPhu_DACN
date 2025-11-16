@@ -2,6 +2,7 @@
 using Cosmetics.Repository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cosmetics.Areas.Admin.Controllers
@@ -29,62 +30,101 @@ namespace Cosmetics.Areas.Admin.Controllers
             var DetailsOrder = await _dataContext.OrdersDetails.Include(od => od.Product)
                 .Where(od => od.OrderCode == ordercode).ToListAsync();
 
-            var ShippingCost = _dataContext.Orders.Where(o => o.OrderCode == ordercode).First();
-            ViewBag.ShippingCost = ShippingCost.ShippingCost;
+            var Order = _dataContext.Orders.Where(o => o.OrderCode == ordercode).First();
+            ViewBag.ShippingCost = Order.ShippingCost;
+            ViewBag.Status = Order.Status;
+
             return View(DetailsOrder);
         }
+
         [HttpPost]
         [Route("UpdateOrder")]
         public async Task<IActionResult> UpdateOrder(string ordercode, int status)
         {
-            var order = await _dataContext.Orders.FirstOrDefaultAsync(o => o.OrderCode == ordercode);
+            if (string.IsNullOrEmpty(ordercode))
+                return Json(new { success = false, message = "Không tìm thấy mã đơn hàng" });
 
+            var order = await _dataContext.Orders.FirstOrDefaultAsync(o => o.OrderCode == ordercode);
             if (order == null)
-            {
-                return NotFound();
-            }
+                return Json(new { success = false, message = "Đơn hàng không tồn tại" });
 
             order.Status = status;
+            await _dataContext.SaveChangesAsync();  // lưu trạng thái đơn hàng trước
 
-            try
+            // ==============================================
+            // 🔥 CHỈ CẬP NHẬT THỐNG KÊ KHI ĐƠN ĐÃ XỬ LÝ (status = 2)
+            // ==============================================
+            if (status == 2)
             {
-                await _dataContext.SaveChangesAsync();
-                return Ok(new { success = true, message = "Order status updated successfully" });
-            }
-            catch (Exception)
-            {
+                // lấy chi tiết đơn
+                var details = await _dataContext.OrdersDetails
+                    .Include(d => d.Product)
+                    .Where(d => d.OrderCode == ordercode)
+                    .ToListAsync();
 
+                var date = order.CreatedDate.Date;
 
-                return StatusCode(500, "An error occurred while updating the order status.");
+                var stat = await _dataContext.Statisticials
+                    .FirstOrDefaultAsync(s => s.DateCreated.Date == date);
+
+                if (stat != null)
+                {
+                    // cập nhật bản ghi thống kê
+                    stat.Quantity += details.Sum(x => x.Quantity);
+                    stat.Sold += details.Sum(x => x.Quantity);
+                    stat.Revenue += details.Sum(x => x.Quantity * x.Product.Price);
+                    stat.Profit += details.Sum(x => x.Quantity * (x.Product.Price - x.Product.CapitalPrice));
+
+                    _dataContext.Statisticials.Update(stat);
+                }
+                else
+                {
+                    // tạo mới thống kê
+                    var newStat = new StatisticialModel
+                    {
+                        DateCreated = date,
+                        Quantity = details.Sum(x => x.Quantity),
+                        Sold = details.Sum(x => x.Quantity),
+                        Revenue = details.Sum(x => x.Quantity * x.Product.Price),
+                        Profit = details.Sum(x => x.Quantity * (x.Product.Price - x.Product.CapitalPrice))
+                    };
+
+                    await _dataContext.Statisticials.AddAsync(newStat);
+                }
+
+                await _dataContext.SaveChangesAsync();   // lưu thống kê
             }
+
+            return Json(new { success = true, message = "Cập nhật thành công" });
         }
+
         [HttpGet]
-        [Route("Delete")]
-        public async Task<IActionResult> Delete(string ordercode)
-        {
-            var order = await _dataContext.Orders.FirstOrDefaultAsync(o => o.OrderCode == ordercode);
+                    [Route("Delete")]
+                    public async Task<IActionResult> Delete(string ordercode)
+                    {
+                        var order = await _dataContext.Orders.FirstOrDefaultAsync(o => o.OrderCode == ordercode);
 
-            if (order == null)
-            {
-                return NotFound();
-            }
-            try
-            {
+                        if (order == null)
+                        {
+                            return NotFound();
+                        }
+                        try
+                        {
 
-                //delete order
-                _dataContext.Orders.Remove(order);
+                            //delete order
+                            _dataContext.Orders.Remove(order);
 
 
-                await _dataContext.SaveChangesAsync();
+                            await _dataContext.SaveChangesAsync();
 
-                return RedirectToAction("Index");
-            }
-            catch (Exception)
-            {
+                            return RedirectToAction("Index");
+                        }
+                        catch (Exception)
+                        {
 
-                return StatusCode(500, "An error occurred while deleting the order.");
-            }
-        }
+                            return StatusCode(500, "An error occurred while deleting the order.");
+                        }
+                    }
 
     }
 }

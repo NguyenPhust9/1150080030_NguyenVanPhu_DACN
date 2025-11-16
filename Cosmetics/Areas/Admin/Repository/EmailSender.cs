@@ -1,8 +1,8 @@
-﻿using Cosmetics.Areas.Admin.Repository;
-using System.Net;
+﻿using System.Net;
 using System.Net.Mail;
+using System.Threading.Tasks;
 
-namespace Cosmetics
+namespace Cosmetics.Areas.Admin.Repository
 {
     public class EmailSender : IEmailSender
     {
@@ -10,17 +10,26 @@ namespace Cosmetics
         {
             var client = new SmtpClient("smtp.gmail.com", 587)
             {
-                EnableSsl = true, //bật bảo mật
+                EnableSsl = true,
                 UseDefaultCredentials = false,
-                Credentials = new NetworkCredential("1150080030@sv.hcmunre.edu.vn", "ufzm mjiw ronz zdeg")
+                Credentials = new NetworkCredential(
+                    "1150080030@gmail.com",     // Gmail gửi
+                    "qthmwdrhbldiejgz"          // App Password
+                ),
+                DeliveryMethod = SmtpDeliveryMethod.Network,
+                Timeout = 10000
             };
 
-            return client.SendMailAsync(
-                new MailMessage(from: "1150080030@sv.hcmunre.edu.vn",
-                                to: email,
-                                subject,
-                                message
-                                ));
+            var mail = new MailMessage(
+                "1150080030@gmail.com", // FROM phải giống Gmail gửi
+                email                    // TO
+            );
+
+            mail.Subject = subject;
+            mail.Body = message;
+            mail.IsBodyHtml = true;
+
+            return client.SendMailAsync(mail);
         }
     }
 }

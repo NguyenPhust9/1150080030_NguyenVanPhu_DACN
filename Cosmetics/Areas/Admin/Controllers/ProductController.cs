@@ -123,6 +123,8 @@ namespace Cosmetics.Areas.Admin.Controllers
                 existedProduct.Slug = product.Name.Replace(" ", "-");
                 existedProduct.Name = product.Name;
                 existedProduct.Description = product.Description;
+                existedProduct.CapitalPrice = product.CapitalPrice;
+
                 existedProduct.Price = product.Price;
                 existedProduct.CategoryId = product.CategoryId;
                 existedProduct.BrandId = product.BrandId;

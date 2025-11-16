@@ -23,12 +23,16 @@ namespace Cosmetics.Controllers
 
         public IActionResult Index()
         {
-
-            var products = _dataContext.Products.Include("Category").Include("Brand").ToList();
-
+            var products = _dataContext.Products
+                .Include("Category")
+                .Include("Brand")
+                .OrderBy(p => p.Quantity == 0)  // sản phẩm còn hàng (false) -> lên trước
+                .ThenByDescending(p => p.Id)    // sản phẩm mới hơn
+                .ToList();
 
             return View(products);
         }
+
         public async Task<IActionResult> Compare()
         {
             var compare_product = await (from c in _dataContext.Compare

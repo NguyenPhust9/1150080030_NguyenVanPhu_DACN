@@ -94,6 +94,8 @@
                     <div class="mainmenu pull-left">
                         <ul class="nav navbar-nav collapse navbar-collapse">
                             <li><a asp-area="Admin" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                            <li><a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Thống kê</a></li>
+
                             <li><a asp-area="Admin" asp-controller="Product" asp-action="Index">Sản phẩm</a></li>
                             <li><a asp-area="Admin" asp-controller="Shipping" asp-action="Index">Vận chuyển</a></li>
 
@@ -105,6 +107,12 @@
                             <li><a asp-area="Admin" asp-controller="User" asp-action="Index">Người dùng</a></li>
                             <li><a asp-area="Admin" asp-controller="Role" asp-action="Index">Phân Quyền</a></li>
                             <li><a asp-area="Admin" asp-controller="Contact" asp-action="Index">Liên Hệ</a></li>
+                            <li>
+                                <a href="/Admin/Chat/Index" class="btn-chat d-flex align-items-center position-relative">
+                                    <i class="fas fa-comment-dots me-1"></i> Chat
+                                    <span id="chat-badge" class="badge-chat">0</span>
+                                </a>
+                            </li>
 
                         </ul>
                     </div>
@@ -146,10 +154,7 @@
 
     @await RenderSectionAsync("Scripts", required: false)
     <!-- ========== NÚT CHAT NỔI ADMIN ========== -->
-    <a href="/Admin/Chat/Index" id="chat-floating-btn" title="Chat với khách hàng">
-        💬
-        <span id="chat-badge">0</span>
-    </a>
+   
 
     <!-- CSS cho nút chat -->
     <style>

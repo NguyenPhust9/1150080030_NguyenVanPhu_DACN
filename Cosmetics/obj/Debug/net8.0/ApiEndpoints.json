@@ -444,6 +444,47 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Cosmetics.Areas.Admin.Controllers.DashboardController",
+    "Method": "GetChartData",
+    "RelativePath": "Admin/Dashboard/GetChartData",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cosmetics.Areas.Admin.Controllers.DashboardController",
+    "Method": "GetChartDateBySelect",
+    "RelativePath": "Admin/Dashboard/GetChartDateBySelect",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "startDate",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "endDate",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cosmetics.Areas.Admin.Controllers.DashboardController",
+    "Method": "Index",
+    "RelativePath": "Admin/Dashboard/Index",
+    "HttpMethod": "",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Cosmetics.Areas.Admin.Controllers.OrderController",
     "Method": "Delete",
     "RelativePath": "Admin/Order/Delete",
@@ -531,6 +572,11 @@
       },
       {
         "Name": "RoleId",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Token",
         "Type": "System.String",
         "IsRequired": false
       },
@@ -664,6 +710,11 @@
       },
       {
         "Name": "RoleId",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Token",
         "Type": "System.String",
         "IsRequired": false
       },

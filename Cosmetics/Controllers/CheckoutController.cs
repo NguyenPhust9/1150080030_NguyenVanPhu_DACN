@@ -75,12 +75,11 @@ namespace Cosmetics.Controllers
                 }
                 HttpContext.Session.Remove("Cart");
                 //Send mail order when success
-                //var receiver = userEmail;
-                //var subject = "Đặt hàng thành công";
-                //var message = "Đặt hàng thành công, trải nghiệm
-                //nhé.";
+                var receiver = userEmail;
+                var subject = "Đặt hàng thành công";
+                var message = "Đặt hàng thành công, trải nghiệm nhé.";
 
-                //await _emailSender.SendEmailAsync(receiver, subject, message);
+                await _emailSender.SendEmailAsync(receiver, subject, message);
 
                 TempData["success"] = "Đơn hàng đã được tạo,vui lòng chờ duyệt đơn hàng nhé.";
                 return RedirectToAction("History", "Account");

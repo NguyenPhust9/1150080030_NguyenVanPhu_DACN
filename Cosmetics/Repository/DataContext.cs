@@ -27,6 +27,7 @@ namespace Cosmetics.Repository
         public DbSet<ChatMessage> ChatMessages { get; set; }
         public DbSet<Store> Stores { get; set; }
         public DbSet<CouponModel> Coupons { get; set; }
+        public DbSet<StatisticialModel> Statisticials { get; set; }
 
 
 
