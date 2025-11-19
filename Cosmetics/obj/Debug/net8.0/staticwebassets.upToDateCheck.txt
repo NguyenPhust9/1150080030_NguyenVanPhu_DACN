@@ -227,6 +227,7 @@ wwwroot\media\products\9dadca0e-19fb-4bb4-9e40-33eae9ab6ced_huxley.jpg
 wwwroot\media\products\9db86040-c868-46af-9ae2-e42d16dcca28_olay.jpg
 wwwroot\media\products\a3d8c8a1-611c-4687-9d4b-9c0c1497b848_olay.jpg
 wwwroot\media\products\a4980cd8-667d-4125-8a53-91d27b3ed54e_sap-duong-moi-hong-xinh-vaseline-lip-therapy-rosy-2.jpg
+wwwroot\media\products\a5ce393b-b1b0-4db5-810e-f222edb1d46b_dr.pepti.jpg
 wwwroot\media\products\a6906a41-73d2-4e78-9901-b480b1b2cbdc_vn-11134207-7r98o-lu6bifml8t9b32.jfif
 wwwroot\media\products\af98a257-6126-4350-95fb-2e4cb74624c2_kem-rua-mat-oxy-deep-wash-cream-formula-100g-202204262235186003.jpg
 wwwroot\media\products\afe5b4b3-5d9b-40d4-9cb5-1e330ff1dfba_tonerthayer.jpg
@@ -253,6 +254,7 @@ wwwroot\media\products\e0afcaf4-9f98-4cbe-824a-030fdd3680a7_toner-cocoon-nuoc-ng
 wwwroot\media\products\e13733c3-8218-43c8-b826-e616ddedd436_garnier-micellar-cleansing-water.jpg
 wwwroot\media\products\e2996d4a-f240-460e-ae07-c35874c61428_vichy-mineral-89-50-ml-960.jpg
 wwwroot\media\products\e53673a7-9704-45b3-8591-b47d33571246_sg-11134201-7rbkc-lnj4s7x1ksegb7.jfif
+wwwroot\media\products\e660a584-436e-411a-82a6-378792d7ff58_blackrougedl01.jpg
 wwwroot\media\products\e9b1aaa8-2046-49cd-9db0-7978e0ae7235_benton_aloe_hyaluron_cream_4d0a5dd006ed4b2fb3c6236f20a4ddc0_grande.jpg
 wwwroot\media\products\ec7d8d52-e541-4be1-aaee-9ab2a5b6ae6f_1661739798872-kem-duong-am-toi-da-hada-labo-advanced-nourish-50g.jpeg
 wwwroot\media\products\eed6f4c8-142f-4f9c-94c4-42f1f85bf506_1609122284620-1-kem-hada-labo-perfect-white-50g-1.jpeg
@@ -261,8 +263,12 @@ wwwroot\media\products\f02943ea-9d57-46d8-a67f-222f23a7eb23_412.jfif
 wwwroot\media\products\f0b2225d-d698-4389-9254-cfcee5ea22db_kcn.jpg
 wwwroot\media\products\f1a22b02-3b17-4699-8ced-986bdab41a9e_mat-na-banobagi-vita-genic-jelly-mask-hydrating-30g-xanh-duong(1).jpg
 wwwroot\media\products\f2ba1c9a-1681-4618-b703-1cf056a25f7e_z4450756985325_88b550ddd2968d51664aa3e0eaec74a2.jpg
+wwwroot\media\products\f3795577-d710-40cb-b1c8-6db2f9048f58_makeprem.jpg
 wwwroot\media\products\f3da22a5-bd93-40a4-be1e-164c672f8057_tonerlaroch.jpg
 wwwroot\media\products\f4da34d3-62f3-476c-acf8-917a19fe4479_simple.jpg
 wwwroot\media\products\f5bb9b17-33f6-4869-bdd6-28f7cf172686_1000032848.jpg
 wwwroot\uploaded\excels\DoanhThu_T9.xlsx
 wwwroot\uploaded\excels\Test.xlsx
+wwwroot\uploaded\excels\testimport4.xlsx
+wwwroot\uploaded\excels\testimport5.xlsx
+wwwroot\uploaded\excels\testimport6.xlsx

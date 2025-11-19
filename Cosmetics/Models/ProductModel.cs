@@ -5,6 +5,7 @@ namespace Cosmetics.Models
 {
     public class ProductModel
     {
+        [Key]
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Tên sản phẩm bắt buộc nhập")]
@@ -16,31 +17,33 @@ namespace Cosmetics.Models
         public string? Description { get; set; }
 
         // Đường dẫn ảnh lưu trong DB
-        public string? Image { get; set; } 
+        public string? Image { get; set; }
 
         [NotMapped]
         public IFormFile? ImageUpload { get; set; }
 
-        // Slug tự sinh, không cần Required
+        // Slug tự sinh
         public string? Slug { get; set; }
 
-        // CategoryId bắt buộc
+        // Liên kết danh mục
         [Required(ErrorMessage = "Bạn phải chọn danh mục")]
         public int CategoryId { get; set; }
         public CategoryModel? Category { get; set; }
-        [Required(ErrorMessage = "Bạn phải nhập giá vốn")]
 
+        // Giá vốn
+        [Required(ErrorMessage = "Bạn phải nhập giá vốn")]
         public decimal CapitalPrice { get; set; }
-        // BrandId bắt buộc
+
+        // Liên kết thương hiệu
         [Required(ErrorMessage = "Bạn phải chọn thương hiệu")]
         public int BrandId { get; set; }
-        public int Quantity { get; set; }
+        public BrandModel? Brand { get; set; }
 
+        // Số lượng & đã bán
+        public int Quantity { get; set; }
         public int Sold { get; set; }
 
-
-
-        public BrandModel? Brand { get; set; }
+        // Rating
         public ICollection<RatingModel> Ratings { get; set; } = new List<RatingModel>();
     }
 }

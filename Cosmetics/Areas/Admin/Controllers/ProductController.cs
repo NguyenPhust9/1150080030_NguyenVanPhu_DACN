@@ -6,6 +6,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Net.Http.Headers;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using System.ComponentModel;
 
 namespace Cosmetics.Areas.Admin.Controllers
 {
@@ -247,35 +250,87 @@ namespace Cosmetics.Areas.Admin.Controllers
             {
                 var file = files[0];
 
-                // ✅ Parse file name, Trim bằng char, không lỗi
+                // Lấy tên file
                 var filename = ContentDispositionHeaderValue
                      .Parse(file.ContentDisposition)
                      .FileName
-                     .ToString()   // FileName là StringSegment, ép về string
+                     .ToString()
                      .Trim('"');
 
-                // ✅ Thư mục lưu file
+                // Thư mục lưu file
                 string folder = Path.Combine(_webHostEnvironment.WebRootPath, "uploaded", "excels");
                 if (!Directory.Exists(folder))
                     Directory.CreateDirectory(folder);
 
                 string filePath = Path.Combine(folder, filename);
 
-                // ✅ Lưu file lên server
+                // Lưu file lên server
                 using (var fs = new FileStream(filePath, FileMode.Create))
                 {
                     file.CopyTo(fs);
                     fs.Flush();
                 }
 
-                // ✅ Gọi service import Excel
-                _productService.ImportExcel(filePath, categoryId);
-                _productService.Save();
+                try
+                {
+                    // Import dữ liệu từ file Excel
+                    _productService.ImportExcel(filePath, categoryId);
+                    _productService.Save();
 
-                return new OkObjectResult(new { FilePath = filePath });
+                    TempData["success"] = "Import sản phẩm thành công!";
+                }
+                catch (Exception ex)
+                {
+                    TempData["error"] = "Lỗi khi import: " + ex.Message;
+                }
+
+                // ✅ Redirect về trang danh sách sản phẩm
+                return RedirectToAction("Index");
             }
 
-            return new NoContentResult();
+            TempData["error"] = "Chưa chọn file Excel!";
+            return RedirectToAction("Index");
         }
+        public IActionResult DownloadSampleExcel()
+        {
+
+            using (var package = new ExcelPackage())
+            {
+                var ws = package.Workbook.Worksheets.Add("Mẫu Sản Phẩm");
+
+                // Header tiếng Việt
+                ws.Cells[1, 1].Value = "Tên sản phẩm";
+                ws.Cells[1, 2].Value = "Số lượng";
+                ws.Cells[1, 3].Value = "Đã bán";
+                ws.Cells[1, 4].Value = "Mô tả";
+                ws.Cells[1, 5].Value = "Giá";
+                ws.Cells[1, 6].Value = "Giá vốn";
+                ws.Cells[1, 7].Value = "Hình ảnh";
+                ws.Cells[1, 8].Value = "Slug";
+                ws.Cells[1, 9].Value = "Danh mục";
+                ws.Cells[1, 10].Value = "Thương hiệu";
+
+                // Dòng mẫu
+                ws.Cells[2, 1].Value = "Son môi đỏ";
+                ws.Cells[2, 2].Value = 100;
+                ws.Cells[2, 3].Value = 0;
+                ws.Cells[2, 4].Value = "Son lì cao cấp";
+                ws.Cells[2, 5].Value = 250000;
+                ws.Cells[2, 6].Value = 150000;
+                ws.Cells[2, 7].Value = "son-do.jpg";
+                ws.Cells[2, 8].Value = "son-moi-do";
+                ws.Cells[2, 9].Value = "Trang điểm";
+                ws.Cells[2, 10].Value = "MAC";
+
+                var fileBytes = package.GetAsByteArray();
+
+                return File(
+                    fileBytes,
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "MauSanPham.xlsx"
+                );
+            }
+        }
+
     }
 }

@@ -19,10 +19,15 @@ namespace Cosmetics.Services
             _context = context;
         }
 
-        public void ImportExcel(string filePath, int categoryId)
+        /// <summary>
+        /// Import Excel sản phẩm an toàn, map Brand & Category, tránh duplicate key
+        /// </summary>
+        /// <param name="filePath">Đường dẫn file Excel</param>
+        /// <param name="defaultCategoryId">CategoryId mặc định nếu cột Danh mục rỗng</param>
+        public void ImportExcel(string filePath, int defaultCategoryId = 1)
         {
             if (!File.Exists(filePath))
-                throw new FileNotFoundException("File không tồn tại.", filePath);
+                throw new FileNotFoundException("File Excel không tồn tại.", filePath);
 
             using var package = new ExcelPackage(new FileInfo(filePath));
             var worksheet = package.Workbook.Worksheets.FirstOrDefault();
@@ -32,49 +37,74 @@ namespace Cosmetics.Services
             int rowCount = worksheet.Dimension.Rows;
             int colCount = worksheet.Dimension.Columns;
 
-            // Build header map: tên cột -> index
+            // Map header: tên cột -> index
             var headerMap = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
             for (int col = 1; col <= colCount; col++)
             {
                 var header = worksheet.Cells[1, col].Text.Trim();
-                if (!string.IsNullOrEmpty(header) && !headerMap.ContainsKey(header))
+                if (!string.IsNullOrEmpty(header))
                     headerMap[header] = col;
             }
 
-            // Hàm lấy giá trị cell theo tên cột
             string GetCell(int row, string colName)
-            {
-                return headerMap.ContainsKey(colName) ? worksheet.Cells[row, headerMap[colName]].Text.Trim() : "";
-            }
+                => headerMap.ContainsKey(colName) ? worksheet.Cells[row, headerMap[colName]].Text.Trim() : "";
 
             int successCount = 0;
             int skippedCount = 0;
 
-            // Duyệt từng dòng dữ liệu
+            var existingSlugs = new HashSet<string>();
+
             for (int row = 2; row <= rowCount; row++)
             {
                 try
                 {
                     var name = GetCell(row, "Tên sản phẩm");
                     if (string.IsNullOrWhiteSpace(name))
-                        continue; // bỏ qua dòng trống
+                        continue;
 
-                    // Kiểm tra xem slug đã tồn tại chưa
-                    var slugBase = name.Replace(" ", "-");
-                    var slug = slugBase;
-
-                    if (_context.Products.AsNoTracking().Any(p => p.Slug == slug))
-                    {
-                        skippedCount++;
-                        continue; // bỏ qua dòng trùng slug
-                    }
-
+                    // Giá, Giá vốn, Số lượng
                     var price = decimal.TryParse(GetCell(row, "Giá"), out var p) ? p : 0;
                     var capital = decimal.TryParse(GetCell(row, "Giá vốn"), out var c) ? c : 0;
                     var quantity = int.TryParse(GetCell(row, "Số lượng"), out var q) ? q : 0;
                     var description = GetCell(row, "Mô tả");
                     var image = GetCell(row, "Hình ảnh");
 
+                    // Category
+                    int categoryId;
+                    var categoryName = GetCell(row, "Danh mục");
+                    if (!string.IsNullOrWhiteSpace(categoryName))
+                    {
+                        var category = _context.Categories.FirstOrDefault(c => c.Name == categoryName);
+                        if (category == null)
+                        {
+                            category = new CategoryModel { Name = categoryName };
+                            _context.Categories.Add(category);
+                            _context.SaveChanges();
+                        }
+                        categoryId = category.Id;
+                    }
+                    else
+                    {
+                        categoryId = defaultCategoryId;
+                    }
+
+                    // Brand
+                    var brandName = GetCell(row, "Thương hiệu");
+                    if (string.IsNullOrWhiteSpace(brandName))
+                        throw new Exception("Cột Thương hiệu không được để trống.");
+
+                    var brand = _context.Brands.FirstOrDefault(b => b.Name == brandName);
+                    if (brand == null)
+                    {
+                        brand = new BrandModel { Name = brandName };
+                        _context.Brands.Add(brand);
+                        _context.SaveChanges();
+                    }
+
+                    // Tạo slug duy nhất
+                    var slug = GenerateUniqueSlug(name.Replace(" ", "-"), existingSlugs);
+
+                    // Tạo ProductModel
                     var product = new ProductModel
                     {
                         Name = name,
@@ -84,33 +114,54 @@ namespace Cosmetics.Services
                         Description = description,
                         Image = image,
                         CategoryId = categoryId,
+                        BrandId = brand.Id,
                         Slug = slug
                     };
 
                     _context.Products.Add(product);
                     successCount++;
+
+                    if (successCount % 50 == 0)
+                        _context.SaveChanges();
                 }
-                catch
+                catch (Exception ex)
                 {
-                    // Bỏ qua dòng lỗi
-                    continue;
+                    Console.WriteLine($"Bỏ qua dòng {row}: {ex.Message}");
+                    skippedCount++;
                 }
             }
 
-            Console.WriteLine($"Import Excel xong: Thành công {successCount}, Bỏ qua {skippedCount}");
+            _context.SaveChanges();
+            Console.WriteLine($"Import xong: Thành công {successCount}, Bỏ qua {skippedCount}");
         }
 
+        /// <summary>
+        /// SaveChanges wrapper
+        /// </summary>
         public void Save()
         {
             try
             {
                 _context.SaveChanges();
             }
-            catch (Microsoft.EntityFrameworkCore.DbUpdateException ex)
+            catch (DbUpdateException ex)
             {
-                // Bắt lỗi duplicate key hoặc lỗi DB khác
-                throw new Exception("Lỗi khi lưu dữ liệu vào database: " + ex.Message, ex);
+                throw new Exception("Lỗi khi lưu dữ liệu vào database: " + ex.InnerException?.Message ?? ex.Message, ex);
             }
+        }
+
+        /// <summary>
+        /// Sinh slug unique, đảm bảo không trùng trong DB và batch hiện tại
+        /// </summary>
+        private string GenerateUniqueSlug(string baseSlug, HashSet<string> existingSlugs)
+        {
+            var slug = baseSlug;
+            while (_context.Products.AsNoTracking().Any(p => p.Slug == slug) || existingSlugs.Contains(slug))
+            {
+                slug = $"{baseSlug}-{Guid.NewGuid().ToString().Substring(0, 5)}";
+            }
+            existingSlugs.Add(slug);
+            return slug;
         }
     }
 }

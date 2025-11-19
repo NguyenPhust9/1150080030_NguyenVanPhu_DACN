@@ -4,22 +4,51 @@
 }
 
 <div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3 class="fw-semibold text-primary">Danh sách sản phẩm</h3>
-        <a asp-action="Create" asp-controller="Product" class="btn btn-success shadow-sm">
-            <i class="bi bi-plus-circle"></i> Thêm sản phẩm
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <!-- Tiêu đề -->
+
+        <!-- Nút Thêm sản phẩm -->
+        <a asp-action="Create" class="btn btn-success shadow-sm">
+            <i class="bi bi-plus-circle me-1"></i> Thêm sản phẩm
         </a>
-      
+
+        <!-- Nút Tải file mẫu -->
+        <a asp-action="DownloadSampleExcel" class="btn btn-outline-primary shadow-sm">
+            <i class="bi bi-download me-1"></i> Tải file mẫu Excel
+        </a>
+
+        <!-- Form Import Excel -->
+        <form asp-area="Admin" asp-controller="Product" asp-action="ImportExcel"
+              method="post" enctype="multipart/form-data"
+              class="d-flex align-items-center gap-2 m-0 flex-nowrap">
+
+            <!-- Biến input file thành nút giống Import Excel -->
+            <label class="btn btn-primary shadow-sm mb-0" style="cursor:pointer; min-width:180px;">
+                Chọn file
+                <input type="file" name="files" style="display:none;" required />
+            </label>
+
+            <input type="hidden" name="categoryId" value="1" />
+
+            <!-- Nút Import Excel -->
+            <button type="submit" class="btn btn-primary shadow-sm">Import Excel</button>
+
+        </form>
+
     </div>
-    <form asp-area="Admin" asp-controller="Product" asp-action="ImportExcel" method="post" enctype="multipart/form-data" class="d-flex align-items-center gap-2">
-        <input type="file" name="files" class="form-control" />
-        <input type="hidden" name="categoryId" value="1" />
-        <button type="submit" class="btn btn-primary">Import Excel</button>
-    </form>
+</div>
+
+
+
+
+
+
+
+
 
     <div class="card shadow-sm border-0">
         <div class="card-body p-0">
-            <table class="table table-hover align-middle mb-0" id="myTable">
+            <table class="table align-middle mb-0" id="myTable">
                 <thead class="table-primary text-center" >
                     <tr>
                         <th>#</th>
@@ -46,8 +75,8 @@
                             <td ><b>@item.Quantity</b><br /><a asp-controller="Product" asp-action="AddQuantity" asp-route-Id="@item.Id">Thêm số lượng</a></td>
                             <td><b>@item.Sold</b></td>
 
-                            <td>@Html.Raw(item.Description)</td>
-                            <td class="text-danger fw-semibold">@item.Price.ToString("N0") ₫</td>
+                        <td class="description">@Html.Raw(item.Description)</td>
+                        <td class="text-danger fw-semibold">@item.Price.ToString("N0") ₫</td>
                             <td class="text-danger fw-semibold">@item.CapitalPrice.ToString("N0") ₫</td>
 
                             <td class="text-center">
@@ -122,25 +151,25 @@
         object-fit: cover;
     }
 
-    .table-hover tbody tr:hover {
-        background-color: #f1f9ff;
-        transition: 0.2s ease-in-out;
-    }
+  
 
     .btn-warning {
         background-color: #f7b731;
         border: none;
     }
 
-    .btn-warning:hover {
-        background-color: #e0a800;
-    }
 
-    .btn-danger:hover {
-        background-color: #c82333;
-    }
+  
 
     .card {
         border-radius: 10px;
     }
+    .table td.description {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
 </style>
