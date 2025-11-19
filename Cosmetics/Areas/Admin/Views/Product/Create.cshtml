@@ -3,95 +3,67 @@
     ViewData["title"] = "Thêm sản phẩm";
 }
 
-<h4>Thêm sản phẩm</h4>
-<div class="col-md-9">
-    <form autocomplete="off" asp-action="Create" enctype="multipart/form-data">
+<div class="col-md-9 mx-auto my-4">
+    <h4 class="mb-4" style="color:#fe980f; font-weight:600;">Thêm sản phẩm</h4>
 
+    <form autocomplete="off" asp-action="Create" enctype="multipart/form-data" class="bg-white p-4 rounded shadow-sm border border-fe980f">
 
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-        <div class="form-group">
-            <label>Name</label>
-            <input asp-for="Name" class="form-control" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="form-group mb-3">
+            <label style="font-weight:500;">Name</label>
+            <input asp-for="Name" class="form-control border-fe980f" />
             <span asp-validation-for="Name" class="text-danger"></span>
         </div>
 
-        <div class="form-group">
-            <label>Price</label>
-            <input asp-for="Price" pattern="[0-9.,]+" class="form-control typing-price" />
-
-            <span id="price-convert"></span>
-
+        <div class="form-group mb-3">
+            <label style="font-weight:500;">Price</label>
+            <input asp-for="Price" pattern="[0-9.,]+" class="form-control typing-price border-fe980f" />
+            <small id="price-convert" class="text-muted"></small>
             <span asp-validation-for="Price" class="text-danger"></span>
         </div>
-        <div class="form-group">
-            <label>Capital Price </label>
-            <input asp-for="CapitalPrice" pattern="[0-9.,]+" class="form-control typing-price" />
+
+        <div class="form-group mb-3">
+            <label style="font-weight:500;">Capital Price</label>
+            <input asp-for="CapitalPrice" pattern="[0-9.,]+" class="form-control typing-price border-fe980f" />
             <span asp-validation-for="CapitalPrice" class="text-danger"></span>
         </div>
-        <div class="form-group">
-            <label>Description</label>
-            <textarea asp-for="Description" class="form-control"> </textarea>
+
+        <div class="form-group mb-3">
+            <label style="font-weight:500;">Description</label>
+            <textarea asp-for="Description" class="form-control border-fe980f" rows="4"></textarea>
             <span asp-validation-for="Description" class="text-danger"></span>
         </div>
 
-        <div class="form-group">
-            <label>Category</label>
-            <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.Categories">
-                <option>--Choose a category</option>
+        <div class="form-group mb-3">
+            <label style="font-weight:500;">Category</label>
+            <select asp-for="CategoryId" class="form-control border-fe980f" asp-items="ViewBag.Categories">
+                <option value="">--Chọn danh mục--</option>
             </select>
             <span asp-validation-for="CategoryId" class="text-danger"></span>
         </div>
 
-        <div class="form-group">
-            <label>Brand</label>
-            <select asp-for="BrandId" class="form-control" asp-items="ViewBag.Brands">
-                <option>--Choose a brand</option>
+        <div class="form-group mb-3">
+            <label style="font-weight:500;">Brand</label>
+            <select asp-for="BrandId" class="form-control border-fe980f" asp-items="ViewBag.Brands">
+                <option value="">--Chọn thương hiệu--</option>
             </select>
             <span asp-validation-for="BrandId" class="text-danger"></span>
         </div>
 
-        <div class="form-group">
-            <label>Image</label>
-            <input asp-for="ImageUpload" class="form-control" />
+        <div class="form-group mb-4">
+            <label style="font-weight:500;">Image</label>
+            <input asp-for="ImageUpload" class="form-control border-fe980f" />
             <span asp-validation-for="ImageUpload" class="text-danger"></span>
-            <img id="imgpreview" class="pt-2" />
+            <img id="imgpreview" class="pt-2" style="max-width:150px; border-radius:6px;" />
         </div>
 
-        <div class="form-group">
-            <button class="btn btn-primary">Create</button>
+        <div class="form-group text-end">
+            <button type="submit" class="btn" style="border:2px solid #fe980f; background-color:#fff; color:#000; padding:8px 18px; font-weight:500;">
+                <i class="bi bi-plus-circle me-1" style="color:#fe980f;"></i> Thêm sản phẩm
+            </button>
         </div>
-
-
     </form>
-    <a asp-action="Index">Back to list product</a>
+
+    <a asp-action="Index" class="d-block mt-3 text-decoration-none" style="color:#fe980f;"> Quay lại</a>
 </div>
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
-    <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
-    <script>
-        $("#ImageUpload").change(function () {
-            readURL(this);
-        });
-    </script>
-
-    <script>
-        CKEDITOR.replace('Description');
-    </script>
-
-    <script>
-        $(".typing-price").on("keyup", function () {
-
-            var currency_input = $(this).val(); //29980000
-
-            $("#price-convert").html(
-
-                new Intl.NumberFormat('vn-VN', { style: 'currency', currency: 'VND' }).format(
-                currency_input,
-
-                )
-            );
-        });
-    </script>
-}

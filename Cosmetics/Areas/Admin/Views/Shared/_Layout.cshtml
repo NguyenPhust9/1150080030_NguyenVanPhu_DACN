@@ -37,46 +37,10 @@
 
 <body>
     <header id="header">
-        <div class="header_top">
-            <div class="container">
-                <div class="row">
-                    <div class="col-sm-6">
-                        <div class="contactinfo">
-                            <ul class="nav nav-pills">
-                                <li><a><i class="fa fa-phone"></i> +0123456789</a></li>
-                                <li><a><i class="fa fa-envelope"></i> nguyenphust9@gmail.com</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="social-icons pull-right">
-                            <ul class="nav navbar-nav">
-                                <li><a href="#"><i class="fa fa-facebook"></i></a></li>
-                                <li><a href="#"><i class="fa fa-twitter"></i></a></li>
-                                <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
-                                <li><a href="#"><i class="fa fa-dribbble"></i></a></li>
-                                <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+       
     </header>
 
-    <div class="header-middle">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-4">
-                    <div class="logo pull-left">
-                        <a asp-area="Admin" asp-controller="Home" asp-action="Index">
-                            <img src="~/images/home/logo.png" alt="Logo" />
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
     <div class="header-bottom">
         <div class="container">
@@ -91,31 +55,86 @@
                         </button>
                     </div>
 
-                    <div class="mainmenu pull-left">
-                        <ul class="nav navbar-nav collapse navbar-collapse">
-                            <li><a asp-area="Admin" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
-                            <li><a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Thống kê</a></li>
-
-                            <li><a asp-area="Admin" asp-controller="Product" asp-action="Index">Sản phẩm</a></li>
-                            <li><a asp-area="Admin" asp-controller="Shipping" asp-action="Index">Vận chuyển</a></li>
-
-                            <li><a asp-area="Admin" asp-controller="Category" asp-action="Index">Danh mục</a></li>
-                            <li><a asp-area="Admin" asp-controller="Brand" asp-action="Index">Thương hiệu</a></li>
-                            <li><a asp-area="Admin" asp-controller="Coupon" asp-action="Index">Mã giảm giá</a></li>
-
-                            <li><a asp-area="Admin" asp-controller="Order" asp-action="Index">Đơn hàng</a></li>
-                            <li><a asp-area="Admin" asp-controller="User" asp-action="Index">Người dùng</a></li>
-                            <li><a asp-area="Admin" asp-controller="Role" asp-action="Index">Phân Quyền</a></li>
-                            <li><a asp-area="Admin" asp-controller="Contact" asp-action="Index">Liên Hệ</a></li>
-                            <li>
-                                <a href="/Admin/Chat/Index" class="btn-chat d-flex align-items-center position-relative">
+                    <div class="mainmenu">
+                        <ul class="nav navbar-nav d-flex flex-row flex-nowrap">
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Home" ? "active" : "")"
+                                   asp-area="Admin" asp-controller="Home" asp-action="Index">
+                                    Trang chủ
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Dashboard" ? "active" : "")"
+                                   asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                                    Thống kê
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Product" ? "active" : "")"
+                                   asp-area="Admin" asp-controller="Product" asp-action="Index">
+                                    Sản phẩm
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Shipping" ? "active" : "")"
+                                   asp-area="Admin" asp-controller="Shipping" asp-action="Index">
+                                    Vận chuyển
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Category" ? "active" : "")"
+                                   asp-area="Admin" asp-controller="Category" asp-action="Index">
+                                    Danh mục
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Brand" ? "active" : "")"
+                                   asp-area="Admin" asp-controller="Brand" asp-action="Index">
+                                    Thương hiệu
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Coupon" ? "active" : "")"
+                                   asp-area="Admin" asp-controller="Coupon" asp-action="Index">
+                                    Mã giảm giá
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Order" ? "active" : "")"
+                                   asp-area="Admin" asp-controller="Order" asp-action="Index">
+                                    Đơn hàng
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "User" ? "active" : "")"
+                                   asp-area="Admin" asp-controller="User" asp-action="Index">
+                                    Người dùng
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Role" ? "active" : "")"
+                                   asp-area="Admin" asp-controller="Role" asp-action="Index">
+                                    Phân Quyền
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Contact" ? "active" : "")"
+                                   asp-area="Admin" asp-controller="Contact" asp-action="Index">
+                                    Liên Hệ
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Chat" ? "active" : "")"
+                                   href="/Admin/Chat/Index" class="d-flex align-items-center position-relative">
                                     <i class="fas fa-comment-dots me-1"></i> Chat
                                     <span id="chat-badge" class="badge-chat">0</span>
                                 </a>
                             </li>
-
                         </ul>
                     </div>
+
+
+
                 </div>
             </div>
         </div>
@@ -158,6 +177,27 @@
 
     <!-- CSS cho nút chat -->
     <style>
+        .mainmenu ul.navbar-nav {
+            display: flex !important; /* flex row */
+            flex-direction: row;
+            flex-wrap: nowrap; /* không xuống dòng */
+            gap: 4px; /* giảm khoảng cách giữa các item */
+        }
+
+        .navbar-nav .nav-item {
+            white-space: nowrap; /* text không xuống dòng */
+        }
+
+        .navbar-nav .nav-link {
+            padding: 5px 6px; /* giảm padding để các item sát nhau */
+            font-size: 14px; /* nhỏ gọn hơn */
+            color: #000; /* màu chữ đen mặc định */
+        }
+
+            .navbar-nav .nav-link:active {
+                color: #fe980f; /* màu cam khi di chuột/focus */
+                background-color: transparent; /* không đổi nền */
+            }
         #chat-floating-btn {
             position: fixed;
             bottom: 25px;
@@ -183,14 +223,14 @@
 
         #chat-badge {
             position: absolute;
-            top: 6px;
-            right: 10px;
+            top: -2px;
+            right: -8px;
             background: red;
             color: white;
             font-size: 12px;
             font-weight: bold;
             border-radius: 50%;
-            padding: 2px 6px;
+            padding: 2px 5px;
             display: none;
         }
     </style>

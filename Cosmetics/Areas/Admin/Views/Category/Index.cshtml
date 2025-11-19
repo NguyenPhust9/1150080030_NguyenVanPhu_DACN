@@ -1,7 +1,7 @@
 ﻿@model IEnumerable<CategoryModel>
 
 @{
-    ViewData["title"] = "List Category";
+    ViewData["title"] = "Danh mục";
 
     Paginate pager = new Paginate();
 
@@ -24,19 +24,19 @@
     <title>Index</title>
 </head>
 <body>
-    <h3>List Category</h3>
 
-    <a class="btn btn-primary" asp-action="Create" asp-controller="Category">Add Category</a>
+    <a class="btn btn-primary" asp-action="Create" asp-controller="Category">Thêm danh mục</a>
    
     <table class="table" id="myTable">
         <thead>
             <tr>
                 <th>Id</th>
-                <th>Category Name</th>
-                <th>Category Description</th>
-                <th>Category Slug</th>
-                <th>Category Status</th>
-                <th>Action</th>
+                <th>Tên danh mục</th>
+                <th>Mô tả danh mục</th>
+                <th>Slug danh mục</th>
+                <th>Trạng thái</th>
+                <th>Tùy chỉnh</th>
+
             </tr>
         </thead>
         <tbody>

@@ -1,6 +1,6 @@
 ﻿@model ShippingModel
 @{
-    ViewData["title"] = "Create Shipping";
+    ViewData["title"] = "Vận chuyển";
     var key = 1;
 }
 
@@ -18,7 +18,6 @@
         border-radius: 5px;
     }
 </style>
-<h3>Create Shipping</h3>
 
 <div class="col-md-9">
     @*  <form asp-action="Create" enctype="multipart/form-data"> *@
@@ -27,24 +26,18 @@
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <div class="form-group">
         <label>Tỉnh thành phố</label>
-        <select class="css_select" id="tinh" name="tinh" class="form-control" title="Chọn Tỉnh Thành">
-            <option value="0">Tỉnh Thành</option>
-        </select>
+        <select id="tinh"><option value="0">Chọn tỉnh</option></select>
     </div>
 
     <div class="form-group">
         <label>Quận huyện</label>
-        <select class="css_select" id="quan" name="quan" class="form-control" title="Chọn Quận Huyện">
-            <option value="0">Quận Huyện</option>
-        </select>
+        <select id="quan"><option value="0">Chọn Quận huyện</option></select>
     </div>
 
     <div class="form-group">
         <label>Phường Xã</label>
-        <select class="
-_select" id="phuong" name="phuong" class="form-control" title="Chọn Phường Xã">
-            <option value="0">Phường Xã</option>
-        </select>
+        <select id="phuong"><option value="0">Chọn phường xã</option></select>
+     
     </div>
 
     <div class="form-group">
@@ -54,21 +47,22 @@ _select" id="phuong" name="phuong" class="form-control" title="Chọn Phường 
     </div>
 
     <div class="form-group">
-        <button type="button" class="btn btn-primary btn-add-shipping">Create</button>
+        <button type="button" class="btn btn-primary btn-add-shipping">Tạo</button>
     </div>
 
 
     @*    </form> *@
-    <h2>Shipping List</h2>
+    <h2> Danh sách</h2>
 
     <table class="table table-striped" id="myTable">
         <thead>
             <tr>
-                <th>City</th>
-                <th>District</th>
-                <th>Ward</th>
-                <th>Price</th>
-                <th>Actions</th>
+                <th>Tỉnh/Thành phố</th>
+                <th>Quận/Huyện</th>
+                <th>Phường/Xã</th>
+                <th>Giá vận chuyển</th>
+                <th>Tùy chọn</th>
+
             </tr>
         </thead>
         <tbody>

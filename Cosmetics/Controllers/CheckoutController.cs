@@ -1,6 +1,7 @@
 ﻿using Cosmetics.Areas.Admin.Repository;
 using Cosmetics.Models;
 using Cosmetics.Repository;
+using Cosmetics.Services.Momo;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -14,13 +15,17 @@ namespace Cosmetics.Controllers
     {
         private readonly DataContext _dataContext;
         private readonly IEmailSender _emailSender;
-        public CheckoutController(IEmailSender emailSender,DataContext context)
+        private readonly IMomoService _momoService;
+
+        public CheckoutController(IEmailSender emailSender,DataContext context,IMomoService momoService)
         {
             _dataContext = context;
-            _emailSender = emailSender;
+            //_emailSender = emailSender;
+            _momoService = momoService;
+
         }
 
-        public async Task<IActionResult> Checkout()
+        public async Task<IActionResult> Checkout(string OrderId)
         {
             var userEmail = User.FindFirstValue(ClaimTypes.Email);
             if (userEmail == null)
@@ -42,10 +47,22 @@ namespace Cosmetics.Controllers
                     var shippingPriceJson = shippingPriceCookie;
                     shippingPrice = JsonConvert.DeserializeObject<decimal>(shippingPriceJson);
                 }
-                orderItem.ShippingCost = shippingPrice;
+                else
+                {
+                    shippingPrice = 0;
+                }
+                    orderItem.ShippingCost = shippingPrice;
                 orderItem.CouponCode = coupon_code;
 
                 orderItem.UserName = userEmail;
+                if(OrderId != null)
+                {
+                    orderItem.PaymentMethod = OrderId;
+                }
+                else
+                {
+                    orderItem.PaymentMethod = "COD";
+                }
                 orderItem.Status = 1;
                 orderItem.CreatedDate = DateTime.UtcNow;
                 
@@ -79,13 +96,41 @@ namespace Cosmetics.Controllers
                 var subject = "Đặt hàng thành công";
                 var message = "Đặt hàng thành công, trải nghiệm nhé.";
 
-                await _emailSender.SendEmailAsync(receiver, subject, message);
+                //await _emailSender.SendEmailAsync(receiver, subject, message);
 
                 TempData["success"] = "Đơn hàng đã được tạo,vui lòng chờ duyệt đơn hàng nhé.";
                 return RedirectToAction("History", "Account");
             }
             return View();
         }
-     
+        [HttpGet]
+        public async Task<IActionResult> PaymentCallBack(MomoInfoModel model)
+        {
+            var response = _momoService.PaymentExecuteAsync(HttpContext.Request.Query);
+            var requestQuery = HttpContext.Request.Query;
+            if (requestQuery["resultCode"] != 0)
+            {
+                var newMomoInsert = new MomoInfoModel
+                {
+                    OrderId = requestQuery["orderId"],
+                    FullName = User.FindFirstValue(ClaimTypes.Email),
+                    Amount = decimal.Parse(requestQuery["Amount"]),
+                    OrderInfo = requestQuery["orderInfo"],
+                    DatePaid = DateTime.UtcNow,   // ← dùng UTC cho PostgreSQL
+                };
+
+                _dataContext.Add(newMomoInsert);
+                await _dataContext.SaveChangesAsync();
+                await Checkout(requestQuery["orderId"]);
+            }
+            else
+            {
+                TempData["success"] = "Giao dịch Momo không thành công";
+                return RedirectToAction("Index", "Cart");
+            }
+
+            //var checkoutResult = await Checkout(requestQuery["orderId"]);
+            return View(response);
+        }
     }
 }

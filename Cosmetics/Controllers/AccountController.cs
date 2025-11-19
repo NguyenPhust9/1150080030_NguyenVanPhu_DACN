@@ -271,6 +271,31 @@ namespace Cosmetics.Controllers
 
             return View(user); // Truyền AppUserModel tới view
         }
+        [HttpGet]
+        public async Task<IActionResult> OrderDetails(string orderCode)
+        {
+            if (string.IsNullOrEmpty(orderCode))
+                return NotFound();
+
+            var userEmail = User.FindFirstValue(ClaimTypes.Email);
+
+            // Lấy thông tin đơn hàng (chỉ của user hiện tại)
+            var order = await _dataContext.Orders
+                .FirstOrDefaultAsync(o => o.OrderCode == orderCode && o.UserName == userEmail);
+
+            if (order == null)
+                return NotFound();
+
+            // Lấy chi tiết đơn hàng
+            var details = await _dataContext.OrdersDetails
+                .Include(d => d.Product)
+                .Where(d => d.OrderCode == orderCode && d.UserName == userEmail)
+                .ToListAsync();
+
+            ViewBag.Order = order;
+
+            return View(details); // Truyền danh sách chi tiết đơn hàng
+        }
 
     }
 }

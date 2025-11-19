@@ -28,6 +28,7 @@ namespace Cosmetics.Repository
         public DbSet<Store> Stores { get; set; }
         public DbSet<CouponModel> Coupons { get; set; }
         public DbSet<StatisticialModel> Statisticials { get; set; }
+        public DbSet<MomoInfoModel> MomoInfos { get; set; }
 
 
 

@@ -219,7 +219,15 @@
                 </span>
             </td>
         }
+        <td>
+            <form method="POST" asp-action="CreatePaymentMomo" asp-controller="Payment">
+                <input type="hidden" name="Amount" value="@Model.GrandTotal" />
+                <input type="hidden" name="OrderInfo" value="Thanh toán Momo cho đơn hàng tại Nguyễn Phú Shop" />
+                <input type="hidden" name="FullName" value="NguyenPhuShop" />
 
+                <button class="btn btn-danger" type="submit">Pay with momo</button>
+            </form>
+        </td>
     </div> <!-- ĐÓNG CONTAINER -->
     <!-- SCRIPT -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

@@ -1,21 +1,24 @@
 ﻿using Cosmetics;
 using Cosmetics.Areas.Admin.Repository;
-using Cosmetics.Hubs; // 👈 Thêm dòng này
+using Cosmetics.Hubs; 
 using Cosmetics.Models;
+using Cosmetics.Models.Momo;
 using Cosmetics.Repository;
 using Cosmetics.Services;
 using Cosmetics.Services.Embedding;
 using Cosmetics.Services.Llm;
+using Cosmetics.Services.Momo; // cho UseNetTopologySuite()
 using Cosmetics.Services.Tools;
 using Cosmetics.Services.Vector;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Infrastructure;
 using OpenAI.Chat;
 using OpenAI.Embeddings;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Infrastructure; // cho UseNetTopologySuite()
-
+using Cosmetics.Interfaces;
+using Cosmetics.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // ================== DATABASE ==================
@@ -24,6 +27,7 @@ builder.Services.AddDbContext<DataContext>(options =>
         builder.Configuration.GetConnectionString("PostgresConnection"),
         o => o.UseNetTopologySuite() // ✅ Bắt buộc để map cột "location" (PostGIS Point)
     ));
+builder.Services.AddScoped<IProductService, ProductService>();
 
 // ================== EMAIL SERVICE ==================
 builder.Services.AddSingleton<IEmailSender, EmailSender>();
@@ -84,7 +88,9 @@ builder.Services.AddSession(options =>
     options.IdleTimeout = TimeSpan.FromMinutes(30);
     options.Cookie.IsEssential = true;
 });
-
+//connect momo api
+builder.Services.Configure<MomoOptionModel>(builder.Configuration.GetSection("MomoAPI"));
+builder.Services.AddScoped<IMomoService, MomoService>();
 builder.Services.AddIdentity<AppUserModel, IdentityRole>()
     .AddEntityFrameworkStores<DataContext>()
     .AddDefaultTokenProviders();

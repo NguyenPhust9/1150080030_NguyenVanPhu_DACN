@@ -264,3 +264,5 @@ wwwroot\media\products\f2ba1c9a-1681-4618-b703-1cf056a25f7e_z4450756985325_88b55
 wwwroot\media\products\f3da22a5-bd93-40a4-be1e-164c672f8057_tonerlaroch.jpg
 wwwroot\media\products\f4da34d3-62f3-476c-acf8-917a19fe4479_simple.jpg
 wwwroot\media\products\f5bb9b17-33f6-4869-bdd6-28f7cf172686_1000032848.jpg
+wwwroot\uploaded\excels\DoanhThu_T9.xlsx
+wwwroot\uploaded\excels\Test.xlsx

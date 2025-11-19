@@ -1,9 +1,11 @@
-﻿using Cosmetics.Models;
+﻿using Cosmetics.Interfaces;
+using Cosmetics.Models;
 using Cosmetics.Repository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Net.Http.Headers;
 
 namespace Cosmetics.Areas.Admin.Controllers
 {
@@ -12,12 +14,16 @@ namespace Cosmetics.Areas.Admin.Controllers
 
     public class ProductController : Controller
     {
+        private readonly IProductService _productService;
+
         private readonly DataContext _dataContext;
         private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public ProductController(DataContext context, IWebHostEnvironment webHostEnvironment)
+        public ProductController(DataContext context, IProductService productService, IWebHostEnvironment webHostEnvironment)
         {
             _dataContext = context;
+            _productService = productService;
+
             _webHostEnvironment = webHostEnvironment;
         }
 
@@ -234,6 +240,42 @@ namespace Cosmetics.Areas.Admin.Controllers
             TempData["success"] = "Thêm số lượng sản phẩm thành công";
             return RedirectToAction("AddQuantity", "Product", new { Id = productQuantityModel.ProductId });
         }
+        [HttpPost]
+        public IActionResult ImportExcel(IList<IFormFile> files, int categoryId)
+        {
+            if (files != null && files.Count > 0)
+            {
+                var file = files[0];
 
+                // ✅ Parse file name, Trim bằng char, không lỗi
+                var filename = ContentDispositionHeaderValue
+                     .Parse(file.ContentDisposition)
+                     .FileName
+                     .ToString()   // FileName là StringSegment, ép về string
+                     .Trim('"');
+
+                // ✅ Thư mục lưu file
+                string folder = Path.Combine(_webHostEnvironment.WebRootPath, "uploaded", "excels");
+                if (!Directory.Exists(folder))
+                    Directory.CreateDirectory(folder);
+
+                string filePath = Path.Combine(folder, filename);
+
+                // ✅ Lưu file lên server
+                using (var fs = new FileStream(filePath, FileMode.Create))
+                {
+                    file.CopyTo(fs);
+                    fs.Flush();
+                }
+
+                // ✅ Gọi service import Excel
+                _productService.ImportExcel(filePath, categoryId);
+                _productService.Save();
+
+                return new OkObjectResult(new { FilePath = filePath });
+            }
+
+            return new NoContentResult();
+        }
     }
 }

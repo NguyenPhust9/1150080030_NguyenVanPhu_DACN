@@ -10,12 +10,11 @@
     <img src="~/assets/images/banner1.jpg" alt="Banner chính" class="img-fluid w-100 banner-image">
 </div>
 
-
 <!-- 🛍️ Sản phẩm nổi bật -->
 <section id="best-sellers" class="py-5 bg-light">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="fw-bold text-start" style="font-size:28px;">Sản phẩm nổi bật</h2>
+            <h2 class="fw-bold text-start" style="font-size:28px !important;">Sản phẩm nổi bật</h2>
         </div>
 
         <div class="row g-4">
@@ -27,7 +26,7 @@
                             <img src="~/media/products/@(string.IsNullOrEmpty(product.Image) ? "no-image.png" : product.Image)"
                                  alt="@product.Name"
                                  class="img-fluid w-100"
-                                 style="height:250px; object-fit:cover; border-bottom:1px solid #eee;" />
+                                 style="height:250px !important; object-fit:cover !important; border-bottom:1px solid #eee !important;" />
                         </a>
                         <div class="card-body p-3">
                             <small class="text-muted d-block mb-1 text-uppercase">@product.Brand?.Name</small>
@@ -80,28 +79,28 @@
         <div class="row bottom_grids text-left">
             <div class="col-lg-3 col-md-6 mt-4">
                 <div class="grid-block text-center shadow-sm p-3 rounded">
-                    <span class="fas fa-money-bill-wave" style="font-size:32px;color:#fff;"></span>
+                    <span class="fas fa-money-bill-wave" style="font-size:32px !important; color:#fff !important;"></span>
                     <h4 class="my-3">Thanh toán khi nhận hàng</h4>
                     <p>Mua sắm an toàn, tiện lợi và linh hoạt.</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6 mt-4">
                 <div class="grid-block text-center shadow-sm p-3 rounded">
-                    <span class="fas fa-shipping-fast" style="font-size:32px;color:#fff;"></span>
-                    <h4 class="my-3">Giao nhanh 4h</h4>
+                    <span class="fas fa-shipping-fast" style="font-size:32px !important; color:#fff !important;"></span>
+                    <h4 class="my-3">Giao hàng nhanh trong 4h</h4>
                     <p>Nhận hàng chỉ trong 4 giờ tại khu vực nội thành.</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6 mt-4">
                 <div class="grid-block text-center shadow-sm p-3 rounded">
-                    <span class="fas fa-undo-alt" style="font-size:32px;color:#fff;"></span>
+                    <span class="fas fa-undo-alt" style="font-size:32px !important; color:#fff !important;"></span>
                     <h4 class="my-3">30 ngày đổi trả miễn phí</h4>
                     <p>Đổi trả dễ dàng nếu sản phẩm lỗi hoặc chưa sử dụng.</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6 mt-4">
                 <div class="grid-block text-center shadow-sm p-3 rounded">
-                    <span class="fas fa-globe-americas" style="font-size:32px;color:#fff;"></span>
+                    <span class="fas fa-globe-americas" style="font-size:32px !important; color:#fff !important;"></span>
                     <h4 class="my-3">Thương hiệu uy tín toàn cầu</h4>
                     <p>Cam kết 100% hàng chính hãng từ thương hiệu lớn.</p>
                 </div>
@@ -113,7 +112,7 @@
 <!-- 🏷️ Thương hiệu nổi bật -->
 <section class="w3l-brands py-5" id="brands">
     <div class="container py-lg-4">
-        <h3 class="fw-bold mb-4" style="font-size:28px; color:#222; text-align:left; font-family:'Roboto', sans-serif;">
+        <h3 class="fw-bold mb-4" style="font-size:28px !important; color:#222 !important; text-align:left !important; font-family:'Roboto', sans-serif !important;">
             Thương hiệu nổi bật
         </h3>
 
@@ -130,43 +129,52 @@
 <!-- 🎨 CSS -->
 <style>
     .w3l-brands {
-        background-color: #fff;
-        border-top: 1px solid #f0f0f0;
-        border-bottom: 1px solid #f0f0f0;
+        background-color: #fff !important;
+        border-top: 1px solid #f0f0f0 !important;
+        border-bottom: 1px solid #f0f0f0 !important;
     }
 
+    
     .brand-logos {
-        display: flex;
-        justify-content: center; /* ✅ căn giữa ngang */
-        align-items: center;
-        flex-wrap: wrap; /* ✅ tự xuống hàng khi nhỏ */
-        gap: 40px; /* ✅ khoảng cách giữa logo */
+        display: flex !important;
+        justify-content: center !important; /* ✅ căn giữa ngang */
+        align-items: center !important;
+        flex-wrap: wrap !important; /* ✅ tự xuống hàng khi nhỏ */
+        gap: 40px !important; /* ✅ khoảng cách giữa logo */
     }
 
+    .grid-block {
+        border: 2px solid #fe980f; /* viền cam */
+        background-color: #fff; /* nền trắng */
+    }
+
+        .grid-block h4,
+        .grid-block p {
+            color: #000 !important; /* chữ đen */
+        }
     .brand-logo {
-        max-height: 90px;
-        width: auto;
-        filter: grayscale(100%);
-        opacity: 0.8;
-        transition: all 0.3s ease;
+        max-height: 90px !important;
+        width: auto !important;
+        filter: grayscale(100%) !important;
+        opacity: 0.8 !important;
+        transition: all 0.3s ease !important;
     }
 
         .brand-logo:hover {
-            filter: none;
-            opacity: 1;
-            transform: scale(1.05);
+            filter: none !important;
+            opacity: 1 !important;
+            transform: scale(1.05) !important;
         }
 
     .product-card {
-        background: #fff;
-        transition: all 0.3s ease;
+        background: #fff !important;
+        transition: all 0.3s ease !important;
     }
 
         .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            transform: translateY(-5px) !important;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1) !important;
         }
-
 </style>
 
 <!-- ⚙️ JS -->

@@ -13,16 +13,57 @@ namespace Cosmetics.Areas.Admin.Controllers
     public class OrderController : Controller
     {
         private readonly DataContext _dataContext;
+        private const int PageSize = 10; // số lượng đơn hàng trên 1 trang
+
         public OrderController(DataContext context)
         {
             _dataContext = context;
         }
         [HttpGet]
-        [Route("Index")]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(
+     string searchOrderCode,
+     string searchUserName,
+     int? status,
+     int page = 1)
         {
-            return View(await _dataContext.Orders.OrderByDescending(p => p.Id).ToListAsync());
+            const int PageSize = 10; // số đơn trên 1 trang
+
+            // 1. Query gốc
+            var query = _dataContext.Orders.AsQueryable();
+
+            // 2. Filter
+            if (!string.IsNullOrEmpty(searchOrderCode))
+                query = query.Where(o => o.OrderCode.Contains(searchOrderCode));
+
+            if (!string.IsNullOrEmpty(searchUserName))
+                query = query.Where(o => o.UserName.Contains(searchUserName));
+
+            if (status.HasValue)
+                query = query.Where(o => o.Status == status.Value);
+
+            // 3. Sort giảm dần theo ngày tạo
+            query = query.OrderByDescending(o => o.CreatedDate);
+
+            // 4. Tổng số bản ghi
+            var totalItems = await query.CountAsync();
+
+            // 5. Phân trang
+            var items = await query
+                .Skip((page - 1) * PageSize)
+                .Take(PageSize)
+                .ToListAsync();
+
+            // 6. Gửi ViewBag
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = (int)Math.Ceiling(totalItems / (double)PageSize);
+            ViewBag.SearchOrderCode = searchOrderCode;
+            ViewBag.SearchUserName = searchUserName;
+            ViewBag.StatusFilter = status;
+
+            return View(items);
         }
+
+
         [HttpGet]
         [Route("ViewOrder")]
         public async Task<IActionResult> ViewOrder(string ordercode)
@@ -36,7 +77,17 @@ namespace Cosmetics.Areas.Admin.Controllers
 
             return View(DetailsOrder);
         }
-
+        [HttpGet]
+        [Route("PaymentMomoInfo")]
+        public async Task<IActionResult> PaymentMomoInfo(string orderId)
+        {
+            var momoInfo = await _dataContext.MomoInfos.FirstOrDefaultAsync(m => m.OrderId == orderId);
+            if(momoInfo == null)
+            {
+                return NotFound();
+            }
+            return View (momoInfo);
+        }
         [HttpPost]
         [Route("UpdateOrder")]
         public async Task<IActionResult> UpdateOrder(string ordercode, int status)
