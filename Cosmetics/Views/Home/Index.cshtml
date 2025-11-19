@@ -1,49 +1,186 @@
-﻿@model IEnumerable<ProductModel>
-<div class="col-sm-3">
-	@Html.Partial("_SideBarPartial")
-	</div>
-	<style>
-		.product-image-wrapper{
-			height:450px;
-		}
-	</style>
-<div class="col-sm-9 padding-right">
-	<div class="features_items">
-		<!--features_items-->
-			
-		<h2 class="title text-center">Features Items</h2>
-			@foreach (var item in Model)
-			{
+﻿@model IEnumerable<Cosmetics.Models.ProductModel>
+@using System.Linq
 
-				<div class="col-sm-4">
-					<div class="product-image-wrapper">
-						
-						<div class="single-products">
-							<div class="productinfo text-center">
-							<a asp-action="Details" asp-controller="Product" asp-route-Id="@item.Id">
+@{
+    ViewData["Title"] = "Trang chủ";
+}
 
-								<img src="~/media/products/@item.Image" alt="@item.Name" width="100%"/>
-							
-							<p>@item.Name</p>
-							<p>Danh mục :@item.Category.Name</p>
-							<p>Thương hiệu :@item.Brand.Name</p></a>
-							<h2>@item.Price.ToString("N0")₫</h2>
-							<a class="btn btn-default add-to-cart" asp-action="Add" asp-controller="Cart" asp-route-Id="@item.Id"><i class="fa fa-shopping-cart"></i>Thêm vào giỏ</a>
-							</div>
-						</div>
-					
-						<div class="choose">
-							<ul class="nav nav-pills nav-justified">
-								<li><a href="#"><i class="fa fa-plus-square"></i>Add to wishlist</a></li>
-								<li><a href="#"><i class="fa fa-plus-square"></i>Add to compare</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-				 
-			}
-
-	</div><!--features_items-->
-
+<!-- 🎯 Banner giới thiệu -->
+<div class="banner-main">
+    <img src="~/assets/images/banner1.jpg" alt="Banner chính" class="img-fluid w-100 banner-image">
 </div>
-</div>
+
+<!-- 🛍️ Sản phẩm nổi bật -->
+<section id="best-sellers" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-start" style="font-size:28px !important;">Sản phẩm nổi bật</h2>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var product in Model.Take(8))
+            {
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden product-card position-relative">
+                        <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id">
+                            <img src="~/media/products/@(string.IsNullOrEmpty(product.Image) ? "no-image.png" : product.Image)"
+                                 alt="@product.Name"
+                                 class="img-fluid w-100"
+                                 style="height:250px !important; object-fit:cover !important; border-bottom:1px solid #eee !important;" />
+                        </a>
+                        <div class="card-body p-3">
+                            <small class="text-muted d-block mb-1 text-uppercase">@product.Brand?.Name</small>
+                            <h6 class="fw-semibold text-dark mb-2 text-truncate" title="@product.Name">@product.Name</h6>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="text-danger fw-bold mb-0">@product.Price.ToString("N0") ₫</p>
+                                <button class="btn btn-light btn-favorite add-btn-wishlist" data-product_id="@product.Id" title="Thêm vào yêu thích">
+                                    <i class="fa fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 🎯 Ưu đãi hôm nay -->
+<section class="w3l-index2" id="promotion">
+    <div class="midd-w3 py-5">
+        <div class="container py-md-5 py-3">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="w3shape position-relative">
+                        <img src="~/assets/images/ab1.jpg" alt="Ưu đãi hôm nay" class="radius-image img-fluid">
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-lg-0 mt-md-5 mt-4 align-self ps-lg-5">
+                    <h6 class="title-subhny mb-2"><span>Ưu đãi hôm nay</span></h6>
+                    <h3 class="title-w3l">
+                        Săn deal mỹ phẩm cực HOT – <span class="span-bold">Giảm giá đến 50%</span>
+                    </h3>
+                    <p class="mt-3">
+                        Tháng này, Nguyễn Phú Shop mang đến chương trình khuyến mãi cực hấp dẫn với hàng loạt sản phẩm giảm giá đến <strong>50%</strong> cùng quà tặng độc quyền và freeship trong khung giờ vàng!
+                    </p>
+                    <div class="mt-4">
+                        <a href="/home/sale" class="btn btn-style btn-primary me-2">Mua ngay <i class="fas fa-shopping-bag ms-1"></i></a>
+                        <a href="/contact" class="btn btn-outline-primary btn-style">Liên hệ để biết thêm <i class="fas fa-angle-double-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ⚙️ Chính sách -->
+<section class="w3l-grids-3 home-page-gds py-5">
+    <div class="container py-md-5 py-3">
+        <div class="row bottom_grids text-left">
+            <div class="col-lg-3 col-md-6 mt-4">
+                <div class="grid-block text-center shadow-sm p-3 rounded">
+                    <span class="fas fa-money-bill-wave" style="font-size:32px !important; color:#fff !important;"></span>
+                    <h4 class="my-3">Thanh toán khi nhận hàng</h4>
+                    <p>Mua sắm an toàn, tiện lợi và linh hoạt.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mt-4">
+                <div class="grid-block text-center shadow-sm p-3 rounded">
+                    <span class="fas fa-shipping-fast" style="font-size:32px !important; color:#fff !important;"></span>
+                    <h4 class="my-3">Giao hàng nhanh trong 4h</h4>
+                    <p>Nhận hàng chỉ trong 4 giờ tại khu vực nội thành.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mt-4">
+                <div class="grid-block text-center shadow-sm p-3 rounded">
+                    <span class="fas fa-undo-alt" style="font-size:32px !important; color:#fff !important;"></span>
+                    <h4 class="my-3">30 ngày đổi trả miễn phí</h4>
+                    <p>Đổi trả dễ dàng nếu sản phẩm lỗi hoặc chưa sử dụng.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mt-4">
+                <div class="grid-block text-center shadow-sm p-3 rounded">
+                    <span class="fas fa-globe-americas" style="font-size:32px !important; color:#fff !important;"></span>
+                    <h4 class="my-3">Thương hiệu uy tín toàn cầu</h4>
+                    <p>Cam kết 100% hàng chính hãng từ thương hiệu lớn.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 🏷️ Thương hiệu nổi bật -->
+<section class="w3l-brands py-5" id="brands">
+    <div class="container py-lg-4">
+        <h3 class="fw-bold mb-4" style="font-size:28px !important; color:#222 !important; text-align:left !important; font-family:'Roboto', sans-serif !important;">
+            Thương hiệu nổi bật
+        </h3>
+
+        <div class="brand-logos text-center">
+            <img src="@Url.Content("~/assets/images/larochposay.jpg")" alt="La Roche-Posay" class="brand-logo mx-3">
+            <img src="@Url.Content("~/assets/images/loreal.jpg")" alt="L'Oréal Paris" class="brand-logo mx-3">
+            <img src="@Url.Content("~/assets/images/nivea.jpg")" alt="Nivea" class="brand-logo mx-3">
+            <img src="@Url.Content("~/assets/images/paulachoice.jpg")" alt="Paula’s Choice" class="brand-logo mx-3">
+            <img src="@Url.Content("~/assets/images/maybeline.jpg")" alt="Maybelline" class="brand-logo mx-3">
+        </div>
+    </div>
+</section>
+
+<!-- 🎨 CSS -->
+<style>
+    .w3l-brands {
+        background-color: #fff !important;
+        border-top: 1px solid #f0f0f0 !important;
+        border-bottom: 1px solid #f0f0f0 !important;
+    }
+
+    
+    .brand-logos {
+        display: flex !important;
+        justify-content: center !important; /* ✅ căn giữa ngang */
+        align-items: center !important;
+        flex-wrap: wrap !important; /* ✅ tự xuống hàng khi nhỏ */
+        gap: 40px !important; /* ✅ khoảng cách giữa logo */
+    }
+
+    .grid-block {
+        border: 2px solid #fe980f; /* viền cam */
+        background-color: #fff; /* nền trắng */
+    }
+
+        .grid-block h4,
+        .grid-block p {
+            color: #000 !important; /* chữ đen */
+        }
+    .brand-logo {
+        max-height: 90px !important;
+        width: auto !important;
+        filter: grayscale(100%) !important;
+        opacity: 0.8 !important;
+        transition: all 0.3s ease !important;
+    }
+
+        .brand-logo:hover {
+            filter: none !important;
+            opacity: 1 !important;
+            transform: scale(1.05) !important;
+        }
+
+    .product-card {
+        background: #fff !important;
+        transition: all 0.3s ease !important;
+    }
+
+        .product-card:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1) !important;
+        }
+</style>
+
+<!-- ⚙️ JS -->
+@section Scripts {
+    <script>
+        // Không có Swiper — phần thương hiệu đứng yên
+        console.log("Brand section: static display mode enabled.");
+    </script>
+}

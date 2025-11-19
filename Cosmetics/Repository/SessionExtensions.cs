@@ -1,5 +1,4 @@
-﻿
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 namespace Cosmetics.Repository
 {
     public static class SessionExtensions
@@ -8,7 +7,7 @@ namespace Cosmetics.Repository
         {
             session.SetString(key, JsonConvert.SerializeObject(value));
         }
-        public static T GetJSon<T>(this ISession session, string key)
+        public static T GetJson<T>(this ISession session, string key)
         {
             var sessionData = session.GetString(key);
             return sessionData == null ? default(T) :JsonConvert.DeserializeObject<T>(sessionData);

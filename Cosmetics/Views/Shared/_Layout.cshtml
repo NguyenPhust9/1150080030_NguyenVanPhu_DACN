@@ -1,513 +1,323 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+<!doctype html>
+<html lang="vi">
+
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="">
-	<meta name="author" content="">
-	<title>Home | E-Shopper</title>
-	<link href="~/css/bootstrap.min.css" rel="stylesheet">
-	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
-	<link href="~/css/prettyPhoto.css" rel="stylesheet">
-	<link href="~/css/price-range.css" rel="stylesheet">
-	<link href="~/css/animate.css" rel="stylesheet">
-	<link href="~/css/main.css" rel="stylesheet">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>@ViewData["Title"] - Nguyễn Phú Shop</title>
 
-	<link href="~/css/responsive.css" rel="stylesheet">
-	<!--[if lt IE 9]>
-	<script src="js/html5shiv.js"></script>
-	<script src="js/respond.min.js"></script>
-	<![endif]-->
-	<link rel="shortcut icon" href="images/ico/favicon.ico">
-	<link rel="apple-touch-icon-precomposed" sizes="144x144" href="images/ico/apple-touch-icon-144-precomposed.png">
-	<link rel="apple-touch-icon-precomposed" sizes="114x114" href="images/ico/apple-touch-icon-114-precomposed.png">
-	<link rel="apple-touch-icon-precomposed" sizes="72x72" href="images/ico/apple-touch-icon-72-precomposed.png">
-	<link rel="apple-touch-icon-precomposed" href="images/ico/apple-touch-icon-57-precomposed.png">
-	<script src="https://maps.googleapis.com/maps/api/js"></script>
-	<style>
-		<style >
-		.card-img-top {
-			width: 100%;
-			height: 250px; /* Chiều cao cố định */
-			object-fit: cover; /* Giữ tỷ lệ, cắt nếu cần */
-		}
-		/* Chiều cao cố định cho ảnh */
-		#flash-deal .card-img-top {
-			width: 100%;
-			height: 250px; /* hoặc 300px tuỳ bạn */
-			object-fit: cover; /* giữ tỉ lệ, cắt nếu cần */
-		}
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-		/* Đồng đều chiều cao card */
-		#flash-deal .card {
-			height: 100%;
-			display: flex;
-			flex-direction: column;
-			justify-content: space-between;
-		}
+    <!-- Template CSS -->
+    <link rel="stylesheet" href="~/assets/css/style-starter.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    @RenderSection("Styles", required: false)
+    <style>
+        /* ===== Nút Đăng nhập style chuẩn Nguyễn Phú Shop ===== */
+        .login-btn {
+            background-color: #fe980f !important;
+            color: #fff !important;
+            border: none !important;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.2px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: none; /* Không hover đổi màu */
+        }
 
-		.best-sellers-swiper .swiper-slide {
-			background: #fff;
-			border-radius: 5px;
-			padding: 10px;
-			box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-		}
+            .login-btn i {
+                font-size: 16px;
+            }
 
-			.best-sellers-swiper .swiper-slide img {
-				width: 100%;
-				border-radius: 5px;
-			}
+            /* Không đổi màu khi hover hoặc focus */
+            .login-btn:hover,
+            .login-btn:focus,
+            .login-btn:active {
+                background-color: #fe980f !important;
+                color: #fff !important;
+            }
 
-		.best-sellers-swiper .swiper-wrapper {
-			display: flex !important;
-			flex-direction: row !important;
-		}
+        #site-header {
+            background: #ffc27a !important; /* cam đậm hơn */
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
 
-	</style>
+        .chat-btn {
+            color: #fff !important;
+            border: none;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.2px;
+            border-radius: 25px; /* giống login-btn */
+            padding: 6px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px; /* khoảng cách icon và text */
+            transition: background-color 0.3s;
+        }
 
+            .chat-btn:focus,
+            .chat-btn:active {
+                background-color: #1565c0 !important; /* màu đậm hơn khi hover */
+                color: #fff !important;
+                text-decoration: none;
+            }
+
+            .chat-btn i {
+                font-size: 16px;
+            }
+    </style>
 </head>
 
 <body>
-	<header id="header">
-		<!--header-->
-		<div class="header_top">
-			<!--header_top-->
-			<div class="container">
-				<div class="row">
-					<div class="col-sm-6">
-						<div class="contactinfo">
-							<ul class="nav nav-pills">
-								<li><a href="#"><i class="fa fa-phone"></i> +2 95 01 88 821</a></li>
-								<li><a href="#"><i class="fa fa-envelope"></i> nguyenphust9@gmail.com</a></li>
-							</ul>
-						</div>
-					</div>
-					<div class="col-sm-6">
-						<div class="social-icons pull-right">
-							<ul class="nav navbar-nav">
-								<li><a href="#"><i class="fa fa-facebook"></i></a></li>
-								<li><a href="#"><i class="fa fa-twitter"></i></a></li>
-								<li><a href="#"><i class="fa fa-linkedin"></i></a></li>
-								<li><a href="#"><i class="fa fa-dribbble"></i></a></li>
-								<li><a href="#"><i class="fa fa-google-plus"></i></a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div><!--/header_top-->
+    <!-- 🧭 HEADER -->
+    <header id="site-header" class="fixed-top">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light stroke py-lg-0">
+                <h1>
+                    <a class="navbar-brand pe-xl-5 pe-lg-4" href="/">
+                        Nguyễn Phú Shop<span class="sublog"> </span>
+                    </a>
+                </h1>
 
-		<div class="header-middle">
-			<!--header-middle-->
-			<div class="container">
-				<div class="row">
-					<div class="col-sm-4">
-						
-					
-					</div>
-					<div class="col-sm-8">
-						<div class="shop-menu pull-right">
-							<ul class="nav navbar-nav">
+                <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon fa icon-expand fa-bars"></span>
+                    <span class="navbar-toggler-icon fa icon-close fa-times"></span>
+                </button>
 
-								@if (User.Identity?.IsAuthenticated ?? false)
-								{
-									<li class="nav-item d-flex align-items-center">
-										<span style="margin-right: 10px; color: #fe980f;">
-											<i class="fa fa-user"></i> Hi, @User.Identity.Name
-										</span>
+                <div class="collapse navbar-collapse" id="navbarScroll">
+                    <ul class="navbar-nav me-lg-auto my-2 my-lg-0 navbar-nav-scroll">
+                        <!-- Dropdown Danh mục -->
+                        @await Component.InvokeAsync("Categories")
 
-										<form asp-controller="Account" asp-action="Logout" method="post" style="display:inline;">
-											@Html.AntiForgeryToken()
-											<button type="submit" class="btn btn-link p-0" style="color:#fe980f; text-decoration:none;">
-												<i class="fa fa-lock"></i> Đăng xuất
-											</button>
-										</form>
-									</li>
+                        <!-- Dropdown Thương hiệu -->
+                        @await Component.InvokeAsync("Brands")
 
-									<li><a href="#"><i class="fa fa-star"></i> Yêu thích</a></li>
-									<li><a href="#"><i class="fa fa-crosshairs"></i> Thanh toán</a></li>
-									<li><a asp-controller="Cart"><i class="fa fa-shopping-cart"></i> Giỏ hàng</a></li>
-								}
-								else
-								{
-									<li>
-										<a asp-controller="Account" asp-action="Login">
-											<i class="fa fa-lock"></i> Đăng nhập
-										</a>
-									</li>
-								}
-							</ul>
-						</div>
-					</div>
+                        <li class="nav-item">
+                            <a asp-controller="Product" asp-action="Index" class="nav-link">
+                                <i class="fa fa-store me-1"></i> Sản phẩm
+                            </a>
+                        </li>
 
-				</div>
-			</div>
-		</div><!--/header-middle-->
+                        <!-- Liên kết tĩnh -->
+                        <li class="nav-item">
+                            <a asp-controller="Stores" asp-action="Index" class="nav-link">
+                                <i class="fa fa-store me-1 "></i> Hệ thống cửa hàng
+                            </a>
+                        </li>
+                       
 
-		<div class="header-bottom">
-			<!--header-bottom-->
-			<div class="container">
-				<div class="row">
-					<div class="col-sm-9">
-						<div class="navbar-header">
-							<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-								<span class="sr-only">Toggle navigation</span>
-								<span class="icon-bar"></span>
-								<span class="icon-bar"></span>
-								<span class="icon-bar"></span>
-							</button>
-						</div>
-						<div class="mainmenu pull-left">
-							<ul class="nav navbar-nav collapse navbar-collapse">
-								<li><a asp-controller="Home" class="active">Trang chủ</a></li>
-								<li class="dropdown">
-									<a asp-controller="Product">Shop<i class="fa fa-angle-down"></i></a>
-									<ul role="menu" class="sub-menu">
-										<li><a asp-controller="Category">Category</a></li>
-										<li><a asp-controller="Product" asp-action="Details">Product Details</a></li>
-										<li><a asp-controller="Cart" asp-action="Checkout">Checkout</a></li>
-										<li><a asp-controller="Cart">Cart</a></li>
-										<li><a asp-controller="Login">Login</a></li>
-									</ul>
-								</li>
-								<li class="dropdown">
-									<a href="#">Blog<i class="fa fa-angle-down"></i></a>
-									<ul role="menu" class="sub-menu">
-										<li><a href="blog.html">Blog List</a></li>
-										<li><a href="blog-single.html">Blog Single</a></li>
-									</ul>
-								</li>
-								<li><a href="404.html">Bảo hành</a></li>
-								<li><a href="contact-us.html">Hỗ trợ khách hàng</a></li>
-							</ul>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="search_box pull-right">
-							<input type="text" placeholder="Tìm kiếm" />
-						</div>
-					</div>
-				</div>
-			</div>
-		</div><!--/header-bottom-->
-	</header><!--/header-->
-
-	<section id="flash-deal">
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-12 text-center mb-4">
-					<h2>🔥 Flash Deal Hôm Nay</h2>
-					<p>Săn ngay sản phẩm giảm giá cực sốc, số lượng có hạn!</p>
-				</div>
-			</div>
-			<div class="row">
-				<!-- Sản phẩm Flash Deal 1 -->
-				<div class="col-sm-4 mb-4">
-					<div class="card">
-						<img src="images/kcnanessa.png" class="card-img-top" alt="Product 1">
-						<div class="card-body text-center">
-							<h5 class="card-title">Kem chống nắng Anessa</h5>
-							<p class="card-text">
-								<span class="text-muted"><del>1,200,000₫</del></span>
-								<span class="text-danger fw-bold">800,000₫</span>
-							</p>
-							<div class="countdown" data-time="2025-10-15T23:59:59"></div>
-							<button class="btn btn-danger mt-2">Mua ngay</button>
-						</div>
-					</div>
-				</div>
-				<!-- Sản phẩm Flash Deal 2 -->
-				<div class="col-sm-4 mb-4">
-					<div class="card">
-						<img src="images/kemduongb5.jpg" class="card-img-top" alt="Product 2">
-						<div class="card-body text-center">
-							<h5 class="card-title">Kem dưỡng La ro-che Posay giúp phục hồi da</h5>
-							<p class="card-text">
-								<span class="text-muted"><del>2,500,000₫</del></span>
-								<span class="text-danger fw-bold">1,500,000₫</span>
-							</p>
-							<div class="countdown" data-time="2025-10-15T23:59:59"></div>
-							<button class="btn btn-danger mt-2">Mua ngay</button>
-						</div>
-					</div>
-				</div>
-				<!-- Sản phẩm Flash Deal 3 -->
-				<div class="col-sm-4 mb-4">
-					<div class="card">
-						<img src="images/obagi.png" class="card-img-top" alt="Product 3">
-						<div class="card-body text-center">
-							<h5 class="card-title">Kem dưỡng ẩm, hỗ trợ tái tạo da ban đêm Obagi Medical Retinol + PHA</h5>
-							<p class="card-text">
-								<span class="text-muted"><del>3,000,000₫</del></span>
-								<span class="text-danger fw-bold">2,000,000₫</span>
-							</p>
-							<div class="countdown" data-time="2025-10-15T23:59:59"></div>
-							<button class="btn btn-danger mt-2">Mua ngay</button>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<section id="best-sellers" class="mt-5">
-		<div class="container">
-			<div class="row mb-3">
-				<div class="col-sm-12">
-					<h2>Bán chạy</h2>
-				</div>
-			</div>
-			<div class="swiper best-sellers-swiper">
-				<div class="swiper-wrapper">
-					<!-- Slide sản phẩm -->
-					<div class="swiper-slide text-center">
-						<img src="images/kemduongb5.jpg" style="height:150px; object-fit:cover;">
-						<p>Dưỡng Da Mặt</p>
-						<small>0.9M đã bán</small>
-					</div>
-					<div class="swiper-slide text-center">
-						<img src="images/nivea.jpg" style="height:150px; object-fit:cover;">
-						<p>Dưỡng Thể</p>
-						<small>0.855M đã bán</small>
-					</div>
-					<div class="swiper-slide text-center">
-						<img src="images/paula.jpg" style="height:150px; object-fit:cover;">
-						<p>Tẩy Tế Bào Chết Da Mặt</p>
-						<small>0.758M đã bán</small>
-					</div>
-					<div class="swiper-slide text-center">
-						<img src="images/dhc.png" style="height:150px; object-fit:cover;">
-						<p>Son Dưỡng Môi</p>
-						<small>0.708M đã bán</small>
-					</div>
-					<div class="swiper-slide text-center">
-						<img src="images/garnier.jpg" style="height:150px; object-fit:cover;">
-						<p>Hỗ Trợ Trị Mụn</p>
-						<small>0.663M đã bán</small>
-					</div>
-					<div class="swiper-slide text-center">
-						<img src="images/xitkhoang.jpeg" style="height:150px; object-fit:cover;">
-						<p>Xịt Khoáng</p>
-						<small>0.602M đã bán</small>
-					</div>
-					<div class="swiper-slide text-center">
-						<img src="images/maybeline.jpg" style="height:150px; object-fit:cover;">
-						<p>Phấn Phủ</p>
-						<small>0.592M đã bán</small>
-					</div>
-				</div>
-				<!-- Navigation -->
-				<div class="swiper-button-next"></div>
-				<div class="swiper-button-prev"></div>
-			</div>
-		</div>
-	</section>
-
-	<style>
-		#best-sellers .card-img-top {
-			width: 100%;
-			height: 200px; /* cố định chiều cao */
-			object-fit: cover; /* giữ tỉ lệ, cắt phần thừa */
-		}
-	</style>
+                        <!-- Giỏ hàng -->
+                        <li class="nav-item">
+                            <a asp-controller="Cart" asp-action="Index" class="nav-link position-relative">
+                                <i class="fa fa-shopping-cart me-1"></i> Giỏ hàng
+                                <span class="cart-count">
+                                    @((HttpContextAccessor.HttpContext?.Session?.GetInt32("CartCount") ?? 0))
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
 
 
-	<section>
-		<div class="container">
-			<div class="row">
-				<div class="row">
-					@Html.Partial("_NotificationPartial")
-				</div>
-				@RenderBody()
-			</div>
-	</section>
+                    <li class="nav-item me-3" title="Chat với chúng tôi">
+                        <a href="/Chat" class="chat-btn">
+                            <i class="fas fa-comment-dots"></i> Chat
+                        </a>
 
-	<footer id="footer">
-		<!--Footer-->
-		<div class="footer-top">
-			<div class="container">
-				<div class="row">
-					<div class="col-sm-2">
-						<div class="companyinfo">
-							<h2><span>Nguyễn</span>-Phú Shop</h2>
-							<p>Chúng tôi cung cấp sản phẩm chất lượng cao, phục vụ khách hàng tận tâm và nhanh chóng.</p>
-						</div>
-					</div>
-					<div class="col-sm-7">
-						<div class="col-sm-3">
-							<div class="video-gallery text-center">
-								<a href="#">
-									<div class="iframe-img">
-										<img src="images/kemat.jpg" alt="" />
-									</div>
-									<div class="overlay-icon">
-										<i class="fa fa-play-circle-o"></i>
-									</div>
-								</a>
-								<p>Sản phẩm nổi bật</p>
-								<h2>12 TH10 2025</h2>
-							</div>
-						</div>
-
-						<div class="col-sm-3">
-							<div class="video-gallery text-center">
-								<a href="#">
-									<div class="iframe-img">
-										<img src="images/maybelinemas.jpg" alt="" />
-									</div>
-									<div class="overlay-icon">
-										<i class="fa fa-play-circle-o"></i>
-									</div>
-								</a>
-								<p>Sản phẩm nổi bật</p>
-								<h2>12 TH10 2025</h2>
-							</div>
-						</div>
-
-						<div class="col-sm-3">
-							<div class="video-gallery text-center">
-								<a href="#">
-									<div class="iframe-img">
-										<img src="images/black.jpeg" alt="" />
-									</div>
-									<div class="overlay-icon">
-										<i class="fa fa-play-circle-o"></i>
-									</div>
-								</a>
-								<p>Sản phẩm nổi bật</p>
-								<h2>12 TH10 2025</h2>
-							</div>
-						</div>
-
-						<div class="col-sm-3">
-							<div class="video-gallery text-center">
-								<a href="#">
-									<div class="iframe-img">
-										<img src="images/mahong.jpg" alt="" />
-									</div>
-									<div class="overlay-icon">
-										<i class="fa fa-play-circle-o"></i>
-									</div>
-								</a>
-								<p>Sản phẩm nổi bật</p>
-								<h2>12 TH10 2025</h2>
-							</div>
-						</div>
-					</div>
-					<div class="col-sm-3">
-						<div class="address">
-							<img src="images/home/map.png" alt="" />
-							<p>505 Đại lộ S Atlantic, Virginia Beach, VA (Virginia)</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="footer-widget">
-			<div class="container">
-				<div class="row">
-					<div class="col-sm-2">
-						<div class="single-widget">
-							<h2>Dịch vụ</h2>
-							<ul class="nav nav-pills nav-stacked">
-								<li><a href="#">Hỗ trợ trực tuyến</a></li>
-								<li><a href="#">Liên hệ</a></li>
-								<li><a href="#">Trạng thái đơn hàng</a></li>
-								<li><a href="#">Đổi địa chỉ</a></li>
-								<li><a href="#">Câu hỏi thường gặp</a></li>
-							</ul>
-						</div>
-					</div>
-					<div class="col-sm-2">
-						<div class="single-widget">
-							<h2>Sản phẩm</h2>
-							<ul class="nav nav-pills nav-stacked">
-								<li><a href="#">Chăm sóc da mặt</a></li>
-								<li><a href="#">Trang điểm</a></li>
-								<li><a href="#">Chăm sóc cơ thể</a></li>
-								<li><a href="#">Nước hoa</a></li>
-								<li><a href="#">Bộ quà tặng</a></li>
-							</ul>
-						</div>
-					</div>
-
-					<div class="col-sm-2">
-						<div class="single-widget">
-							<h2>Chính sách</h2>
-							<ul class="nav nav-pills nav-stacked">
-								<li><a href="#">Điều khoản sử dụng</a></li>
-								<li><a href="#">Chính sách bảo mật</a></li>
-								<li><a href="#">Chính sách hoàn trả</a></li>
-								<li><a href="#">Hệ thống thanh toán</a></li>
-								<li><a href="#">Hệ thống hỗ trợ</a></li>
-							</ul>
-						</div>
-					</div>
-					<div class="col-sm-2">
-						<div class="single-widget">
-							<h2>Về Shop</h2>
-							<ul class="nav nav-pills nav-stacked">
-								<li><a href="#">Thông tin công ty</a></li>
-								<li><a href="#">Tuyển dụng</a></li>
-								<li><a href="#">Địa chỉ cửa hàng</a></li>
-								<li><a href="#">Chương trình liên kết</a></li>
-								<li><a href="#">Bản quyền</a></li>
-							</ul>
-						</div>
-					</div>
-					<div class="col-sm-3 col-sm-offset-1">
-						<div class="single-widget">
-							<h2>Đăng ký nhận tin</h2>
-							<form action="#" class="searchform">
-								<input type="text" placeholder="Nhập email của bạn" />
-								<button type="submit" class="btn btn-default"><i class="fa fa-arrow-circle-o-right"></i></button>
-								<p>Nhận cập nhật mới nhất từ shop và thông tin ưu đãi hấp dẫn...</p>
-							</form>
-						</div>
-					</div>
-
-				</div>
-			</div>
-		</div>
-
-		<div class="footer-bottom">
-			<div class="container">
-				<div class="row">
-					<p class="pull-left">Bản quyền © 2025 Nguyễn Phú Shop. Đã đăng ký.</p>
-					<p class="pull-right">Thiết kế bởi <span><a>Nguyễn Phú</a></span></p>
-				</div>
-			</div>
-		</div>
-	</footer><!--/Footer-->
+                    </li>
 
 
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fa fa-user me-1"></i> @User.Identity.Name
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="accountDropdown">
+                                    <li>
+                                        <a class="dropdown-item" asp-action="Profile" asp-controller="Account">Thông tin tài khoản</a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item" asp-action="History" asp-controller="Account">Lịch sử đơn hàng</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-action="UpdateAccount" asp-controller="Account">Cập nhật tài khoản</a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post" class="px-3">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-link text-start p-0 w-100">
+                                                <i class="fa fa-sign-out me-1"></i> Đăng xuất
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a href="/account/login"
+                                   class="btn btn-warning d-inline-flex align-items-center justify-content-center rounded-pill px-4 py-1 fw-semibold text-white border-0 login-btn">
+                                    <i class="fa fa-user me-2"></i>
+                                    <span>Đăng nhập</span>
+                                </a>
+                            </li>
+                        }
 
 
-	<script src="~/js/jquery.js"></script>
-	<script src="~/js/bootstrap.min.js"></script>
-	<script src="~/js/jquery.scrollUp.min.js"></script>
-	<script src="js/price-range.js"></script>
-	<script src="~/js/jquery.prettyPhoto.js"></script>
-	<script src="~/js/main.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
-	<script>
-		const swiper = new Swiper('.best-sellers-swiper', {
-			slidesPerView: 4,
-			spaceBetween: 20,
-			navigation: {
-				nextEl: '.swiper-button-next',
-				prevEl: '.swiper-button-prev',
-			},
-			breakpoints: {
-				0: { slidesPerView: 2 },
-				576: { slidesPerView: 3 },
-				768: { slidesPerView: 4 },
-				992: { slidesPerView: 5 }
-			}
-		});
-	</script>
-	@await RenderSectionAsync("Scripts", required: false)
+                    <!-- Ô tìm kiếm popup -->
+                    <div id="search" class="w3lpop-overlay">
+                        <div class="w3lpopup">
+                            <form action="/product/search" method="get" class="d-flex">
+                                <input type="search" name="search" placeholder="Nhập từ khóa tìm kiếm..." required autofocus />
+                                <button type="submit"><span class="fas fa-search"></span></button>
+                                <a class="close" href="#">&times;</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🌙 Chuyển chế độ sáng / tối -->
+                <div class="mobile-position">
+                    <nav class="navigation">
+                        <div class="theme-switch-wrapper">
+                            <label class="theme-switch" for="checkbox">
+                                <input type="checkbox" id="checkbox">
+                                <div class="mode-container">
+                                    <i class="gg-sun"></i>
+                                    <i class="gg-moon"></i>
+                                </div>
+                            </label>
+                        </div>
+                    </nav>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 🧩 NỘI DUNG TRANG -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- 🦶 FOOTER -->
+    <footer class="w3l-footer-29-main" style="background-color:#fff;">
+        <div class="footer-29 py-5">
+            <div class="container py-lg-4">
+                <div class="row align-items-center mb-3">
+                    <h2 class="sign-left col-lg-7" style="color: black !important;">
+                        Làm đẹp chưa bao giờ dễ dàng đến thế! Cùng Nguyễn Phú Shop khám phá xu hướng mỹ phẩm mới nhất hôm nay!
+                    </h2>
+
+                  
+                </div>
+
+                <div class="row footer-top-29 mt-md-5 mt-4">
+                    <!-- Về chúng tôi -->
+                    <div class="col-lg-4 col-md-6 footer-list-29 footer-1 pe-lg-5">
+                        <h6 class="footer-title-29">Về chúng tôi</h6>
+                        <p>
+                            Nguyễn Phú Shop chuyên cung cấp các sản phẩm chất lượng cao và dịch vụ chuyên nghiệp. Chúng tôi cam kết mang lại trải nghiệm mua sắm tốt nhất.
+                        </p>
+                        <div class="mt-3">
+                            <h5><a href="tel:+0902966704"><i class="fas fa-phone-alt me-1"></i> 0902 966 704</a></h5>
+                            <h5><a href="mailto:1150080030@sv.hcmunre.edu.vn"><i class="far fa-envelope me-1"></i> 1150080030@sv.hcmunre.edu.vn</a></h5>
+                        </div>
+                    </div>
+
+                    <!-- Liên kết -->
+                    <div class="col-lg-2 col-md-6 footer-list-29 footer-3 mt-lg-0 mt-5">
+                        <h6 class="footer-title-29">Liên kết</h6>
+                        <ul class="footer-listw3">
+                            <li><a href="/about">Giới thiệu</a></li>
+                            <li><a href="/contact">Liên hệ</a></li>
+                            <li><a href="/services">Cửa hàng</a></li>
+                            <li><a href="/terms">Điều khoản</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Dịch vụ -->
+                    <div class="col-lg-2 col-md-6 footer-list-29 footer-3 mt-lg-0 mt-5">
+                        <h6 class="footer-title-29">Dịch vụ</h6>
+                        <ul class="footer-listw3">
+                            <li><a href="#">Tư vấn chăm sóc da</a></li>
+                            <li><a href="#">Ưu đãi thành viên</a></li>
+                            <li><a href="#">Vận chuyển nhanh</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Kết nối -->
+                    <div class="col-lg-4 col-md-6 footer-list-29 footer-4 mt-lg-0 mt-5 ps-lg-5">
+                        <h6 class="footer-title-29">Kết nối với chúng tôi</h6>
+                        <p>Nhận thông tin mới nhất bằng cách đăng ký bản tin hàng tuần của chúng tôi</p>
+                        <form class="subscribe mt-2">
+                            <input type="email" placeholder="Nhập email của bạn" required style="border:2px solid #fe980f; color:#000; background:#fff; padding:8px; border-radius:4px;">
+                            <button><span class="fas fa-paper-plane"></span></button>
+                        </form>
+
+                        <div class="main-social-footer-29 mt-4">
+                            <a href="https://www.facebook.com/rich.nguyen.2904" class="facebook"><span class="fab fa-facebook-f"></span></a>
+                            <a href="#" class="twitter"><span class="fab fa-twitter"></span></a>
+                            <a href="#" class="instagram"><span class="fab fa-instagram"></span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bottom-copies text-center mt-5 pt-4 border-top">
+                    <p style="color:#000;">© 2025 <strong>Nguyễn Phú Shop</strong>. Thiết kế bởi <a href="https://www.facebook.com/rich.nguyen.2904" target="_blank" style="color:#000;">Nguyễn Phú</a>.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 🔝 Nút lên đầu -->
+    <button onclick="topFunction()" id="movetop" title="Go to top">
+        <span class="fa fa-angle-up"></span>
+    </button>
+
+    <!-- 🧩 Script chung -->
+    <script src="~/assets/js/jquery-3.3.1.min.js"></script>
+    <script src="~/assets/js/theme-change.js"></script>
+
+    <script>
+        // Cuộn hiện navbar
+        $(window).on("scroll", function () {
+            if ($(window).scrollTop() >= 80) $("#site-header").addClass("nav-fixed");
+            else $("#site-header").removeClass("nav-fixed");
+        });
+
+        $(".navbar-toggler").on("click", function () {
+            $("header").toggleClass("active");
+            $("body").toggleClass("noscroll");
+        });
+
+        // Nút về đầu trang
+        window.onscroll = function () {
+            document.getElementById("movetop").style.display =
+                (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) ? "block" : "none";
+        };
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+    </script>
+    <!-- JQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
 
 </body>
 </html>
