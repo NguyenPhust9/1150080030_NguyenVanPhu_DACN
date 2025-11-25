@@ -1,0 +1,33 @@
+﻿@model Cosmetics.Models.PredictionResult
+@{
+    ViewData["Title"] = "Kết quả dự đoán";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5 pt-5" style="max-width: 650px;">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+
+        <h3 class="text-center mb-4 fw-bold text-primary">
+            Kết quả phân loại hình ảnh
+        </h3>
+
+        <div class="p-3 bg-light rounded-3">
+            <p class="fs-5 mb-2">
+                <strong>Loại sản phẩm:</strong>
+                <span class="text-success">@Model.ClassName</span>
+            </p>
+
+            <p class="fs-5 mb-0">
+                <strong>Độ chính xác:</strong>
+                <span class="text-info fw-bold">@Model.Confidence.ToString("P2")</span>
+            </p>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="/Predict" class="btn btn-outline-primary px-4 py-2 rounded-pill fw-semibold">
+                 Quay lại trang dự đoán
+            </a>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Cosmetics.Models.DeliveryTracking>
+@{
+    Layout = "_Layout";
+    var order = ViewBag.Order as Cosmetics.Models.OrderModel;
+}
+
+<div class="container mt-5 pt-4">
+    <h3 class="mb-4">Hành trình giao hàng: @order.OrderCode</h3>
+    <div id="map" style="height: 500px; width: 100%; border-radius:8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);"></div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/leaflet.fullscreen.css" />
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/Leaflet.fullscreen.min.js"></script>
+
+    <script>
+        // Tạo bản đồ với zoomControl ở góc trên phải và fullscreen
+        var map = L.map('map', {
+            zoomControl: true,
+            fullscreenControl: true,
+            fullscreenControlOptions: {
+                position: 'topright'
+            }
+        }).setView([10.7769, 106.7009], 13);
+
+        // Tile layer OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        // Dữ liệu tracking
+        var trackings = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model));
+
+        if(trackings.length > 0){
+            var bounds = [];
+            trackings.forEach(t => {
+                if(t.Latitude && t.Longitude){
+                    L.marker([t.Latitude, t.Longitude])
+                        .addTo(map)
+                        .bindPopup(`Shipper: ${t.ShipperId}<br>Time: ${new Date(t.TimeStamp).toLocaleString()}`);
+
+                    bounds.push([t.Latitude, t.Longitude]);
+                }
+            });
+
+            if(bounds.length > 0){
+                map.fitBounds(bounds, { padding: [50, 50] });
+            }
+        }
+    </script>
+}
