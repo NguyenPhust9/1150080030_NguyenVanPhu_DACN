@@ -39,10 +39,15 @@ namespace Cosmetics.Areas.Admin.Controllers
         {
             if (ModelState.IsValid)
             {
-                coupon.DateStart = DateTime.UtcNow;  // FIX
+                // Thiết lập ngày bắt đầu và ngày hết hạn
+                coupon.DateStart = DateTime.UtcNow;
                 coupon.DateExpired = coupon.DateExpired == default
-                    ? DateTime.UtcNow.AddDays(7)     // FIX (tùy bạn)
+                    ? DateTime.UtcNow.AddDays(7)
                     : DateTime.SpecifyKind(coupon.DateExpired, DateTimeKind.Utc);
+
+                // Nếu bạn muốn đảm bảo DiscountAmount và DiscountPercent không null hoặc <0
+                coupon.DiscountAmount = coupon.DiscountAmount < 0 ? 0 : coupon.DiscountAmount;
+                coupon.DiscountPercent = coupon.DiscountPercent < 0 ? 0 : coupon.DiscountPercent;
 
                 _dataContext.Add(coupon);
                 await _dataContext.SaveChangesAsync();
@@ -66,6 +71,7 @@ namespace Cosmetics.Areas.Admin.Controllers
                 return BadRequest(errorMessage);
             }
         }
+
 
     }
 }

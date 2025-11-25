@@ -1,30 +1,35 @@
 ﻿@using Cosmetics.Models
-@model IEnumerable<OrderDetails>
+@using Cosmetics.Models.ViewModels
+@model OrderDetailViewModel
 
 @{
     ViewData["Title"] = "Chi tiết đơn hàng";
     decimal total = 0;
-    var orderCode = Model.FirstOrDefault()?.OrderCode;
-    var status = ViewBag.Status != null ? (int)ViewBag.Status : 1;
-    var shippingCost = ViewBag.ShippingCost != null ? (decimal)ViewBag.ShippingCost : 0;
+    var orderCode = Model.OrderCode;
+    var status = Model.Status;
+    var shippingCost = Model.ShippingCost;
 }
 
 <h3>Chi tiết đơn hàng - @orderCode</h3>
 
-<div class="mb-3 d-flex justify-content-between align-items-center">
+<div class="mb-3 d-flex justify-content-between align-items-start">
     <!-- Trạng thái đơn hàng -->
     <div>
         <label for="order-status" class="form-label fw-bold">Trạng thái đơn hàng:</label>
-        <select id="order-status" class="form-select w-auto d-inline-block" data-order="@orderCode">
-            <option value="1" selected="@(status == 1 ? "selected" : null)">Đơn hàng mới</option>
-            <option value="2" selected="@(status == 2 ? "selected" : null)">Đã xử lý</option>
-            <option value="0" selected="@(status == 0 ? "selected" : null)">Đã hủy</option>
-
-        </select>
+        <select id="order-status" class="form-select w-auto d-inline-block" data-order="@orderCode"> <option value="1" selected="@(status == 1 ? "selected" : null)">Chờ xác nhận</option> <option value="2" selected="@(status == 2 ? "selected" : null)">Chờ lấy hàng</option> <option value="0" selected="@(status == 0 ? "selected" : null)">Tất cả trạng thái</option> <option value="3" selected="@(status == 3 ? "selected" : null)">Chờ giao hàng</option> <option value="4" selected="@(status == 4 ? "selected" : null)">Đã giao</option> <option value="5" selected="@(status == 5 ? "selected" : null)">Trả hàng</option> <option value="6" selected="@(status == 6 ? "selected" : null)">Đã hủy</option> <option value="7" selected="@(status == 7 ? "selected" : null)">Đang giao</option> </select>
     </div>
 
-    <!-- Nút in đơn hàng -->
-    
+    <!-- Thông tin người nhận -->
+    <div class="card mb-3 p-3">
+        <h5>Thông tin người nhận</h5>
+        <p><strong>Tên:</strong> @Model.ReceiverName</p>
+        <p><strong>Điện thoại:</strong> @Model.ReceiverPhone</p>
+        <p><strong>Địa chỉ:</strong> @Model.Address, @Model.Ward, @Model.District, @Model.Province</p>
+        <p><strong>Ghi chú:</strong> @Model.Note</p>
+    </div>
+</div>
+
+<!-- Bảng chi tiết sản phẩm -->
 <div class="table-responsive mb-3">
     <table class="table table-bordered table-hover text-center" id="order-detail-table">
         <thead class="table-primary">
@@ -37,7 +42,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach (var item in Model)
+            @foreach (var item in Model.Items)
             {
                 var subtotal = item.Price * item.Quantity;
                 total += subtotal;
@@ -53,6 +58,7 @@
     </table>
 </div>
 
+<!-- Tổng tiền -->
 <div class="card p-3 mb-4">
     <div class="row">
         <div class="col-md-4">
@@ -78,7 +84,6 @@
 
     <script>
         $(document).ready(function() {
-
             // DataTable chỉ để in (không hiện nút mặc định)
             var table = $('#order-detail-table').DataTable({
                 paging: false,
@@ -96,13 +101,13 @@
                 ]
             });
 
-            // Nút in riêng trigger DataTable print
+            // Nút in trigger DataTable print
             $('#print-order').click(function(){
                 table.button(0).trigger();
             });
 
             // AJAX update trạng thái đơn hàng
-                      $('#order-status').change(function() {
+            $('#order-status').change(function() {
                 var status = parseInt($(this).val());
                 var orderCode = $(this).data('order');
 
@@ -111,14 +116,13 @@
                     return;
                 }
 
-                // Lấy token từ input
                 var token = $('#__RequestVerificationToken').val();
 
                 $.ajax({
                     url: '@Url.Action("UpdateOrder", "Order", new { area = "Admin" })',
                     type: 'POST',
                     data: {
-                        __RequestVerificationToken: token, // token bắt buộc
+                        __RequestVerificationToken: token,
                         ordercode: orderCode,
                         status: status
                     },
@@ -126,8 +130,7 @@
                     success: function(res) {
                         if (res && res.success) {
                             alert(res.message);
-                                        localStorage.setItem("orderUpdated", orderCode); // báo Index cập nhật
-
+                            localStorage.setItem("orderUpdated", orderCode);
                         } else {
                             alert('Cập nhật thất bại: ' + (res ? res.message : 'Không xác định'));
                         }
@@ -137,8 +140,6 @@
                     }
                 });
             });
-
-
         });
     </script>
 }

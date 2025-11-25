@@ -159,7 +159,7 @@
                             <i class="fa fa-cart-plus"></i> Thêm vào giỏ
                         </button>
 
-                        <button formaction="/Checkout/Checkout" formmethod="post" class="btn-buy-now">
+                        <button formaction="/Checkout" formmethod="post" class="btn-buy-now">
                             <i class="fa fa-bolt"></i> Mua ngay
                         </button>
                     }
@@ -190,11 +190,81 @@
             <div id="reviews" class="tab-pane fade">
                 <h5>Viết đánh giá</h5>
                 <form asp-action="CommentProduct" asp-controller="Product" method="post">
-                    <input asp-for="Rating.ProductId" type="hidden" value="@Model.ProductDetails.Id" />
-                    <div class="mb-3"><label>Tên</label><input asp-for="Rating.Name" class="form-control" /></div>
-                    <div class="mb-3"><label>Bình luận</label><textarea asp-for="Rating.Comment" class="form-control"></textarea></div>
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="Rating.ProductId" value="@Model.ProductDetails.Id" />
+
+                    <div class="mb-3">
+                        <label>Tên</label>
+                        <input asp-for="Rating.Name" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Email</label>
+                        <input asp-for="Rating.Email" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label>Giới tính</label>
+                        <select asp-for="Rating.Gender" class="form-control">
+                            <option value="Male">Nam</option>
+                            <option value="Female">Nữ</option>
+                            <option value="Other">Khác</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Bình luận</label>
+                        <textarea asp-for="Rating.Comment" class="form-control"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Số sao</label>
+                        <select asp-for="Rating.Star" class="form-control">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+
                     <button class="btn btn-danger">Gửi đánh giá</button>
                 </form>
+                <hr />
+
+                <h5>Đánh giá của khách hàng (@Model.ProductDetails.Ratings.Count)</h5>
+
+                @if (Model.ProductDetails.Ratings.Any())
+                {
+                    <div class="list-group">
+                        @foreach (var r in Model.ProductDetails.Ratings.OrderByDescending(x => x.Id))
+                        {
+                            <div class="list-group-item mb-2 d-flex">
+                                <!-- Avatar tự động theo email -->
+                                <img src="@GetAvatarByGender(r.Gender)" class="rounded-circle me-3" style="width:48px;height:48px;" />
+
+                                <div>
+                                    <div class="d-flex justify-content-between">
+                                        <strong>@r.Name</strong>
+                                        <span>
+                                            @for (int i = 0; i < r.Star; i++)
+                                            {
+                                                <i class="fa fa-star text-warning"></i>
+                                            }
+                                        </span>
+                                    </div>
+                                    <div class="small text-muted">@r.Email</div>
+                                    <p class="mt-1 mb-0">@r.Comment</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">Chưa có đánh giá nào.</p>
+                }
+
             </div>
         </div>
     </div>
@@ -272,4 +342,18 @@
             });
         });
     </script>
+@functions {
+    public string GetAvatarByGender(Gender gender)
+    {
+        return gender switch
+        {
+            Gender.Male => "/images/avatar-male.png",
+            Gender.Female => "/images/avatar-female.png",
+            _ => "/images/avatar-other.png"
+        };
+    }
+}
+
+
+
 }

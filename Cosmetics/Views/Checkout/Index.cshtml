@@ -1,6 +1,491 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@using Cosmetics.Models
+@using Cosmetics.Models.ViewModels
+@using Cosmetics.Repository
+@using System.Security.Claims
+
+@inject DataContext _context
+@model CartItemViewModel
+
 @{
-   <h4>checkout</h4>
+    ViewData["Title"] = "Thanh toán";
+    Layout = null;
 }
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - NguyenPhuShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="..." crossorigin="anonymous" />
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* LEFT: Form thông tin khách hàng */
+        .checkout-left {
+            flex: 2;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+            .checkout-left h2 {
+                color: #e91e63;
+                margin-bottom: 20px;
+            }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+            .form-group label {
+                display: block;
+                font-weight: 600;
+                margin-bottom: 5px;
+            }
+
+            .form-group input, .form-group select {
+                width: 100%;
+                padding: 8px;
+                border-radius: 5px;
+                border: 1px solid #ddd;
+            }
+
+        /* RIGHT: Tóm tắt đơn hàng */
+        .checkout-right {
+            flex: 1;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+            .checkout-right h3 {
+                color: #e91e63;
+                margin-bottom: 15px;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            table th, table td {
+                padding: 10px;
+                text-align: center;
+                border-bottom: 1px solid #eee;
+            }
+
+            table thead {
+                background: #fafafa;
+            }
+
+            table img {
+                border-radius: 5px;
+            }
+
+        .quantity-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 5px 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn-default {
+            background: #f0f0f0;
+        }
+
+        .btn-danger {
+            background: #e91e63;
+            color: #fff;
+        }
+
+        .grand-total {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            text-align: right;
+        }
+
+        .btn-primary {
+            background: #ff5722;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+            .btn-primary.disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+
+        .payment-btn {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #f0f0f0;
+            cursor: pointer;
+        }
+
+            .payment-btn.active {
+                background: #ff5722;
+                color: #fff;
+                border-color: #ff5722;
+            }
+
+       
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- LEFT: Thông tin khách hàng -->
+        <div class="checkout-left">
+            <h2>Thông tin giao hàng</h2>
+            <div class="form-group">
+                <label>Người nhận</label>
+                <input type="text" id="receiverName" class="form-control" placeholder="Tên người nhận" />
+            </div>
+            <div class="form-group">
+                <label>Số điện thoại</label>
+                <input type="text" id="receiverPhone" class="form-control" placeholder="Số điện thoại người nhận" />
+            </div>
+            <div class="form-group">
+                <label>Địa chỉ cụ thể</label>
+                <input type="text" id="address" class="form-control" placeholder="Số nhà, tên đường..." />
+            </div>
+
+            <div class="form-group">
+                <label>Tỉnh / Thành phố</label>
+                <select id="tinh"><option value="0">Chọn tỉnh</option></select>
+            </div>
+            <div class="form-group">
+                <label>Quận / Huyện</label>
+                <select id="quan"><option value="0">Chọn quận</option></select>
+            </div>
+            <div class="form-group">
+                <label>Phường / Xã</label>
+                <select id="phuong"><option value="0">Chọn phường</option></select>
+            </div>
+            <div class="form-group">
+                <label>Ghi chú đơn hàng</label>
+                <input type="text" id="note" placeholder="Ví dụ: Giao giờ hành chính" />
+            </div>
+            <button type="button" class="btn-primary btn-add-shipping">Tính phí ship</button>
+            <span id="ship-warning" class="text-danger" style="display:none;">Yêu cầu tính phí vận chuyển trước khi đặt hàng</span>
+        </div>
+
+        <!-- RIGHT: Đơn hàng -->
+        <div class="checkout-right">
+            <h3>Đơn hàng của bạn</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ảnh</th>
+                        <th>Sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Tổng</th>
+                        <th>Xóa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.CartItems.Any())
+                    {
+                        foreach (var item in Model.CartItems)
+                        {
+                            var maxQty = _context.Products.FirstOrDefault(p => p.Id == item.ProductId)?.Quantity ?? 0;
+                            <tr data-id="@item.ProductId" data-max="@maxQty">
+                                <td><img src="~/media/products/@item.Image" width="70" height="100" /></td>
+                                <td>@item.ProductName</td>
+                                <td class="price">@item.Price.ToString("N0")</td>
+                                <td>
+                                    <div class="quantity-wrapper">
+                                        <button class="btn btn-default btn-decrease" data-id="@item.ProductId">-</button>
+                                        <input type="number" min="1" max="@maxQty" value="@item.Quantity" class="quantity-input" data-id="@item.ProductId" />
+                                        <button class="btn btn-default btn-increase" data-id="@item.ProductId">+</button>
+                                    </div>
+                                </td>
+                                <td class="total">@((item.Price * item.Quantity).ToString("N0"))</td>
+                                <td>
+                                    <a class="btn btn-danger" asp-controller="Cart" asp-action="Remove" asp-route-id="@item.ProductId">
+                                        <i class="fa fa-times"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6">Giỏ hàng trống <a asp-controller="Home" asp-action="Index">Tiếp tục mua sắm</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (Model.CartItems.Any())
+            {
+                <div class="grand-total">
+                    Tổng tiền: <span id="grand-total">@Model.GrandTotal.ToString("N0")</span> VNĐ
+                </div>
+                <form>
+                    Mã giảm giá: <input type="text" class="form-control coupon-value" />
+                    <span class="text text-success">@Model.CouponCode</span>
+                    <input type="button" value="Áp mã" class="btn btn-sm btn-primary btn-apply-coupon" />
+                </form>
+
+                @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    <!-- Chọn phương thức thanh toán -->
+                    <div class="form-group">
+                        <label>Chọn phương thức thanh toán:</label><br />
+                        <div class="payment-methods" style="display:flex; gap:10px; margin-top:10px;">
+                            <button type="button" class="btn btn-default payment-btn active" data-method="COD">
+                                COD - Thanh toán khi nhận hàng
+                            </button>
+                            <button type="button" class="btn btn-default payment-btn" data-method="MOMO">
+                                Momo - Ví điện tử
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btnCheckout" class="btn-primary disabled">Đặt hàng</button>
+                }
+            }
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/lib/sweetalert2/sweetalert2.all.min.js"></script>
+    <script>
+        $(function () {
+
+            function updateTotal() {
+                let productTotal = 0;
+                $("tbody tr[data-id]").each(function () {
+                    const qty = parseInt($(this).find(".quantity-input").val());
+                    const price = parseInt($(this).find(".price").text().replace(/\./g, ""));
+                    const rowTotal = qty * price;
+                    $(this).find(".total").text(rowTotal.toLocaleString('vi-VN'));
+                    productTotal += rowTotal;
+                });
+
+                let shippingPrice = parseInt($("#grand-total").data("shipping") || 0);
+                let discount = parseInt($("#grand-total").data("discount") || 0);
+
+                let newTotal = productTotal + shippingPrice - discount;
+                $("#grand-total").text(newTotal.toLocaleString('vi-VN'));
+            }
+
+            function sendUpdate(id, qty) {
+                $.post("@Url.Action("UpdateQuantity", "Cart")", { id: id, quantity: qty });
+                updateTotal();
+            }
+
+            $(".btn-increase, .btn-decrease").click(function () {
+                const id = $(this).data("id");
+                const input = $(".quantity-input[data-id='" + id + "']");
+                let qty = parseInt(input.val());
+                qty += $(this).hasClass('btn-increase') ? 1 : -1;
+                const max = parseInt(input.attr("max"));
+                if (qty < 1) qty = 1;
+                if (qty > max) qty = max;
+                input.val(qty);
+                sendUpdate(id, qty);
+            });
+
+            $(".quantity-input").change(function () {
+                let qty = parseInt($(this).val());
+                const max = parseInt($(this).attr("max"));
+                if (qty < 1) qty = 1;
+                if (qty > max) qty = max;
+                $(this).val(qty);
+                sendUpdate($(this).data('id'), qty);
+            });
+
+            // Mã giảm giá
+            $(".btn-apply-coupon").click(function () {
+                var coupon_value = $(".coupon-value").val();
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("GetCoupon", "Checkout")',
+                    data: { coupon_value: coupon_value },
+                    success: function (result) {
+                        if (result.success) {
+                            Swal.fire(result.message);
+                            $(".text-success").text(result.couponTitle);
+                            $("#grand-total").data("discount", result.discount);
+                            updateTotal();
+                        } else {
+                            Swal.fire(result.message);
+                        }
+                    },
+                    error: function () {
+                        Swal.fire("Lỗi khi áp dụng mã giảm giá!");
+                    }
+                });
+            });
+
+            // LOAD TỈNH - QUẬN - PHƯỜNG
+            $.getJSON("https://esgoo.net/api-tinhthanh/1/0.htm", function (res) {
+                if (res.error === 0) {
+                    $.each(res.data, function (_, item) { $("#tinh").append(`<option value="${item.id}">${item.full_name}</option>`); });
+                }
+            });
+
+            $("#tinh").change(function () {
+                const id = $(this).val();
+                $("#quan").html('<option value="0">Chọn quận</option>');
+                $("#phuong").html('<option value="0">Chọn phường</option>');
+                $.getJSON(`https://esgoo.net/api-tinhthanh/2/${id}.htm`, function (res) {
+                    if (res.error === 0) { $.each(res.data, function (_, item) { $("#quan").append(`<option value="${item.id}">${item.full_name}</option>`); }); }
+                });
+            });
+
+            $("#quan").change(function () {
+                const id = $(this).val();
+                $("#phuong").html('<option value="0">Chọn phường</option>');
+                $.getJSON(`https://esgoo.net/api-tinhthanh/3/${id}.htm`, function (res) {
+                    if (res.error === 0) { $.each(res.data, function (_, item) { $("#phuong").append(`<option value="${item.id}">${item.full_name}</option>`); }); }
+                });
+            });
+
+            // Tính phí ship
+            $(".btn-add-shipping").click(function () {
+                const tinh = $("#tinh").val();
+                const quan = $("#quan").val();
+                const phuong = $("#phuong").val();
+                if (tinh === "0" || quan === "0" || phuong === "0") { Swal.fire("Vui lòng chọn đầy đủ Tỉnh, Quận và Phường"); return; }
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("GetShipping", "Cart")',
+                    data: { tinh, quan, phuong },
+                    success: function (result) {
+                        Swal.fire("Phí ship: " + result.shippingPrice.toLocaleString("vi-VN") + " VNĐ");
+                        $(".cart_total_price").text(result.shippingPrice.toLocaleString("vi-VN"));
+                        $("#grand-total").data("shipping", result.shippingPrice);
+
+                        if (result.shippingPrice < 0) {
+                            $("#btnCheckout").addClass("disabled").css("pointer-events", "none");
+                            $("#ship-warning").show();
+                        } else {
+                            $("#btnCheckout").removeClass("disabled").css("pointer-events", "auto");
+                            $("#ship-warning").hide();
+                        }
+
+                        updateTotal();
+                    },
+                    error: function () { Swal.fire("Đã xảy ra lỗi khi tính phí ship"); }
+                });
+            });
+
+            // Chọn phương thức thanh toán bằng nút
+            let selectedPayment = "COD"; // mặc định
+
+            $(".payment-btn").click(function() {
+                $(".payment-btn").removeClass("active");
+                $(this).addClass("active");
+                selectedPayment = $(this).data("method");
+                $("#btnCheckout").removeClass("disabled").css("pointer-events", "auto");
+            });
+
+            // Xử lý nút Đặt hàng
+            $("#btnCheckout").click(function () {
+                if ($(this).hasClass("disabled")) return;
+
+
+                            if (selectedPayment === "MOMO") {
+            const totalAmount = parseFloat($("#grand-total").text().replace(/\./g,'')) || 0;
+
+            const cartItems = [];
+            let orderItemsText = "";
+            $("tbody tr[data-id]").each(function () {
+                const id = $(this).data("id");
+                const name = $(this).find("td:eq(1)").text();
+                const qty = parseInt($(this).find(".quantity-input").val());
+                const price = parseFloat($(this).find(".price").text().replace(/\./g,''));
+                cartItems.push({ ProductId: id, ProductName: name, Quantity: qty, Price: price });
+                orderItemsText += `${name} x${qty}, `;
+            });
+
+            const orderInfo = `Đơn hàng #${Date.now()} - ${orderItemsText} Tổng: ${totalAmount.toLocaleString()} VNĐ`;
+
+            const form = $('<form>', { method: 'POST', action: '@Url.Action("ConfirmCheckout", "Checkout")' });
+
+            form.append($('<input>', { type: 'hidden', name: 'UserName', value: '@User.FindFirst(ClaimTypes.Email)?.Value' }));
+            form.append($('<input>', { type: 'hidden', name: 'OrderInfo', value: orderInfo }));
+            form.append($('<input>', { type: 'hidden', name: 'FullName', value: $("#receiverName").val() || "Khách hàng" }));
+            form.append($('<input>', { type: 'hidden', name: 'Amount', value: totalAmount.toFixed(0) }));
+            form.append($('<input>', { type: 'hidden', name: 'ReceiverName', value: $("#receiverName").val() }));
+            form.append($('<input>', { type: 'hidden', name: 'ReceiverPhone', value: $("#receiverPhone").val() }));
+            form.append($('<input>', { type: 'hidden', name: 'Address', value: $("#address").val() }));
+            form.append($('<input>', { type: 'hidden', name: 'Ward', value: $("#phuong option:selected").text() }));
+            form.append($('<input>', { type: 'hidden', name: 'District', value: $("#quan option:selected").text() }));
+            form.append($('<input>', { type: 'hidden', name: 'Province', value: $("#tinh option:selected").text() }));
+            form.append($('<input>', { type: 'hidden', name: 'Note', value: $("#note").val() || "-" }));
+            form.append($('<input>', { type: 'hidden', name: 'CartJson', value: JSON.stringify(cartItems) }));
+
+            $('body').append(form);
+            form.submit();
+        }
+        else {
+            const form = $('<form>', {
+                method: 'POST',
+                action: '@Url.Action("Checkout", "Checkout")'
+            });
+                    form.append($('<input>', { type: 'hidden', name: 'ShippingCost', value: $("#grand-total").data("shipping") || 0 }));
+        form.append($('<input>', { type: 'hidden', name: 'CouponCode', value: $(".text-success").text() || "" }));
+        form.append($('<input>', { type: 'hidden', name: 'Amount', value: parseInt($("#grand-total").text().replace(/\./g,'')) || 0 }));
+
+            form.append($('<input>', { type: 'hidden', name: 'ReceiverName', value: $("#receiverName").val() }));
+            form.append($('<input>', { type: 'hidden', name: 'ReceiverPhone', value: $("#receiverPhone").val() }));
+            form.append($('<input>', { type: 'hidden', name: 'Address', value: $("#address").val() }));
+            form.append($('<input>', { type: 'hidden', name: 'Province', value: $("#tinh option:selected").text() }));
+            form.append($('<input>', { type: 'hidden', name: 'District', value: $("#quan option:selected").text() }));
+            form.append($('<input>', { type: 'hidden', name: 'Ward', value: $("#phuong option:selected").text() }));
+            form.append($('<input>', { type: 'hidden', name: 'Note', value: $("#note").val() }));
+            form.append($('<input>', { type: 'hidden', name: 'PaymentMethod', value: "COD" }));
+
+            $('body').append(form);
+            form.submit();
+        }
+
+            });
+
+        });
+    </script>
+</body>
+</html>

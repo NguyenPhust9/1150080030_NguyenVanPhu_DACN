@@ -138,7 +138,7 @@ namespace Cosmetics.Controllers
                     .ToList();
 
                 TempData["error"] = string.Join("; ", errors.Select(e => $"{e.Field}: {e.Error}"));
-                return RedirectToAction("Detail", new { id = rating.ProductId });
+                return RedirectToAction("Details", new { id = rating.ProductId });
             }
 
             try
@@ -152,7 +152,7 @@ namespace Cosmetics.Controllers
                 TempData["error"] = $"Lỗi khi lưu đánh giá: {ex.Message}";
             }
 
-            return RedirectToAction("Detail", new { id = rating.ProductId });
+            return RedirectToAction("Details", new { id = rating.ProductId });
         }
 
     }

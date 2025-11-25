@@ -130,6 +130,10 @@ app.UseSwaggerUI(c =>
 });
 
 // ================== ROUTES ==================
+app.MapControllerRoute(
+    name: "predict",
+    pattern: "Predict/{action=Index}/{id?}",
+    defaults: new { controller = "Predict", action = "Index" });
 // Areas
 app.MapControllerRoute(
     name: "areas",

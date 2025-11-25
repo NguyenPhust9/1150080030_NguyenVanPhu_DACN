@@ -4,6 +4,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Cosmetics.Models
 {
+    public enum Gender
+    {
+        Male,
+        Female,
+        Other
+    }
+
     public class RatingModel
     {
         [Key]
@@ -28,5 +35,7 @@ namespace Cosmetics.Models
 
         [Range(1, 5, ErrorMessage = "Số sao phải từ 1 đến 5")]
         public int Star { get; set; }
+            public Gender Gender { get; set; } = Gender.Other;
+
     }
 }

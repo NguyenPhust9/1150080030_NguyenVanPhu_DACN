@@ -429,6 +429,16 @@
         "Name": "Status",
         "Type": "System.Int32",
         "IsRequired": false
+      },
+      {
+        "Name": "DiscountAmount",
+        "Type": "System.Nullable\u00601[[System.Decimal, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "DiscountPercent",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": []
@@ -902,6 +912,32 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Cosmetics.Controllers.PredictController",
+    "Method": "Index",
+    "RelativePath": "Predict",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cosmetics.Controllers.PredictController",
+    "Method": "PostPredict",
+    "RelativePath": "Predict",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Cosmetics.Controllers.QueryController",
     "Method": "Post",
     "RelativePath": "query",
@@ -913,6 +949,64 @@
         "Name": "request",
         "Type": "Cosmetics.Models.QueryRequest",
         "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cosmetics.Controllers.ShipperController",
+    "Method": "Index",
+    "RelativePath": "shipper",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cosmetics.Controllers.ShipperController",
+    "Method": "MarkDelivered",
+    "RelativePath": "shipper/MarkDelivered",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cosmetics.Controllers.ShipperController",
+    "Method": "MarkInDelivery",
+    "RelativePath": "shipper/MarkInDelivery",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cosmetics.Controllers.ShipperController",
+    "Method": "TrackOrder",
+    "RelativePath": "shipper/TrackOrder",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "orderCode",
+        "Type": "System.String",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": []

@@ -255,7 +255,7 @@ namespace Cosmetics.Controllers
 
             if (validCoupon == null)
             {
-                return Ok(new { success = false, message = "Coupon không tồn tại hoặc đã hết lượt sử dụng." });
+                return Ok(new { success = false, message = "Mã giảm giá không tồn tại hoặc đã hết lượt sử dụng." });
             }
 
             // 2. Tạo tiêu đề coupon

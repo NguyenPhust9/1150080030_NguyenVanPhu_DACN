@@ -6,11 +6,18 @@
     var statusOptions = new Dictionary<int, string>
     {
         { 0, "Tất cả trạng thái" },
-        { 1, "Đơn hàng mới" },
-        { 2, "Đã xử lý" },
-        { 3, "Đã hủy" }
+        { 1, "Chờ xác nhận" },
+        { 2, "Chờ lấy hàng" },
+        { 3, "Chờ giao hàng" },
+        { 4, "Đã giao" },
+        { 5, "Trả hàng" },
+        { 6, "Đã hủy" },
+        { 7, "Đang giao" }
+
     };
 }
+
+
 
 <div class="container mt-5">
     <h2 class="mb-4">@ViewData["Title"]</h2>
@@ -72,36 +79,40 @@
                         <tr>
                             <td>@stt</td>
                             <td>@item.OrderCode</td>
-                            <td>@item.ShippingCost.ToString("C")</td>
+<td>@(item.ShippingCost.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) + "đ")</td>
                             <td>@(string.IsNullOrEmpty(item.CouponCode) ? "-" : item.CouponCode)</td>
                             <td>@item.UserName</td>
                             <td>@item.CreatedDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
-                            <td>
-                                @switch(item.Status)
-                                {
-                                    case 1: <span class="badge bg-success">Chờ xác nhận</span>; break;
-                                    case 2: <span class="badge bg-primary">Chờ lấy hàng</span>; break;
-                                    case 3: <span class="badge bg-danger">Chờ giao hàng</span>; break;
-                                    case 4: <span class="badge bg-danger">Đã giao</span>; break;
-                                    case 5: <span class="badge bg-danger">Trả hàng</span>; break;
-                                    case 0: <span class="badge bg-danger">Đã hủy</span>; break;
-                                    default: <span class="badge bg-secondary">-</span>; break;
-                                }
-                            </td>
-                            <td>
-                                @if (string.IsNullOrEmpty(item.PaymentMethod) || item.PaymentMethod == "COD")
-                                {
-                                    <span class="badge bg-info text-dark">COD</span>
-                                }
-                                else
-                                {
-                                    <span class="badge bg-warning text-dark">MOMO</span>
-                                    <a asp-action="PaymentMomoInfo" asp-controller="Order" 
-                                       asp-route-orderId="@item.PaymentMethod" class="ms-1 text-decoration-none">
-                                        Xem chi tiết
-                                    </a>
-                                }
-                            </td>
+                           <td>
+    @switch(item.Status)
+    {
+        case 1: <span class="badge" style="background-color:#ffc107 !important; color:#000 !important;">Chờ xác nhận</span>; break;
+        case 2: <span class="badge" style="background-color:#17a2b8 !important; color:#000 !important;">Chờ lấy hàng</span>; break;
+        case 3: <span class="badge" style="background-color:#007bff !important; color:#fff !important;">Chờ giao hàng</span>; break;
+        case 4: <span class="badge" style="background-color:#28a745 !important; color:#fff !important;">Đã giao</span>; break;
+        case 5: <span class="badge" style="background-color:#6c757d !important; color:#fff !important;">Trả hàng</span>; break;
+        case 6: <span class="badge" style="background-color:#dc3545 !important; color:#fff !important;">Đã hủy</span>; break;
+        default: <span class="badge" style="background-color:#f8f9fa !important; color:#000 !important;">-</span>; break;
+                    case 7: <span class="badge bg-warning text-dark">Đang giao</span>; break;
+
+    }
+</td>
+
+                          <td>
+    @if (string.IsNullOrEmpty(item.PaymentMethod) || item.PaymentMethod == "COD")
+    {
+        <span class="badge" style="background-color:#28a745 !important; color:#fff !important;">COD</span>
+    }
+    else
+    {
+        <span class="badge" style="background-color:#A50064 !important; color:#fff !important;">MOMO</span>
+        <a asp-action="PaymentMomoInfo" asp-controller="Order" 
+           asp-route-orderId="@item.PaymentMethod" class="ms-1 text-decoration-none">
+            Xem chi tiết
+        </a>
+    }
+</td>
+
                             <td>
                                 <a asp-area="Admin" asp-action="ViewOrder" asp-controller="Order"
                                    asp-route-ordercode="@item.OrderCode" class="btn btn-sm btn-outline-primary mb-1 w-100">

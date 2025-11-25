@@ -57,6 +57,9 @@ wwwroot\css\responsive.css
 wwwroot\favicon.ico
 wwwroot\images\1.jpg
 wwwroot\images\2.jpg
+wwwroot\images\avatar-female.png
+wwwroot\images\avatar-male.png
+wwwroot\images\avatar-other.png
 wwwroot\images\black.jpeg
 wwwroot\images\cetaphil.jpg
 wwwroot\images\cn1.jpg
@@ -76,6 +79,7 @@ wwwroot\images\kemduongb5.jpg
 wwwroot\images\mahong.jpg
 wwwroot\images\maybeline.jpg
 wwwroot\images\maybelinemas.jpg
+wwwroot\images\momo.png
 wwwroot\images\mypham.jpg
 wwwroot\images\mypham1.jpg
 wwwroot\images\nivea.jpg
@@ -268,6 +272,7 @@ wwwroot\media\products\f3da22a5-bd93-40a4-be1e-164c672f8057_tonerlaroch.jpg
 wwwroot\media\products\f4da34d3-62f3-476c-acf8-917a19fe4479_simple.jpg
 wwwroot\media\products\f5bb9b17-33f6-4869-bdd6-28f7cf172686_1000032848.jpg
 wwwroot\uploaded\excels\DoanhThu_T9.xlsx
+wwwroot\uploaded\excels\mauthemsp.xlsx
 wwwroot\uploaded\excels\Test.xlsx
 wwwroot\uploaded\excels\testimport4.xlsx
 wwwroot\uploaded\excels\testimport5.xlsx

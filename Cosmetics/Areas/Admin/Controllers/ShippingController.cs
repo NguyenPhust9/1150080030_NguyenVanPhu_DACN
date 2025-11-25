@@ -7,7 +7,6 @@ using Microsoft.EntityFrameworkCore;
 namespace Cosmetics.Areas.Admin.Controllers
 {
     [ApiExplorerSettings(IgnoreApi = true)]
-
     [Area("Admin")]
     [Route("Admin/Shipping")]
     [Authorize(Roles = "Admin, Publisher, Author")]
@@ -20,6 +19,7 @@ namespace Cosmetics.Areas.Admin.Controllers
             _dataContext = context;
         }
 
+        // Quản lý phí shipping
         [Route("Index")]
         public async Task<IActionResult> Index()
         {
@@ -30,12 +30,7 @@ namespace Cosmetics.Areas.Admin.Controllers
 
         [HttpPost]
         [Route("StoreShipping")]
-        public async Task<IActionResult> StoreShipping(
-            ShippingModel shippingModel,
-            string phuong,
-            string quan,
-            string tinh,
-            decimal price)
+        public async Task<IActionResult> StoreShipping(ShippingModel shippingModel, string phuong, string quan, string tinh, decimal price)
         {
             shippingModel.City = tinh;
             shippingModel.District = quan;
@@ -44,22 +39,20 @@ namespace Cosmetics.Areas.Admin.Controllers
 
             try
             {
-                var existingShipping = await _dataContext.Shippings
+                var exists = await _dataContext.Shippings
                     .AnyAsync(x => x.City == tinh && x.District == quan && x.Ward == phuong);
 
-                if (existingShipping)
-                {
+                if (exists)
                     return Ok(new { duplicate = true, message = "Dữ liệu trùng lặp." });
-                }
 
                 _dataContext.Shippings.Add(shippingModel);
                 await _dataContext.SaveChangesAsync();
 
                 return Ok(new { success = true, message = "Thêm shipping thành công" });
             }
-            catch (Exception)
+            catch
             {
-                return StatusCode(500, "An error occurred while adding shipping.");
+                return StatusCode(500, "Lỗi khi thêm shipping.");
             }
         }
 
@@ -67,7 +60,6 @@ namespace Cosmetics.Areas.Admin.Controllers
         public async Task<IActionResult> Delete(int id)
         {
             var shipping = await _dataContext.Shippings.FindAsync(id);
-
             if (shipping == null)
             {
                 TempData["error"] = "Không tìm thấy shipping cần xóa.";
@@ -76,9 +68,39 @@ namespace Cosmetics.Areas.Admin.Controllers
 
             _dataContext.Shippings.Remove(shipping);
             await _dataContext.SaveChangesAsync();
-
             TempData["success"] = "Đã xóa thành công";
             return RedirectToAction("Index");
+        }
+
+        // ================== Quản lý hành trình shipper ==================
+
+        // API nhận vị trí từ shipper
+        [HttpPost("UpdateLocation")]
+        public async Task<IActionResult> UpdateLocation([FromBody] DeliveryTracking tracking)
+        {
+            if (tracking == null || string.IsNullOrEmpty(tracking.OrderCode) || string.IsNullOrEmpty(tracking.ShipperId))
+                return BadRequest("Thông tin không hợp lệ.");
+
+            tracking.TimeStamp = DateTime.UtcNow;
+            _dataContext.DeliveryTrackings.Add(tracking);
+            await _dataContext.SaveChangesAsync();
+
+            return Ok(new { success = true });
+        }
+
+        // Trang xem hành trình của đơn hàng
+        [HttpGet("TrackOrder/{orderCode}")]
+        public async Task<IActionResult> TrackOrder(string orderCode)
+        {
+            if (string.IsNullOrEmpty(orderCode))
+                return BadRequest("OrderCode không hợp lệ.");
+
+            var trackings = await _dataContext.DeliveryTrackings
+                .Where(d => d.OrderCode == orderCode)
+                .OrderBy(d => d.TimeStamp)
+                .ToListAsync();
+
+            return View(trackings);
         }
     }
 }

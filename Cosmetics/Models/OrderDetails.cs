@@ -2,6 +2,7 @@
 
 namespace Cosmetics.Models
 {
+    [Table("OrdersDetails")] // Thêm dòng này để mapping đúng bảng
     public class OrderDetails
     {
         public int Id { get; set; }
@@ -10,6 +11,7 @@ namespace Cosmetics.Models
         public int ProductId { get; set; }
         public decimal Price { get; set; }
         public int Quantity { get; set; }
+
         [ForeignKey("ProductId")]
         public ProductModel Product { get; set; }
     }

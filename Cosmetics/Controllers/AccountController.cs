@@ -145,7 +145,7 @@ namespace Cosmetics.Controllers
             try
             {
                 var order = await _dataContext.Orders.Where(o => o.OrderCode == ordercode).FirstAsync();
-                order.Status = 3;
+                order.Status = 6;
                 _dataContext.Update(order);
                 await _dataContext.SaveChangesAsync();
 
@@ -162,7 +162,12 @@ namespace Cosmetics.Controllers
         {
             if (ModelState.IsValid)
             {
-                AppUserModel newUser = new AppUserModel { UserName = user.UserName, Email = user.Email };
+                AppUserModel newUser = new AppUserModel
+                {
+                    UserName = user.UserName,
+                    Email = user.Email
+                };
+
                 IdentityResult result = await _userManage.CreateAsync(newUser, user.Password);
 
                 if (result.Succeeded)
@@ -171,13 +176,27 @@ namespace Cosmetics.Controllers
                     return RedirectToAction("Login", "Account");
                 }
 
+                // GÁN LỖI VÀO ĐÚNG FIELD
                 foreach (IdentityError error in result.Errors)
                 {
-                    ModelState.AddModelError(string.Empty, error.Description);
+                    if (error.Code.Contains("DuplicateUserName"))
+                    {
+                        ModelState.AddModelError("UserName", "Tên đăng nhập đã tồn tại");
+                    }
+                    else if (error.Code.Contains("DuplicateEmail"))
+                    {
+                        ModelState.AddModelError("Email", "Email đã tồn tại");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(string.Empty, error.Description);
+                    }
                 }
             }
+
             return View(user);
         }
+
 
         // -------------------- LOGOUT --------------------
         [HttpPost]

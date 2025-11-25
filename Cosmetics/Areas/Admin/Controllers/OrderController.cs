@@ -1,4 +1,5 @@
 ﻿using Cosmetics.Models;
+using Cosmetics.Models.ViewModels;
 using Cosmetics.Repository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -68,15 +69,31 @@ namespace Cosmetics.Areas.Admin.Controllers
         [Route("ViewOrder")]
         public async Task<IActionResult> ViewOrder(string ordercode)
         {
-            var DetailsOrder = await _dataContext.OrdersDetails.Include(od => od.Product)
-                .Where(od => od.OrderCode == ordercode).ToListAsync();
+            var order = await _dataContext.Orders.FirstOrDefaultAsync(o => o.OrderCode == ordercode);
+            if (order == null) return NotFound();
 
-            var Order = _dataContext.Orders.Where(o => o.OrderCode == ordercode).First();
-            ViewBag.ShippingCost = Order.ShippingCost;
-            ViewBag.Status = Order.Status;
+            var orderItems = await _dataContext.OrdersDetails
+                            .Where(od => od.OrderCode == ordercode)
+                .Include(od => od.Product)
+                .ToListAsync();
 
-            return View(DetailsOrder);
+            var model = new OrderDetailViewModel
+            {
+                OrderCode = order.OrderCode,
+                Status = order.Status,
+                ShippingCost = order.ShippingCost,
+                ReceiverName = order.ReceiverName,
+                ReceiverPhone = order.ReceiverPhone,
+                Address = order.Address,
+                Ward = order.Ward,
+                District = order.District,
+                Province = order.Province,
+                Items = orderItems
+            };
+
+            return View(model);
         }
+
         [HttpGet]
         [Route("PaymentMomoInfo")]
         public async Task<IActionResult> PaymentMomoInfo(string orderId)
