@@ -3,15 +3,15 @@ using Cosmetics.Repository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
 namespace Cosmetics.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize]
-
     [Route("Admin/Brand")]
+    [Authorize(Roles = "Admin, Publisher, Author")]
     public class BrandController : Controller
     {
         private readonly DataContext _dataContext;
@@ -21,103 +21,100 @@ namespace Cosmetics.Areas.Admin.Controllers
             _dataContext = context;
         }
 
-        [HttpGet("")]
+        // GET: Admin/Brand/Index
         [HttpGet("Index")]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int pg = 1)
         {
-            var brands = await _dataContext.Brands
-                .OrderByDescending(p => p.Id)
-                .ToListAsync();
+            List<BrandModel> brand = await _dataContext.Brands.ToListAsync();
 
-            return View(brands);
+            const int pageSize = 10;
+            if (pg < 1) pg = 1;
+            int recsCount = brand.Count();
+            var pager = new Paginate(recsCount, pg, pageSize);
+            int recSkip = (pg - 1) * pageSize;
+            var data = brand.Skip(recSkip).Take(pager.PageSize).ToList();
+
+            ViewBag.Pager = pager;
+            return View(data);
         }
-        [Route("Create")]
 
+        // GET: Admin/Brand/Create
+        [HttpGet("Create")]
         public IActionResult Create()
         {
             return View();
         }
 
-        [Route("Create")]
-        [HttpPost]
+        // POST: Admin/Brand/Create
+        [HttpPost("Create")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(BrandModel brand)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                brand.Slug = brand.Name.Replace(" ", "-");
-                var slug = await _dataContext.Brands.FirstOrDefaultAsync(p => p.Slug == brand.Slug);
-                if (slug != null)
-                {
-                    ModelState.AddModelError("", "Danh mục đã có trong database");
-                    return View(brand);
-                }
-
-                _dataContext.Add(brand);
-                await _dataContext.SaveChangesAsync();
-                TempData["success"] = "Thêm thương hiệu thành công";
-                return RedirectToAction("Index");
-
+                return BadRequest(ModelState);
             }
-            else
+
+            brand.Slug = brand.Name.Replace(" ", "-");
+            var slugExists = await _dataContext.Brands.AnyAsync(p => p.Slug == brand.Slug);
+            if (slugExists)
             {
-                TempData["error"] = "Model có một vài thứ đang lỗi";
-                List<string> errors = new List<string>();
-                foreach (var value in ModelState.Values)
-                {
-                    foreach (var error in value.Errors)
-                    {
-                        errors.Add(error.ErrorMessage);
-                    }
-                }
-                string errorMessage = string.Join("\n", errors);
-                return BadRequest(errorMessage);
+                ModelState.AddModelError("", "Danh mục đã có trong database");
+                return View(brand);
             }
-            return View(brand);
+
+            _dataContext.Add(brand);
+            await _dataContext.SaveChangesAsync();
+            TempData["success"] = "Thêm thương hiệu thành công";
+            return RedirectToAction("Index");
         }
-        [Route("Edit")]
-        public async Task<IActionResult> Edit(int Id)
+
+        // GET: Admin/Brand/Edit/5
+        [HttpGet("Edit/{id}")]
+        public async Task<IActionResult> Edit(int id)
         {
-            BrandModel brand = await _dataContext.Brands.FindAsync(Id);
+            var brand = await _dataContext.Brands.FindAsync(id);
+            if (brand == null) return NotFound();
             return View(brand);
         }
 
-        [Route("Edit")]
-        [HttpPost]
+        // POST: Admin/Brand/Edit/5
+        [HttpPost("Edit/{id}")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(BrandModel brand)
+        public async Task<IActionResult> Edit(int id, BrandModel brand)
         {
-            if (ModelState.IsValid)
-            {
-                brand.Slug = brand.Name.Replace(" ", "-");
-                _dataContext.Update(brand);
-                await _dataContext.SaveChangesAsync();
-                TempData["success"] = "Cập nhật thương hiệu thành công";
-                return RedirectToAction("Index");
+            if (id != brand.Id) return BadRequest();
 
-            }
-            else
-            {
-                TempData["error"] = "Model có một vài thứ đang lỗi";
-                List<string> errors = new List<string>();
-                foreach (var value in ModelState.Values)
-                {
-                    foreach (var error in value.Errors)
-                    {
-                        errors.Add(error.ErrorMessage);
-                    }
-                }
-                string errorMessage = string.Join("\n", errors);
-                return BadRequest(errorMessage);
-            }
-            return View(brand);
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            brand.Slug = brand.Name.Replace(" ", "-");
+            _dataContext.Update(brand);
+            await _dataContext.SaveChangesAsync();
+
+            TempData["success"] = "Cập nhật thương hiệu thành công";
+            return RedirectToAction("Index");
         }
-        public async Task<IActionResult> Delete(int Id)
+
+        // GET: Admin/Brand/Delete/5
+        [HttpGet("Delete/{id}")]
+        public async Task<IActionResult> Delete(int id)
         {
-            BrandModel brand = await _dataContext.Brands.FindAsync(Id);
+            var brand = await _dataContext.Brands.FindAsync(id);
+            if (brand == null) return NotFound();
+            return View(brand); // hiển thị confirm delete
+        }
+
+        // POST: Admin/Brand/Delete/5
+        [HttpPost("Delete/{id}")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var brand = await _dataContext.Brands.FindAsync(id);
+            if (brand == null) return NotFound();
 
             _dataContext.Brands.Remove(brand);
             await _dataContext.SaveChangesAsync();
+
             TempData["success"] = "Thương hiệu đã được xóa thành công";
             return RedirectToAction("Index");
         }

@@ -15,7 +15,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 
     <style>
-        /* Toàn trang */
         html, body {
             margin: 0;
             padding: 0;
@@ -24,7 +23,7 @@
             font-family: "Segoe UI", sans-serif;
             background: #000 url('/images/sieuseo.png') center center / contain no-repeat fixed;
         }
-            /* Lớp phủ mờ */
+
             body::before {
                 content: "";
                 position: absolute;
@@ -34,7 +33,6 @@
                 z-index: 0;
             }
 
-        /* Form đăng ký */
         .register-wrapper {
             position: fixed;
             top: 50%;
@@ -42,7 +40,7 @@
             transform: translate(-50%, -50%);
             background: rgba(255, 255, 255, 0.95);
             border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
             width: 420px;
             padding: 40px 30px;
             z-index: 1;
@@ -64,7 +62,7 @@
 
             .form-control:focus {
                 border-color: #007bff;
-                box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+                box-shadow: 0 0 5px rgba(0,123,255,0.4);
             }
 
         .btn-primary {
@@ -72,13 +70,13 @@
             border-radius: 10px;
             height: 45px;
             font-weight: 500;
-            background: linear-gradient(135deg, #007bff, #6c63ff);
+            background: linear-gradient(135deg,#007bff,#6c63ff);
             border: none;
             transition: background 0.3s ease;
         }
 
             .btn-primary:hover {
-                background: linear-gradient(135deg, #0056d2, #574bff);
+                background: linear-gradient(135deg,#0056d2,#574bff);
             }
 
         .text-danger {
@@ -100,12 +98,25 @@
                 }
     </style>
 </head>
-
 <body>
     <div class="register-wrapper">
         <h2>Đăng ký tài khoản</h2>
 
-        <!-- Hiển thị lỗi -->
+        <!-- Hiển thị thông báo success/error -->
+        @if (TempData["success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["success"]
+            </div>
+        }
+        @if (TempData["error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+
+        <!-- Hiển thị lỗi Validation -->
         <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
         <form asp-action="Create" asp-controller="Account" method="post">
@@ -136,10 +147,12 @@
         </form>
     </div>
 
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    @section Scripts {
-        @await Html.PartialAsync("_ValidationScriptsPartial")
-    }
+    <!-- jQuery + Validation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
 </body>
 </html>

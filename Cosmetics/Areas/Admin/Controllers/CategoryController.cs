@@ -7,9 +7,8 @@ using Microsoft.EntityFrameworkCore;
 namespace Cosmetics.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize]
-
     [Route("Admin/Category")]
+    [Authorize(Roles = "Admin, Publisher, Author")]
     public class CategoryController : Controller
     {
         private readonly DataContext _dataContext;
@@ -20,15 +19,25 @@ namespace Cosmetics.Areas.Admin.Controllers
         }
 
         // ================== DANH SÁCH DANH MỤC ==================
-        [HttpGet("")]
-        [HttpGet("Index")]
-        public async Task<IActionResult> Index()
+        [HttpGet("Index")] // Thêm HttpGet rõ ràng
+        public async Task<IActionResult> Index(int pg = 1)
         {
-            var categories = await _dataContext.Categories.ToListAsync();
-            return View(categories);
+            var category = await _dataContext.Categories.ToListAsync(); // Async tốt hơn
+
+            const int pageSize = 10;
+            if (pg < 1) pg = 1;
+
+            int recsCount = category.Count();
+            var pager = new Paginate(recsCount, pg, pageSize);
+            int recSkip = (pg - 1) * pageSize;
+
+            var data = category.Skip(recSkip).Take(pager.PageSize).ToList();
+            ViewBag.Pager = pager;
+
+            return View(data);
         }
 
-        // ================== FORM TẠO DANH MỤC ==================
+        // ================== CREATE DANH MỤC ==================
         [HttpGet("Create")]
         public IActionResult Create()
         {
@@ -39,31 +48,29 @@ namespace Cosmetics.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CategoryModel category)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                category.Slug = category.Name.Trim().Replace(" ", "-").ToLower();
-
-                bool slugExist = await _dataContext.Categories
-                    .AnyAsync(c => c.Slug == category.Slug);
-
-                if (slugExist)
-                {
-                    ModelState.AddModelError("Name", "Danh mục đã tồn tại trong database");
-                    return View(category);
-                }
-
-                _dataContext.Categories.Add(category);
-                await _dataContext.SaveChangesAsync();
-
-                TempData["success"] = "Thêm danh mục thành công";
-                return RedirectToAction(nameof(Index));
+                TempData["error"] = "Model có lỗi, vui lòng kiểm tra lại";
+                return View(category);
             }
 
-            TempData["error"] = "Model có lỗi, vui lòng kiểm tra lại";
-            return View(category);
+            category.Slug = category.Name.Trim().Replace(" ", "-").ToLower();
+            bool slugExist = await _dataContext.Categories.AnyAsync(c => c.Slug == category.Slug);
+
+            if (slugExist)
+            {
+                ModelState.AddModelError("Name", "Danh mục đã tồn tại trong database");
+                return View(category);
+            }
+
+            _dataContext.Categories.Add(category);
+            await _dataContext.SaveChangesAsync();
+
+            TempData["success"] = "Thêm danh mục thành công";
+            return RedirectToAction(nameof(Index));
         }
 
-        // ================== FORM EDIT DANH MỤC ==================
+        // ================== EDIT DANH MỤC ==================
         [HttpGet("Edit/{Id}")]
         public async Task<IActionResult> Edit(int Id)
         {
@@ -71,7 +78,7 @@ namespace Cosmetics.Areas.Admin.Controllers
             if (category == null)
             {
                 TempData["error"] = "Danh mục không tồn tại";
-                return RedirectToAction("Index");
+                return RedirectToAction(nameof(Index));
             }
             return View(category);
         }
@@ -83,32 +90,30 @@ namespace Cosmetics.Areas.Admin.Controllers
             if (Id != category.Id)
                 return BadRequest("Id không hợp lệ");
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                category.Slug = category.Name.Trim().Replace(" ", "-").ToLower();
-
-                // Kiểm tra slug trùng với danh mục khác
-                bool slugExist = await _dataContext.Categories
-                    .AnyAsync(c => c.Slug == category.Slug && c.Id != category.Id);
-
-                if (slugExist)
-                {
-                    ModelState.AddModelError("Name", "Slug đã tồn tại cho danh mục khác");
-                    return View(category);
-                }
-
-                _dataContext.Update(category);
-                await _dataContext.SaveChangesAsync();
-
-                TempData["success"] = "Cập nhật danh mục thành công";
-                return RedirectToAction("Index");
+                TempData["error"] = "Model có một vài lỗi, vui lòng kiểm tra lại";
+                return View(category);
             }
 
-            TempData["error"] = "Model có một vài lỗi, vui lòng kiểm tra lại";
-            return View(category);
+            category.Slug = category.Name.Trim().Replace(" ", "-").ToLower();
+            bool slugExist = await _dataContext.Categories
+                .AnyAsync(c => c.Slug == category.Slug && c.Id != category.Id);
+
+            if (slugExist)
+            {
+                ModelState.AddModelError("Name", "Slug đã tồn tại cho danh mục khác");
+                return View(category);
+            }
+
+            _dataContext.Update(category);
+            await _dataContext.SaveChangesAsync();
+
+            TempData["success"] = "Cập nhật danh mục thành công";
+            return RedirectToAction(nameof(Index));
         }
 
-        // ================== XÓA DANH MỤC ==================
+        // ================== DELETE DANH MỤC ==================
         [HttpGet("Delete/{Id}")]
         public async Task<IActionResult> Delete(int Id)
         {
@@ -116,14 +121,14 @@ namespace Cosmetics.Areas.Admin.Controllers
             if (category == null)
             {
                 TempData["error"] = "Danh mục không tồn tại";
-                return RedirectToAction("Index");
+                return RedirectToAction(nameof(Index));
             }
 
             _dataContext.Categories.Remove(category);
             await _dataContext.SaveChangesAsync();
 
             TempData["success"] = "Danh mục đã được xóa thành công";
-            return RedirectToAction("Index");
+            return RedirectToAction(nameof(Index));
         }
     }
 }
