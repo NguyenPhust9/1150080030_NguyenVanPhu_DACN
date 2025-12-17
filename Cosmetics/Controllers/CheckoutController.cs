@@ -34,7 +34,9 @@ namespace Cosmetics.Controllers
     string District,
     string Province,
     string Note,
-    string PaymentMethod)
+    string PaymentMethod,
+    double? Latitude,
+    double? Longitude)
         {
             var userEmail = User.FindFirstValue(ClaimTypes.Email);
             if (userEmail == null)
@@ -84,6 +86,9 @@ namespace Cosmetics.Controllers
                 orderItem.Ward = Ward;
                 orderItem.District = District;
                 orderItem.Province = Province;
+                orderItem.Latitude = Latitude;
+                orderItem.Longitude = Longitude;
+
                 //Nhận coupon code
                 var CouponCode = Request.Cookies["CouponTitle"];
                 _dataContext.Add(orderItem);
@@ -341,6 +346,8 @@ namespace Cosmetics.Controllers
                 Ward = model.Ward,
                 District = model.District,
                 Province = model.Province,
+                Latitude = model.Latitude,
+                Longitude = model.Longitude,
                 PaymentMethod = "MOMO",
                 Status = 2,
                 ShippingCost = Request.Cookies["ShippingPrice"] != null
@@ -375,7 +382,22 @@ namespace Cosmetics.Controllers
             model.UserName = userEmail;
             model.FullName = model.ReceiverName;
             model.CartJson = JsonConvert.SerializeObject(cartItems);
-            model.Amount = cartItems.Sum(c => c.Price * c.Quantity);
+            decimal shippingCost = Request.Cookies["ShippingPrice"] != null
+                ? JsonConvert.DeserializeObject<decimal>(Request.Cookies["ShippingPrice"])
+                : 0;
+
+            decimal discount = 0;
+            var couponCookie = Request.Cookies["CouponTitle"];
+            if (!string.IsNullOrEmpty(couponCookie))
+            {
+                // Giả sử bạn parse discount từ cookie hoặc tính lại
+                // vd: coupon format = "CODE|Mô tả|50" -> 50 là tiền giảm
+                var parts = couponCookie.Split('|');
+                if (parts.Length > 2 && decimal.TryParse(parts[2], out var parsedDiscount))
+                    discount = parsedDiscount;
+            }
+
+            model.Amount = cartItems.Sum(c => c.Price * c.Quantity) + shippingCost - discount;
             model.IsOrderCreated = false;
 
             _dataContext.Add(model);

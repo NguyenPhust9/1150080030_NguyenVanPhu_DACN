@@ -201,6 +201,12 @@
                 <label>Ghi chú đơn hàng</label>
                 <input type="text" id="note" placeholder="Ví dụ: Giao giờ hành chính" />
             </div>
+            <div class="form-group">
+                <label>Chọn vị trí trên bản đồ</label>
+                <div id="map" style="height: 300px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1);"></div>
+            </div>
+            <input type="hidden" id="latitude" name="Latitude" />
+            <input type="hidden" id="longitude" name="Longitude" />
             <button type="button" class="btn-primary btn-add-shipping">Tính phí ship</button>
             <span id="ship-warning" class="text-danger" style="display:none;">Yêu cầu tính phí vận chuyển trước khi đặt hàng</span>
         </div>
@@ -289,6 +295,7 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="/lib/sweetalert2/sweetalert2.all.min.js"></script>
     <script>
+
         $(function () {
 
             function updateTotal() {
@@ -383,34 +390,62 @@
             });
 
             // Tính phí ship
-            $(".btn-add-shipping").click(function () {
-                const tinh = $("#tinh").val();
-                const quan = $("#quan").val();
-                const phuong = $("#phuong").val();
-                if (tinh === "0" || quan === "0" || phuong === "0") { Swal.fire("Vui lòng chọn đầy đủ Tỉnh, Quận và Phường"); return; }
+                  $(".btn-add-shipping").click(function () {
+            const tinh = $("#tinh").val();
+            const quan = $("#quan").val();
+            const phuong = $("#phuong").val();
+            const address = $("#address").val();
 
-                $.ajax({
-                    type: "POST",
-                    url: '@Url.Action("GetShipping", "Cart")',
-                    data: { tinh, quan, phuong },
-                    success: function (result) {
-                        Swal.fire("Phí ship: " + result.shippingPrice.toLocaleString("vi-VN") + " VNĐ");
-                        $(".cart_total_price").text(result.shippingPrice.toLocaleString("vi-VN"));
-                        $("#grand-total").data("shipping", result.shippingPrice);
+            if (tinh === "0" || quan === "0" || phuong === "0" || !address) {
+                Swal.fire("Vui lòng điền đầy đủ địa chỉ để tính phí ship");
+                return;
+            }
 
-                        if (result.shippingPrice < 0) {
-                            $("#btnCheckout").addClass("disabled").css("pointer-events", "none");
-                            $("#ship-warning").show();
-                        } else {
-                            $("#btnCheckout").removeClass("disabled").css("pointer-events", "auto");
-                            $("#ship-warning").hide();
-                        }
+            // Gọi API tính phí ship
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetShipping", "Cart")',
+                data: { tinh, quan, phuong },
+                success: function (result) {
+                    Swal.fire("Phí ship: " + result.shippingPrice.toLocaleString("vi-VN") + " VNĐ");
+                    $("#grand-total").data("shipping", result.shippingPrice);
 
-                        updateTotal();
-                    },
-                    error: function () { Swal.fire("Đã xảy ra lỗi khi tính phí ship"); }
-                });
+                    if (result.shippingPrice < 0) {
+                        $("#btnCheckout").addClass("disabled").css("pointer-events", "none");
+                        $("#ship-warning").show();
+                    } else {
+                        $("#btnCheckout").removeClass("disabled").css("pointer-events", "auto");
+                        $("#ship-warning").hide();
+                    }
+
+                    updateTotal();
+
+                    // Sau khi tính phí ship, thực hiện geocode để nhảy marker
+                         // Sau khi tính phí ship thành công
+        let fullAddress = `${address}, ${$("#phuong option:selected").text()}, ${$("#quan option:selected").text()}, ${$("#tinh option:selected").text()}, Việt Nam`;
+
+        $.getJSON(`https://geocode.maps.co/search?q=${encodeURIComponent(fullAddress)}`, function(res){
+            if (res && res.length > 0) {
+                let lat = parseFloat(res[0].lat);
+                let lon = parseFloat(res[0].lon);
+
+                // Cập nhật marker và map
+                marker.setLatLng([lat, lon]);
+                map.setView([lat, lon], 16);
+
+                $("#latitude").val(lat);
+                $("#longitude").val(lon);
+            }
+        });
+
+
+                },
+                error: function () {
+                    Swal.fire("Đã xảy ra lỗi khi tính phí ship");
+                }
             });
+        });
+
 
             // Chọn phương thức thanh toán bằng nút
             let selectedPayment = "COD"; // mặc định
@@ -427,24 +462,41 @@
                 if ($(this).hasClass("disabled")) return;
 
 
-                            if (selectedPayment === "MOMO") {
-            const totalAmount = parseFloat($("#grand-total").text().replace(/\./g,'')) || 0;
+                           if (selectedPayment === "MOMO") {
+            // 1. Tính tổng tiền chính xác
+            let productTotal = 0;
+            $("tbody tr[data-id]").each(function () {
+                const qty = parseInt($(this).find(".quantity-input").val());
+                const price = parseInt($(this).find(".price").text().replace(/\./g,""));
+                productTotal += qty * price;
+            });
 
+            const shippingPrice = parseInt($("#grand-total").data("shipping")) || 0;
+            const discount = parseInt($("#grand-total").data("discount")) || 0;
+
+            const totalAmount = productTotal + shippingPrice - discount;
+
+            // 2. Chuẩn bị danh sách sản phẩm
             const cartItems = [];
             let orderItemsText = "";
             $("tbody tr[data-id]").each(function () {
                 const id = $(this).data("id");
                 const name = $(this).find("td:eq(1)").text();
                 const qty = parseInt($(this).find(".quantity-input").val());
-                const price = parseFloat($(this).find(".price").text().replace(/\./g,''));
+                const price = parseInt($(this).find(".price").text().replace(/\./g,''));
                 cartItems.push({ ProductId: id, ProductName: name, Quantity: qty, Price: price });
                 orderItemsText += `${name} x${qty}, `;
             });
 
             const orderInfo = `Đơn hàng #${Date.now()} - ${orderItemsText} Tổng: ${totalAmount.toLocaleString()} VNĐ`;
 
-            const form = $('<form>', { method: 'POST', action: '@Url.Action("ConfirmCheckout", "Checkout")' });
+            // 3. Tạo form và submit
+            const lat = $("#latitude").val();
+            const lng = $("#longitude").val();
 
+            const form = $('<form>', { method: 'POST', action: '@Url.Action("ConfirmCheckout", "Checkout")' });
+            form.append($('<input>', { type: 'hidden', name: 'Latitude', value: lat }));
+            form.append($('<input>', { type: 'hidden', name: 'Longitude', value: lng }));
             form.append($('<input>', { type: 'hidden', name: 'UserName', value: '@User.FindFirst(ClaimTypes.Email)?.Value' }));
             form.append($('<input>', { type: 'hidden', name: 'OrderInfo', value: orderInfo }));
             form.append($('<input>', { type: 'hidden', name: 'FullName', value: $("#receiverName").val() || "Khách hàng" }));
@@ -461,6 +513,7 @@
             $('body').append(form);
             form.submit();
         }
+
         else {
             const form = $('<form>', {
                 method: 'POST',
@@ -480,12 +533,85 @@
             form.append($('<input>', { type: 'hidden', name: 'PaymentMethod', value: "COD" }));
 
             $('body').append(form);
+
             form.submit();
         }
 
             });
 
         });
+
     </script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <script>
+        $(function() {
+            // 1. Khởi tạo map và marker
+            var map = L.map('map').setView([10.7769, 106.7009], 13);
+            var marker = L.marker([10.7769, 106.7009], { draggable: true }).addTo(map)
+                .bindPopup("Kéo để chọn vị trí giao hàng")
+                .openPopup();
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+            // 2. Cập nhật marker khi kéo hoặc click
+            marker.on('dragend', function(e){
+                var pos = marker.getLatLng();
+                $("#latitude").val(pos.lat);
+                $("#longitude").val(pos.lng);
+            });
+
+            map.on('click', function(e){
+                marker.setLatLng(e.latlng);
+                $("#latitude").val(e.latlng.lat);
+                $("#longitude").val(e.latlng.lng);
+            });
+
+            // 3. Hàm geocode địa chỉ và cập nhật marker
+            function updateMarkerByAddress() {
+                let address = $("#address").val();
+                let ward = $("#phuong option:selected").text();
+                let district = $("#quan option:selected").text();
+                let province = $("#tinh option:selected").text();
+
+                if (!address || ward.includes("Chọn") || district.includes("Chọn") || province.includes("Chọn")) return;
+
+                let fullAddress = `${address}, ${ward}, ${district}, ${province}, Việt Nam`;
+
+                $.getJSON(`https://geocode.maps.co/search?q=${encodeURIComponent(fullAddress)}`)
+                .done(function(res){
+                    if (res && res.length > 0) {
+                        let lat = parseFloat(res[0].lat);
+                        let lon = parseFloat(res[0].lon);
+
+                        marker.setLatLng([lat, lon]);
+                        map.setView([lat, lon], 16);
+
+                        $("#latitude").val(lat);
+                        $("#longitude").val(lon);
+                    }
+                })
+                .fail(function() { console.log("Geocode API failed"); });
+            }
+
+            // 4. Trigger geocode khi nhập địa chỉ hoặc chọn tỉnh/quận/phường
+            let geoTimer = null;
+            $("#address").on("keyup", function () {
+                clearTimeout(geoTimer);
+                geoTimer = setTimeout(updateMarkerByAddress, 800);
+            });
+
+            $("#tinh, #quan, #phuong").on("change", function() {
+                setTimeout(updateMarkerByAddress, 300);
+            });
+
+            // 5. Trigger ngay khi tính phí ship xong (nếu đã có address)
+            $(".btn-add-shipping").click(function() {
+                setTimeout(updateMarkerByAddress, 500);
+            });
+        });
+    </script>
+
+
 </body>
 </html>

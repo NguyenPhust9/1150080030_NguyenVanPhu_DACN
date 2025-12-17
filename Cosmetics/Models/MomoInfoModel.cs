@@ -22,6 +22,8 @@ namespace Cosmetics.Models
         public string Note { get; set; }
         public bool IsOrderCreated { get; set; } = false; // đánh dấu đã tạo OrderModel chưa
         public string CartJson { get; set; } = "";  // lưu giỏ hàng dạng JSON
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
 
     }
 }

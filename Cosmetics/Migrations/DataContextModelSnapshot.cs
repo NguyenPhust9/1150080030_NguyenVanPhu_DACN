@@ -349,6 +349,12 @@ namespace Cosmetics.Migrations
                     b.Property<bool>("IsOrderCreated")
                         .HasColumnType("boolean");
 
+                    b.Property<double?>("Latitude")
+                        .HasColumnType("double precision");
+
+                    b.Property<double?>("Longitude")
+                        .HasColumnType("double precision");
+
                     b.Property<string>("Note")
                         .IsRequired()
                         .HasColumnType("text");
@@ -435,6 +441,12 @@ namespace Cosmetics.Migrations
 
                     b.Property<string>("District")
                         .HasColumnType("text");
+
+                    b.Property<double?>("Latitude")
+                        .HasColumnType("double precision");
+
+                    b.Property<double?>("Longitude")
+                        .HasColumnType("double precision");
 
                     b.Property<string>("OrderCode")
                         .IsRequired()
